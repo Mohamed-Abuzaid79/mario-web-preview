@@ -2276,5 +2276,10 @@ function setState(name, btn){
   var lab=qs('#stateLabel'); if(lab) lab.textContent=STATE_AR[name]||name;
 }
 </script>
+<script>
+/* open on a screen: the router only activates a section when the URL names one, so a bare
+   link used to show the shell with an empty panel. Nothing else is touched. */
+if (!location.hash) { location.replace(location.pathname + '#home'); }
+</script>
 </body>
 </html>

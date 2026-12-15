@@ -492,6 +492,25 @@ details.tech pre{background:rgba(2,6,14,.7);border:1px solid var(--line-soft);bo
 .hide{display:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+#empEditBar{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:90;
+  width:min(860px,calc(100vw - 340px));box-shadow:0 18px 46px rgba(2,6,14,.75);
+  background:#0B1526;border:1px solid rgba(47,216,255,.34);padding:10px 14px}
+#empEditBar b{white-space:nowrap}
+#empEditBar .eb-note{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#empEditBar #empDirty{white-space:nowrap}
+#s-employees.edit-mode{padding-bottom:84px}
+body.editing .toasts{inset-block-end:84px}
+.emp-edit{display:none;margin-top:7px}
+.emp-edit.on{display:block}
+.rn{display:flex;gap:6px;align-items:center}
+.rn .inp{height:29px;font-size:12.4px;min-width:0;flex:1;width:auto}
+.btn-xs{padding:3px 9px;height:27px;font-size:11.2px;border-radius:8px;flex:none}
+.lockb{display:inline-flex;align-items:center;margin-inline-start:5px;color:var(--txt-3);opacity:.8;vertical-align:middle}
+.lockb svg{width:11px;height:11px;display:block}
+.emp-pen{width:22px;height:22px;flex:none;opacity:.65}
+.emp-pen:hover{opacity:1}
+.btn[disabled]{opacity:.4;pointer-events:none}
+
 .chip.violet{color:#B9AEFF;background:rgba(110,91,255,.12);border-color:rgba(110,91,255,.30)}
 .mrow{display:none;align-items:center;gap:8px;margin-bottom:12px;padding:9px 12px;border-radius:12px;
   background:linear-gradient(to left,rgba(14,98,248,.16),rgba(0,197,255,.06));border:1px solid rgba(47,216,255,.22)}
@@ -1279,20 +1298,21 @@ details.tech pre{background:rgba(2,6,14,.7);border:1px solid var(--line-soft);bo
     </div>
     <div class="spacer"></div>
     <span class="chip newchip">جديد — معتمد من محمد</span>
-    <button class="btn btn-ghost btn-sm" onclick="empEditMode(true)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 4.6a2.1 2.1 0 0 1 3 3L8.8 18.3l-4.2 1.1 1.1-4.2Z"/></svg> وضع التحرير</button>
+    <button class="btn btn-ghost btn-sm" onclick="empEditMode(true)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 4.6a2.1 2.1 0 0 1 3 3L8.8 18.3l-4.2 1.1 1.1-4.2Z"/></svg> تحرير الأسماء</button>
     <button class="btn btn-quiet btn-sm" onclick="staffReset()"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg> رجوع للأصل</button>
   </div>
 
   <div class="editbar" id="empEditBar">
-    <b style="font-size:12.5px">وضع التحرير — عدّل الأسماء والمسميات</b>
-    <span class="tiny dim">التعديل بيتحفظ في المتصفح وبيظهر في المكتب الافتراضي والوجوه</span>
+    <b style="font-size:12.5px">تحرير الأسماء</b>
+    <span class="tiny dim eb-note">الاسم بس هو اللي بيتعدل · المسمى مقفول</span>
     <div class="spacer"></div>
-    <button class="btn btn-quiet btn-sm" onclick="empEditMode(false)">إلغاء</button>
-    <button class="btn btn-primary btn-sm" onclick="empSave()"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg> حفظ الكل</button>
+    <span class="tiny" id="empDirty">مفيش تغيير</span>
+    <button class="btn btn-quiet btn-sm" onclick="empEditCancel()">إلغاء</button>
+    <button class="btn btn-primary btn-sm" id="empSaveBtn" onclick="empSave()" disabled><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg> حفظ الكل</button>
   </div>
 
   <div class="note" style="margin-bottom:16px"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.2"/><circle cx="12" cy="8" r=".9" fill="currentColor" stroke="none"/></svg>
-    <div><b>ملاحظة أمانة:</b> نظام الموظفين جزء من الباك إند المحمي في البريف، ومحمد وافق إنه يتبنى — الشاشة دي بتعرّف الشكل النهائي. الأسماء والبيانات هنا <b>تجريبية</b> والنموذج مش متصل بالبرنامج.</div>
+    <div><b>إيه اللي بيتعدل:</b> الاسم الكامل والاسم المختصر اللي بيظهر على خريطة المكتب. المسمى الوظيفي مقفول (🔒) لأنه مرتبط بالبريف والمهام اللي الموظف يقدر ينفذها — تغييره معناه تغيير تخصص وصلاحيات. لتغيير اسم واحد: اضغط ✏️ جنب اسمه. للحفظ: الشريط اللي تحت بيظهر طول ما إنت في وضع التحرير. التعديل بيتحفظ في المتصفح وبيظهر في المكتب الافتراضي والوجوه.</div>
   </div>
 
   <div class="card pad" style="margin-bottom:14px">
@@ -1308,11 +1328,15 @@ details.tech pre{background:rgba(2,6,14,.7);border:1px solid var(--line-soft);bo
       <div class="row" style="align-items:flex-start">
         <span class="avatar tone-cyan" style="--as:42px">س</span>
         <div style="flex:1;min-width:0">
-          <div class="lrow-t emp-n" style="font-size:14px">سارة حسن</div>
-          <div class="lrow-s emp-r">تحليل بيانات</div>
+          <div class="row" style="gap:5px;align-items:center">
+            <div class="lrow-t emp-n" style="font-size:14px">سارة حسن</div>
+            <button class="icon-btn emp-pen" title="إعادة تسمية" onclick="empRename(this.closest('.card').dataset.emp)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 4.6a2.1 2.1 0 0 1 3 3L8.8 18.3l-4.2 1.1 1.1-4.2Z"/></svg></button>
+          </div>
+          <div class="lrow-s emp-r">تحليل بيانات<span class="lockb" title="المسمى الوظيفي مرتبط بالبريف والمهام — مش قابل للتعديل"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span></div>
         </div>
         <span class="chip ok"><i class="dot"></i>متاحة</span>
       </div>
+      <div class="emp-edit"></div>
       <div class="divider" style="margin:12px 0"></div>
       <div class="kv tiny">
         <dt>المهمة الحالية</dt><dd>مقارنة عروض Riva</dd>
@@ -1320,17 +1344,21 @@ details.tech pre{background:rgba(2,6,14,.7);border:1px solid var(--line-soft);bo
         <dt>مهام مكتملة</dt><dd class="num">12</dd>
         <dt>تقييم</dt><dd class="num"><span dir="ltr">4.9 / 5</span></dd>
       </div>
-      <div class="row" style="margin-top:12px;gap:7px"><button class="btn btn-ghost btn-sm " onclick="openTpl('تعيين مهمة — سارة حسن','tpl-assign')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>تعيين مهمة</span></button><button class="btn btn-quiet btn-sm " onclick="openTpl('ملف سارة حسن','tpl-employee')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.7-3.6 3.5-5.6 7.2-5.6s6.5 2 7.2 5.6"/></svg><span>الملف</span></button><button class="icon-btn" title="تعديل الاسم والمسمى" onclick="empEditMode(true,'سارة حسن')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 4.6a2.1 2.1 0 0 1 3 3L8.8 18.3l-4.2 1.1 1.1-4.2Z"/></svg></button></div>
+      <div class="row" style="margin-top:12px;gap:7px"><button class="btn btn-ghost btn-sm " onclick="openTpl('تعيين مهمة — سارة حسن','tpl-assign')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>تعيين مهمة</span></button><button class="btn btn-quiet btn-sm " onclick="openTpl('ملف سارة حسن','tpl-employee')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.7-3.6 3.5-5.6 7.2-5.6s6.5 2 7.2 5.6"/></svg><span>الملف</span></button></div>
     </div>
     <div class="card pad" data-emp="عمر فتحي">
       <div class="row" style="align-items:flex-start">
         <span class="avatar tone-violet" style="--as:42px">ع</span>
         <div style="flex:1;min-width:0">
-          <div class="lrow-t emp-n" style="font-size:14px">عمر فتحي</div>
-          <div class="lrow-s emp-r">مراجعة عقود</div>
+          <div class="row" style="gap:5px;align-items:center">
+            <div class="lrow-t emp-n" style="font-size:14px">عمر فتحي</div>
+            <button class="icon-btn emp-pen" title="إعادة تسمية" onclick="empRename(this.closest('.card').dataset.emp)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 4.6a2.1 2.1 0 0 1 3 3L8.8 18.3l-4.2 1.1 1.1-4.2Z"/></svg></button>
+          </div>
+          <div class="lrow-s emp-r">مراجعة عقود<span class="lockb" title="المسمى الوظيفي مرتبط بالبريف والمهام — مش قابل للتعديل"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span></div>
         </div>
         <span class="chip info"><i class="dot"></i>مشغول</span>
       </div>
+      <div class="emp-edit"></div>
       <div class="divider" style="margin:12px 0"></div>
       <div class="kv tiny">
         <dt>المهمة الحالية</dt><dd>مراجعة عقود التوريد</dd>
@@ -1338,17 +1366,21 @@ details.tech pre{background:rgba(2,6,14,.7);border:1px solid var(--line-soft);bo
         <dt>مهام مكتملة</dt><dd class="num">9</dd>
         <dt>تقييم</dt><dd class="num"><span dir="ltr">4.7 / 5</span></dd>
       </div>
-      <div class="row" style="margin-top:12px;gap:7px"><button class="btn btn-ghost btn-sm " onclick="openTpl('تعيين مهمة — عمر فتحي','tpl-assign')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>تعيين مهمة</span></button><button class="btn btn-quiet btn-sm " onclick="openTpl('ملف عمر فتحي','tpl-employee')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.7-3.6 3.5-5.6 7.2-5.6s6.5 2 7.2 5.6"/></svg><span>الملف</span></button><button class="icon-btn" title="تعديل الاسم والمسمى" onclick="empEditMode(true,'عمر فتحي')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 4.6a2.1 2.1 0 0 1 3 3L8.8 18.3l-4.2 1.1 1.1-4.2Z"/></svg></button></div>
+      <div class="row" style="margin-top:12px;gap:7px"><button class="btn btn-ghost btn-sm " onclick="openTpl('تعيين مهمة — عمر فتحي','tpl-assign')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>تعيين مهمة</span></button><button class="btn btn-quiet btn-sm " onclick="openTpl('ملف عمر فتحي','tpl-employee')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.7-3.6 3.5-5.6 7.2-5.6s6.5 2 7.2 5.6"/></svg><span>الملف</span></button></div>
     </div>
     <div class="card pad" data-emp="ليلى مراد">
       <div class="row" style="align-items:flex-start">
         <span class="avatar tone-green" style="--as:42px">ل</span>
         <div style="flex:1;min-width:0">
-          <div class="lrow-t emp-n" style="font-size:14px">ليلى مراد</div>
-          <div class="lrow-s emp-r">محتوى وتسويق</div>
+          <div class="row" style="gap:5px;align-items:center">
+            <div class="lrow-t emp-n" style="font-size:14px">ليلى مراد</div>
+            <button class="icon-btn emp-pen" title="إعادة تسمية" onclick="empRename(this.closest('.card').dataset.emp)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 4.6a2.1 2.1 0 0 1 3 3L8.8 18.3l-4.2 1.1 1.1-4.2Z"/></svg></button>
+          </div>
+          <div class="lrow-s emp-r">محتوى وتسويق<span class="lockb" title="المسمى الوظيفي مرتبط بالبريف والمهام — مش قابل للتعديل"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span></div>
         </div>
         <span class="chip ok"><i class="dot"></i>متاحة</span>
       </div>
+      <div class="emp-edit"></div>
       <div class="divider" style="margin:12px 0"></div>
       <div class="kv tiny">
         <dt>المهمة الحالية</dt><dd>مسودة إيميل المتابعة</dd>
@@ -1356,17 +1388,21 @@ details.tech pre{background:rgba(2,6,14,.7);border:1px solid var(--line-soft);bo
         <dt>مهام مكتملة</dt><dd class="num">17</dd>
         <dt>تقييم</dt><dd class="num"><span dir="ltr">4.8 / 5</span></dd>
       </div>
-      <div class="row" style="margin-top:12px;gap:7px"><button class="btn btn-ghost btn-sm " onclick="openTpl('تعيين مهمة — ليلى مراد','tpl-assign')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>تعيين مهمة</span></button><button class="btn btn-quiet btn-sm " onclick="openTpl('ملف ليلى مراد','tpl-employee')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.7-3.6 3.5-5.6 7.2-5.6s6.5 2 7.2 5.6"/></svg><span>الملف</span></button><button class="icon-btn" title="تعديل الاسم والمسمى" onclick="empEditMode(true,'ليلى مراد')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 4.6a2.1 2.1 0 0 1 3 3L8.8 18.3l-4.2 1.1 1.1-4.2Z"/></svg></button></div>
+      <div class="row" style="margin-top:12px;gap:7px"><button class="btn btn-ghost btn-sm " onclick="openTpl('تعيين مهمة — ليلى مراد','tpl-assign')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>تعيين مهمة</span></button><button class="btn btn-quiet btn-sm " onclick="openTpl('ملف ليلى مراد','tpl-employee')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.7-3.6 3.5-5.6 7.2-5.6s6.5 2 7.2 5.6"/></svg><span>الملف</span></button></div>
     </div>
     <div class="card pad" data-emp="ياسر علي">
       <div class="row" style="align-items:flex-start">
         <span class="avatar tone-amber" style="--as:42px">ي</span>
         <div style="flex:1;min-width:0">
-          <div class="lrow-t emp-n" style="font-size:14px">ياسر علي</div>
-          <div class="lrow-s emp-r">أبحاث سوق</div>
+          <div class="row" style="gap:5px;align-items:center">
+            <div class="lrow-t emp-n" style="font-size:14px">ياسر علي</div>
+            <button class="icon-btn emp-pen" title="إعادة تسمية" onclick="empRename(this.closest('.card').dataset.emp)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 4.6a2.1 2.1 0 0 1 3 3L8.8 18.3l-4.2 1.1 1.1-4.2Z"/></svg></button>
+          </div>
+          <div class="lrow-s emp-r">أبحاث سوق<span class="lockb" title="المسمى الوظيفي مرتبط بالبريف والمهام — مش قابل للتعديل"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span></div>
         </div>
         <span class="chip neutral"><i class="dot"></i>غير متصل</span>
       </div>
+      <div class="emp-edit"></div>
       <div class="divider" style="margin:12px 0"></div>
       <div class="kv tiny">
         <dt>المهمة الحالية</dt><dd>—</dd>
@@ -1374,17 +1410,21 @@ details.tech pre{background:rgba(2,6,14,.7);border:1px solid var(--line-soft);bo
         <dt>مهام مكتملة</dt><dd class="num">6</dd>
         <dt>تقييم</dt><dd class="num"><span dir="ltr">4.6 / 5</span></dd>
       </div>
-      <div class="row" style="margin-top:12px;gap:7px"><button class="btn btn-ghost btn-sm " onclick="openTpl('تعيين مهمة — ياسر علي','tpl-assign')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>تعيين مهمة</span></button><button class="btn btn-quiet btn-sm " onclick="openTpl('ملف ياسر علي','tpl-employee')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.7-3.6 3.5-5.6 7.2-5.6s6.5 2 7.2 5.6"/></svg><span>الملف</span></button><button class="icon-btn" title="تعديل الاسم والمسمى" onclick="empEditMode(true,'ياسر علي')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 4.6a2.1 2.1 0 0 1 3 3L8.8 18.3l-4.2 1.1 1.1-4.2Z"/></svg></button></div>
+      <div class="row" style="margin-top:12px;gap:7px"><button class="btn btn-ghost btn-sm " onclick="openTpl('تعيين مهمة — ياسر علي','tpl-assign')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>تعيين مهمة</span></button><button class="btn btn-quiet btn-sm " onclick="openTpl('ملف ياسر علي','tpl-employee')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.7-3.6 3.5-5.6 7.2-5.6s6.5 2 7.2 5.6"/></svg><span>الملف</span></button></div>
     </div>
     <div class="card pad" data-emp="نور الدين">
       <div class="row" style="align-items:flex-start">
         <span class="avatar tone-violet" style="--as:42px">ن</span>
         <div style="flex:1;min-width:0">
-          <div class="lrow-t emp-n" style="font-size:14px">نور الدين</div>
-          <div class="lrow-s emp-r">تصميم جرافيك</div>
+          <div class="row" style="gap:5px;align-items:center">
+            <div class="lrow-t emp-n" style="font-size:14px">نور الدين</div>
+            <button class="icon-btn emp-pen" title="إعادة تسمية" onclick="empRename(this.closest('.card').dataset.emp)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 4.6a2.1 2.1 0 0 1 3 3L8.8 18.3l-4.2 1.1 1.1-4.2Z"/></svg></button>
+          </div>
+          <div class="lrow-s emp-r">تصميم جرافيك<span class="lockb" title="المسمى الوظيفي مرتبط بالبريف والمهام — مش قابل للتعديل"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span></div>
         </div>
         <span class="chip ok"><i class="dot"></i>متاحة</span>
       </div>
+      <div class="emp-edit"></div>
       <div class="divider" style="margin:12px 0"></div>
       <div class="kv tiny">
         <dt>المهمة الحالية</dt><dd>بانرات حملة يناير</dd>
@@ -1392,17 +1432,21 @@ details.tech pre{background:rgba(2,6,14,.7);border:1px solid var(--line-soft);bo
         <dt>مهام مكتملة</dt><dd class="num">21</dd>
         <dt>تقييم</dt><dd class="num"><span dir="ltr">4.8 / 5</span></dd>
       </div>
-      <div class="row" style="margin-top:12px;gap:7px"><button class="btn btn-ghost btn-sm " onclick="openTpl('تعيين مهمة — نور الدين','tpl-assign')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>تعيين مهمة</span></button><button class="btn btn-quiet btn-sm " onclick="openTpl('ملف نور الدين','tpl-employee')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.7-3.6 3.5-5.6 7.2-5.6s6.5 2 7.2 5.6"/></svg><span>الملف</span></button><button class="icon-btn" title="تعديل الاسم والمسمى" onclick="empEditMode(true,'نور الدين')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 4.6a2.1 2.1 0 0 1 3 3L8.8 18.3l-4.2 1.1 1.1-4.2Z"/></svg></button></div>
+      <div class="row" style="margin-top:12px;gap:7px"><button class="btn btn-ghost btn-sm " onclick="openTpl('تعيين مهمة — نور الدين','tpl-assign')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>تعيين مهمة</span></button><button class="btn btn-quiet btn-sm " onclick="openTpl('ملف نور الدين','tpl-employee')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.7-3.6 3.5-5.6 7.2-5.6s6.5 2 7.2 5.6"/></svg><span>الملف</span></button></div>
     </div>
     <div class="card pad" data-emp="خالد سمير">
       <div class="row" style="align-items:flex-start">
         <span class="avatar tone-cyan" style="--as:42px">خ</span>
         <div style="flex:1;min-width:0">
-          <div class="lrow-t emp-n" style="font-size:14px">خالد سمير</div>
-          <div class="lrow-s emp-r">تطوير باك إند</div>
+          <div class="row" style="gap:5px;align-items:center">
+            <div class="lrow-t emp-n" style="font-size:14px">خالد سمير</div>
+            <button class="icon-btn emp-pen" title="إعادة تسمية" onclick="empRename(this.closest('.card').dataset.emp)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 4.6a2.1 2.1 0 0 1 3 3L8.8 18.3l-4.2 1.1 1.1-4.2Z"/></svg></button>
+          </div>
+          <div class="lrow-s emp-r">تطوير باك إند<span class="lockb" title="المسمى الوظيفي مرتبط بالبريف والمهام — مش قابل للتعديل"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span></div>
         </div>
         <span class="chip info"><i class="dot"></i>مشغول</span>
       </div>
+      <div class="emp-edit"></div>
       <div class="divider" style="margin:12px 0"></div>
       <div class="kv tiny">
         <dt>المهمة الحالية</dt><dd>مراجعة API الموردين</dd>
@@ -1410,17 +1454,21 @@ details.tech pre{background:rgba(2,6,14,.7);border:1px solid var(--line-soft);bo
         <dt>مهام مكتملة</dt><dd class="num">14</dd>
         <dt>تقييم</dt><dd class="num"><span dir="ltr">4.9 / 5</span></dd>
       </div>
-      <div class="row" style="margin-top:12px;gap:7px"><button class="btn btn-ghost btn-sm " onclick="openTpl('تعيين مهمة — خالد سمير','tpl-assign')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>تعيين مهمة</span></button><button class="btn btn-quiet btn-sm " onclick="openTpl('ملف خالد سمير','tpl-employee')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.7-3.6 3.5-5.6 7.2-5.6s6.5 2 7.2 5.6"/></svg><span>الملف</span></button><button class="icon-btn" title="تعديل الاسم والمسمى" onclick="empEditMode(true,'خالد سمير')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 4.6a2.1 2.1 0 0 1 3 3L8.8 18.3l-4.2 1.1 1.1-4.2Z"/></svg></button></div>
+      <div class="row" style="margin-top:12px;gap:7px"><button class="btn btn-ghost btn-sm " onclick="openTpl('تعيين مهمة — خالد سمير','tpl-assign')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>تعيين مهمة</span></button><button class="btn btn-quiet btn-sm " onclick="openTpl('ملف خالد سمير','tpl-employee')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.7-3.6 3.5-5.6 7.2-5.6s6.5 2 7.2 5.6"/></svg><span>الملف</span></button></div>
     </div>
     <div class="card pad" data-emp="منى عبد الله">
       <div class="row" style="align-items:flex-start">
         <span class="avatar tone-amber" style="--as:42px">م</span>
         <div style="flex:1;min-width:0">
-          <div class="lrow-t emp-n" style="font-size:14px">منى عبد الله</div>
-          <div class="lrow-s emp-r">تسويق</div>
+          <div class="row" style="gap:5px;align-items:center">
+            <div class="lrow-t emp-n" style="font-size:14px">منى عبد الله</div>
+            <button class="icon-btn emp-pen" title="إعادة تسمية" onclick="empRename(this.closest('.card').dataset.emp)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 4.6a2.1 2.1 0 0 1 3 3L8.8 18.3l-4.2 1.1 1.1-4.2Z"/></svg></button>
+          </div>
+          <div class="lrow-s emp-r">تسويق<span class="lockb" title="المسمى الوظيفي مرتبط بالبريف والمهام — مش قابل للتعديل"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span></div>
         </div>
         <span class="chip ok"><i class="dot"></i>متاحة</span>
       </div>
+      <div class="emp-edit"></div>
       <div class="divider" style="margin:12px 0"></div>
       <div class="kv tiny">
         <dt>المهمة الحالية</dt><dd>خطة محتوى الأسبوع</dd>
@@ -1428,17 +1476,21 @@ details.tech pre{background:rgba(2,6,14,.7);border:1px solid var(--line-soft);bo
         <dt>مهام مكتملة</dt><dd class="num">19</dd>
         <dt>تقييم</dt><dd class="num"><span dir="ltr">4.7 / 5</span></dd>
       </div>
-      <div class="row" style="margin-top:12px;gap:7px"><button class="btn btn-ghost btn-sm " onclick="openTpl('تعيين مهمة — منى عبد الله','tpl-assign')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>تعيين مهمة</span></button><button class="btn btn-quiet btn-sm " onclick="openTpl('ملف منى عبد الله','tpl-employee')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.7-3.6 3.5-5.6 7.2-5.6s6.5 2 7.2 5.6"/></svg><span>الملف</span></button><button class="icon-btn" title="تعديل الاسم والمسمى" onclick="empEditMode(true,'منى عبد الله')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 4.6a2.1 2.1 0 0 1 3 3L8.8 18.3l-4.2 1.1 1.1-4.2Z"/></svg></button></div>
+      <div class="row" style="margin-top:12px;gap:7px"><button class="btn btn-ghost btn-sm " onclick="openTpl('تعيين مهمة — منى عبد الله','tpl-assign')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>تعيين مهمة</span></button><button class="btn btn-quiet btn-sm " onclick="openTpl('ملف منى عبد الله','tpl-employee')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.7-3.6 3.5-5.6 7.2-5.6s6.5 2 7.2 5.6"/></svg><span>الملف</span></button></div>
     </div>
     <div class="card pad" data-emp="أحمد ماهر">
       <div class="row" style="align-items:flex-start">
         <span class="avatar tone-green" style="--as:42px">أ</span>
         <div style="flex:1;min-width:0">
-          <div class="lrow-t emp-n" style="font-size:14px">أحمد ماهر</div>
-          <div class="lrow-s emp-r">مبيعات</div>
+          <div class="row" style="gap:5px;align-items:center">
+            <div class="lrow-t emp-n" style="font-size:14px">أحمد ماهر</div>
+            <button class="icon-btn emp-pen" title="إعادة تسمية" onclick="empRename(this.closest('.card').dataset.emp)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 4.6a2.1 2.1 0 0 1 3 3L8.8 18.3l-4.2 1.1 1.1-4.2Z"/></svg></button>
+          </div>
+          <div class="lrow-s emp-r">مبيعات<span class="lockb" title="المسمى الوظيفي مرتبط بالبريف والمهام — مش قابل للتعديل"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span></div>
         </div>
         <span class="chip info"><i class="dot"></i>مشغول</span>
       </div>
+      <div class="emp-edit"></div>
       <div class="divider" style="margin:12px 0"></div>
       <div class="kv tiny">
         <dt>المهمة الحالية</dt><dd>متابعة عميل Obaid</dd>
@@ -1446,17 +1498,21 @@ details.tech pre{background:rgba(2,6,14,.7);border:1px solid var(--line-soft);bo
         <dt>مهام مكتملة</dt><dd class="num">11</dd>
         <dt>تقييم</dt><dd class="num"><span dir="ltr">4.6 / 5</span></dd>
       </div>
-      <div class="row" style="margin-top:12px;gap:7px"><button class="btn btn-ghost btn-sm " onclick="openTpl('تعيين مهمة — أحمد ماهر','tpl-assign')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>تعيين مهمة</span></button><button class="btn btn-quiet btn-sm " onclick="openTpl('ملف أحمد ماهر','tpl-employee')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.7-3.6 3.5-5.6 7.2-5.6s6.5 2 7.2 5.6"/></svg><span>الملف</span></button><button class="icon-btn" title="تعديل الاسم والمسمى" onclick="empEditMode(true,'أحمد ماهر')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 4.6a2.1 2.1 0 0 1 3 3L8.8 18.3l-4.2 1.1 1.1-4.2Z"/></svg></button></div>
+      <div class="row" style="margin-top:12px;gap:7px"><button class="btn btn-ghost btn-sm " onclick="openTpl('تعيين مهمة — أحمد ماهر','tpl-assign')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>تعيين مهمة</span></button><button class="btn btn-quiet btn-sm " onclick="openTpl('ملف أحمد ماهر','tpl-employee')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.7-3.6 3.5-5.6 7.2-5.6s6.5 2 7.2 5.6"/></svg><span>الملف</span></button></div>
     </div>
     <div class="card pad" data-emp="هدى كمال">
       <div class="row" style="align-items:flex-start">
         <span class="avatar tone-cyan" style="--as:42px">ه</span>
         <div style="flex:1;min-width:0">
-          <div class="lrow-t emp-n" style="font-size:14px">هدى كمال</div>
-          <div class="lrow-s emp-r">مشتريات</div>
+          <div class="row" style="gap:5px;align-items:center">
+            <div class="lrow-t emp-n" style="font-size:14px">هدى كمال</div>
+            <button class="icon-btn emp-pen" title="إعادة تسمية" onclick="empRename(this.closest('.card').dataset.emp)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 4.6a2.1 2.1 0 0 1 3 3L8.8 18.3l-4.2 1.1 1.1-4.2Z"/></svg></button>
+          </div>
+          <div class="lrow-s emp-r">مشتريات<span class="lockb" title="المسمى الوظيفي مرتبط بالبريف والمهام — مش قابل للتعديل"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span></div>
         </div>
         <span class="chip ok"><i class="dot"></i>متاحة</span>
       </div>
+      <div class="emp-edit"></div>
       <div class="divider" style="margin:12px 0"></div>
       <div class="kv tiny">
         <dt>المهمة الحالية</dt><dd>مقارنة موردين Softgel</dd>
@@ -1464,17 +1520,21 @@ details.tech pre{background:rgba(2,6,14,.7);border:1px solid var(--line-soft);bo
         <dt>مهام مكتملة</dt><dd class="num">8</dd>
         <dt>تقييم</dt><dd class="num"><span dir="ltr">4.5 / 5</span></dd>
       </div>
-      <div class="row" style="margin-top:12px;gap:7px"><button class="btn btn-ghost btn-sm " onclick="openTpl('تعيين مهمة — هدى كمال','tpl-assign')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>تعيين مهمة</span></button><button class="btn btn-quiet btn-sm " onclick="openTpl('ملف هدى كمال','tpl-employee')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.7-3.6 3.5-5.6 7.2-5.6s6.5 2 7.2 5.6"/></svg><span>الملف</span></button><button class="icon-btn" title="تعديل الاسم والمسمى" onclick="empEditMode(true,'هدى كمال')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 4.6a2.1 2.1 0 0 1 3 3L8.8 18.3l-4.2 1.1 1.1-4.2Z"/></svg></button></div>
+      <div class="row" style="margin-top:12px;gap:7px"><button class="btn btn-ghost btn-sm " onclick="openTpl('تعيين مهمة — هدى كمال','tpl-assign')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>تعيين مهمة</span></button><button class="btn btn-quiet btn-sm " onclick="openTpl('ملف هدى كمال','tpl-employee')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.7-3.6 3.5-5.6 7.2-5.6s6.5 2 7.2 5.6"/></svg><span>الملف</span></button></div>
     </div>
     <div class="card pad" data-emp="طارق زكي">
       <div class="row" style="align-items:flex-start">
         <span class="avatar tone-violet" style="--as:42px">ط</span>
         <div style="flex:1;min-width:0">
-          <div class="lrow-t emp-n" style="font-size:14px">طارق زكي</div>
-          <div class="lrow-s emp-r">قانوني</div>
+          <div class="row" style="gap:5px;align-items:center">
+            <div class="lrow-t emp-n" style="font-size:14px">طارق زكي</div>
+            <button class="icon-btn emp-pen" title="إعادة تسمية" onclick="empRename(this.closest('.card').dataset.emp)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 4.6a2.1 2.1 0 0 1 3 3L8.8 18.3l-4.2 1.1 1.1-4.2Z"/></svg></button>
+          </div>
+          <div class="lrow-s emp-r">قانوني<span class="lockb" title="المسمى الوظيفي مرتبط بالبريف والمهام — مش قابل للتعديل"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span></div>
         </div>
         <span class="chip neutral"><i class="dot"></i>غير متصل</span>
       </div>
+      <div class="emp-edit"></div>
       <div class="divider" style="margin:12px 0"></div>
       <div class="kv tiny">
         <dt>المهمة الحالية</dt><dd>مراجعة NDA</dd>
@@ -1482,17 +1542,21 @@ details.tech pre{background:rgba(2,6,14,.7);border:1px solid var(--line-soft);bo
         <dt>مهام مكتملة</dt><dd class="num">5</dd>
         <dt>تقييم</dt><dd class="num"><span dir="ltr">4.8 / 5</span></dd>
       </div>
-      <div class="row" style="margin-top:12px;gap:7px"><button class="btn btn-ghost btn-sm " onclick="openTpl('تعيين مهمة — طارق زكي','tpl-assign')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>تعيين مهمة</span></button><button class="btn btn-quiet btn-sm " onclick="openTpl('ملف طارق زكي','tpl-employee')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.7-3.6 3.5-5.6 7.2-5.6s6.5 2 7.2 5.6"/></svg><span>الملف</span></button><button class="icon-btn" title="تعديل الاسم والمسمى" onclick="empEditMode(true,'طارق زكي')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 4.6a2.1 2.1 0 0 1 3 3L8.8 18.3l-4.2 1.1 1.1-4.2Z"/></svg></button></div>
+      <div class="row" style="margin-top:12px;gap:7px"><button class="btn btn-ghost btn-sm " onclick="openTpl('تعيين مهمة — طارق زكي','tpl-assign')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>تعيين مهمة</span></button><button class="btn btn-quiet btn-sm " onclick="openTpl('ملف طارق زكي','tpl-employee')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.7-3.6 3.5-5.6 7.2-5.6s6.5 2 7.2 5.6"/></svg><span>الملف</span></button></div>
     </div>
     <div class="card pad" data-emp="رنا إبراهيم">
       <div class="row" style="align-items:flex-start">
         <span class="avatar tone-green" style="--as:42px">ر</span>
         <div style="flex:1;min-width:0">
-          <div class="lrow-t emp-n" style="font-size:14px">رنا إبراهيم</div>
-          <div class="lrow-s emp-r">دعم عملاء</div>
+          <div class="row" style="gap:5px;align-items:center">
+            <div class="lrow-t emp-n" style="font-size:14px">رنا إبراهيم</div>
+            <button class="icon-btn emp-pen" title="إعادة تسمية" onclick="empRename(this.closest('.card').dataset.emp)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 4.6a2.1 2.1 0 0 1 3 3L8.8 18.3l-4.2 1.1 1.1-4.2Z"/></svg></button>
+          </div>
+          <div class="lrow-s emp-r">دعم عملاء<span class="lockb" title="المسمى الوظيفي مرتبط بالبريف والمهام — مش قابل للتعديل"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span></div>
         </div>
         <span class="chip ok"><i class="dot"></i>متاحة</span>
       </div>
+      <div class="emp-edit"></div>
       <div class="divider" style="margin:12px 0"></div>
       <div class="kv tiny">
         <dt>المهمة الحالية</dt><dd>ردود على استفسارات</dd>
@@ -1500,17 +1564,21 @@ details.tech pre{background:rgba(2,6,14,.7);border:1px solid var(--line-soft);bo
         <dt>مهام مكتملة</dt><dd class="num">27</dd>
         <dt>تقييم</dt><dd class="num"><span dir="ltr">4.9 / 5</span></dd>
       </div>
-      <div class="row" style="margin-top:12px;gap:7px"><button class="btn btn-ghost btn-sm " onclick="openTpl('تعيين مهمة — رنا إبراهيم','tpl-assign')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>تعيين مهمة</span></button><button class="btn btn-quiet btn-sm " onclick="openTpl('ملف رنا إبراهيم','tpl-employee')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.7-3.6 3.5-5.6 7.2-5.6s6.5 2 7.2 5.6"/></svg><span>الملف</span></button><button class="icon-btn" title="تعديل الاسم والمسمى" onclick="empEditMode(true,'رنا إبراهيم')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 4.6a2.1 2.1 0 0 1 3 3L8.8 18.3l-4.2 1.1 1.1-4.2Z"/></svg></button></div>
+      <div class="row" style="margin-top:12px;gap:7px"><button class="btn btn-ghost btn-sm " onclick="openTpl('تعيين مهمة — رنا إبراهيم','tpl-assign')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>تعيين مهمة</span></button><button class="btn btn-quiet btn-sm " onclick="openTpl('ملف رنا إبراهيم','tpl-employee')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.7-3.6 3.5-5.6 7.2-5.6s6.5 2 7.2 5.6"/></svg><span>الملف</span></button></div>
     </div>
     <div class="card pad" data-emp="زياد فؤاد">
       <div class="row" style="align-items:flex-start">
         <span class="avatar tone-amber" style="--as:42px">ز</span>
         <div style="flex:1;min-width:0">
-          <div class="lrow-t emp-n" style="font-size:14px">زياد فؤاد</div>
-          <div class="lrow-s emp-r">تحليل مالي</div>
+          <div class="row" style="gap:5px;align-items:center">
+            <div class="lrow-t emp-n" style="font-size:14px">زياد فؤاد</div>
+            <button class="icon-btn emp-pen" title="إعادة تسمية" onclick="empRename(this.closest('.card').dataset.emp)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 4.6a2.1 2.1 0 0 1 3 3L8.8 18.3l-4.2 1.1 1.1-4.2Z"/></svg></button>
+          </div>
+          <div class="lrow-s emp-r">تحليل مالي<span class="lockb" title="المسمى الوظيفي مرتبط بالبريف والمهام — مش قابل للتعديل"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span></div>
         </div>
         <span class="chip info"><i class="dot"></i>مشغول</span>
       </div>
+      <div class="emp-edit"></div>
       <div class="divider" style="margin:12px 0"></div>
       <div class="kv tiny">
         <dt>المهمة الحالية</dt><dd>توقعات التكلفة</dd>
@@ -1518,17 +1586,21 @@ details.tech pre{background:rgba(2,6,14,.7);border:1px solid var(--line-soft);bo
         <dt>مهام مكتملة</dt><dd class="num">9</dd>
         <dt>تقييم</dt><dd class="num"><span dir="ltr">4.7 / 5</span></dd>
       </div>
-      <div class="row" style="margin-top:12px;gap:7px"><button class="btn btn-ghost btn-sm " onclick="openTpl('تعيين مهمة — زياد فؤاد','tpl-assign')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>تعيين مهمة</span></button><button class="btn btn-quiet btn-sm " onclick="openTpl('ملف زياد فؤاد','tpl-employee')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.7-3.6 3.5-5.6 7.2-5.6s6.5 2 7.2 5.6"/></svg><span>الملف</span></button><button class="icon-btn" title="تعديل الاسم والمسمى" onclick="empEditMode(true,'زياد فؤاد')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 4.6a2.1 2.1 0 0 1 3 3L8.8 18.3l-4.2 1.1 1.1-4.2Z"/></svg></button></div>
+      <div class="row" style="margin-top:12px;gap:7px"><button class="btn btn-ghost btn-sm " onclick="openTpl('تعيين مهمة — زياد فؤاد','tpl-assign')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>تعيين مهمة</span></button><button class="btn btn-quiet btn-sm " onclick="openTpl('ملف زياد فؤاد','tpl-employee')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.7-3.6 3.5-5.6 7.2-5.6s6.5 2 7.2 5.6"/></svg><span>الملف</span></button></div>
     </div>
     <div class="card pad" data-emp="سلمى يوسف">
       <div class="row" style="align-items:flex-start">
         <span class="avatar tone-violet" style="--as:42px">س</span>
         <div style="flex:1;min-width:0">
-          <div class="lrow-t emp-n" style="font-size:14px">سلمى يوسف</div>
-          <div class="lrow-s emp-r">محتوى</div>
+          <div class="row" style="gap:5px;align-items:center">
+            <div class="lrow-t emp-n" style="font-size:14px">سلمى يوسف</div>
+            <button class="icon-btn emp-pen" title="إعادة تسمية" onclick="empRename(this.closest('.card').dataset.emp)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 4.6a2.1 2.1 0 0 1 3 3L8.8 18.3l-4.2 1.1 1.1-4.2Z"/></svg></button>
+          </div>
+          <div class="lrow-s emp-r">محتوى<span class="lockb" title="المسمى الوظيفي مرتبط بالبريف والمهام — مش قابل للتعديل"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span></div>
         </div>
         <span class="chip ok"><i class="dot"></i>متاحة</span>
       </div>
+      <div class="emp-edit"></div>
       <div class="divider" style="margin:12px 0"></div>
       <div class="kv tiny">
         <dt>المهمة الحالية</dt><dd>مقالات المدونة</dd>
@@ -1536,17 +1608,21 @@ details.tech pre{background:rgba(2,6,14,.7);border:1px solid var(--line-soft);bo
         <dt>مهام مكتملة</dt><dd class="num">16</dd>
         <dt>تقييم</dt><dd class="num"><span dir="ltr">4.6 / 5</span></dd>
       </div>
-      <div class="row" style="margin-top:12px;gap:7px"><button class="btn btn-ghost btn-sm " onclick="openTpl('تعيين مهمة — سلمى يوسف','tpl-assign')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>تعيين مهمة</span></button><button class="btn btn-quiet btn-sm " onclick="openTpl('ملف سلمى يوسف','tpl-employee')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.7-3.6 3.5-5.6 7.2-5.6s6.5 2 7.2 5.6"/></svg><span>الملف</span></button><button class="icon-btn" title="تعديل الاسم والمسمى" onclick="empEditMode(true,'سلمى يوسف')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 4.6a2.1 2.1 0 0 1 3 3L8.8 18.3l-4.2 1.1 1.1-4.2Z"/></svg></button></div>
+      <div class="row" style="margin-top:12px;gap:7px"><button class="btn btn-ghost btn-sm " onclick="openTpl('تعيين مهمة — سلمى يوسف','tpl-assign')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>تعيين مهمة</span></button><button class="btn btn-quiet btn-sm " onclick="openTpl('ملف سلمى يوسف','tpl-employee')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.7-3.6 3.5-5.6 7.2-5.6s6.5 2 7.2 5.6"/></svg><span>الملف</span></button></div>
     </div>
     <div class="card pad" data-emp="مصطفى عادل">
       <div class="row" style="align-items:flex-start">
         <span class="avatar tone-cyan" style="--as:42px">م</span>
         <div style="flex:1;min-width:0">
-          <div class="lrow-t emp-n" style="font-size:14px">مصطفى عادل</div>
-          <div class="lrow-s emp-r">أتمتة</div>
+          <div class="row" style="gap:5px;align-items:center">
+            <div class="lrow-t emp-n" style="font-size:14px">مصطفى عادل</div>
+            <button class="icon-btn emp-pen" title="إعادة تسمية" onclick="empRename(this.closest('.card').dataset.emp)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 4.6a2.1 2.1 0 0 1 3 3L8.8 18.3l-4.2 1.1 1.1-4.2Z"/></svg></button>
+          </div>
+          <div class="lrow-s emp-r">أتمتة<span class="lockb" title="المسمى الوظيفي مرتبط بالبريف والمهام — مش قابل للتعديل"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span></div>
         </div>
         <span class="chip info"><i class="dot"></i>مشغول</span>
       </div>
+      <div class="emp-edit"></div>
       <div class="divider" style="margin:12px 0"></div>
       <div class="kv tiny">
         <dt>المهمة الحالية</dt><dd>سكربت تقارير يومية</dd>
@@ -1554,17 +1630,21 @@ details.tech pre{background:rgba(2,6,14,.7);border:1px solid var(--line-soft);bo
         <dt>مهام مكتملة</dt><dd class="num">12</dd>
         <dt>تقييم</dt><dd class="num"><span dir="ltr">4.8 / 5</span></dd>
       </div>
-      <div class="row" style="margin-top:12px;gap:7px"><button class="btn btn-ghost btn-sm " onclick="openTpl('تعيين مهمة — مصطفى عادل','tpl-assign')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>تعيين مهمة</span></button><button class="btn btn-quiet btn-sm " onclick="openTpl('ملف مصطفى عادل','tpl-employee')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.7-3.6 3.5-5.6 7.2-5.6s6.5 2 7.2 5.6"/></svg><span>الملف</span></button><button class="icon-btn" title="تعديل الاسم والمسمى" onclick="empEditMode(true,'مصطفى عادل')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 4.6a2.1 2.1 0 0 1 3 3L8.8 18.3l-4.2 1.1 1.1-4.2Z"/></svg></button></div>
+      <div class="row" style="margin-top:12px;gap:7px"><button class="btn btn-ghost btn-sm " onclick="openTpl('تعيين مهمة — مصطفى عادل','tpl-assign')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>تعيين مهمة</span></button><button class="btn btn-quiet btn-sm " onclick="openTpl('ملف مصطفى عادل','tpl-employee')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.7-3.6 3.5-5.6 7.2-5.6s6.5 2 7.2 5.6"/></svg><span>الملف</span></button></div>
     </div>
     <div class="card pad" data-emp="ياسمين حسن">
       <div class="row" style="align-items:flex-start">
         <span class="avatar tone-green" style="--as:42px">ي</span>
         <div style="flex:1;min-width:0">
-          <div class="lrow-t emp-n" style="font-size:14px">ياسمين حسن</div>
-          <div class="lrow-s emp-r">بحث سوق</div>
+          <div class="row" style="gap:5px;align-items:center">
+            <div class="lrow-t emp-n" style="font-size:14px">ياسمين حسن</div>
+            <button class="icon-btn emp-pen" title="إعادة تسمية" onclick="empRename(this.closest('.card').dataset.emp)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 4.6a2.1 2.1 0 0 1 3 3L8.8 18.3l-4.2 1.1 1.1-4.2Z"/></svg></button>
+          </div>
+          <div class="lrow-s emp-r">بحث سوق<span class="lockb" title="المسمى الوظيفي مرتبط بالبريف والمهام — مش قابل للتعديل"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span></div>
         </div>
         <span class="chip ok"><i class="dot"></i>متاحة</span>
       </div>
+      <div class="emp-edit"></div>
       <div class="divider" style="margin:12px 0"></div>
       <div class="kv tiny">
         <dt>المهمة الحالية</dt><dd>تحليل منافسين</dd>
@@ -1572,17 +1652,21 @@ details.tech pre{background:rgba(2,6,14,.7);border:1px solid var(--line-soft);bo
         <dt>مهام مكتملة</dt><dd class="num">7</dd>
         <dt>تقييم</dt><dd class="num"><span dir="ltr">4.5 / 5</span></dd>
       </div>
-      <div class="row" style="margin-top:12px;gap:7px"><button class="btn btn-ghost btn-sm " onclick="openTpl('تعيين مهمة — ياسمين حسن','tpl-assign')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>تعيين مهمة</span></button><button class="btn btn-quiet btn-sm " onclick="openTpl('ملف ياسمين حسن','tpl-employee')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.7-3.6 3.5-5.6 7.2-5.6s6.5 2 7.2 5.6"/></svg><span>الملف</span></button><button class="icon-btn" title="تعديل الاسم والمسمى" onclick="empEditMode(true,'ياسمين حسن')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 4.6a2.1 2.1 0 0 1 3 3L8.8 18.3l-4.2 1.1 1.1-4.2Z"/></svg></button></div>
+      <div class="row" style="margin-top:12px;gap:7px"><button class="btn btn-ghost btn-sm " onclick="openTpl('تعيين مهمة — ياسمين حسن','tpl-assign')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>تعيين مهمة</span></button><button class="btn btn-quiet btn-sm " onclick="openTpl('ملف ياسمين حسن','tpl-employee')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.7-3.6 3.5-5.6 7.2-5.6s6.5 2 7.2 5.6"/></svg><span>الملف</span></button></div>
     </div>
     <div class="card pad" data-emp="كريم رشاد">
       <div class="row" style="align-items:flex-start">
         <span class="avatar tone-amber" style="--as:42px">ك</span>
         <div style="flex:1;min-width:0">
-          <div class="lrow-t emp-n" style="font-size:14px">كريم رشاد</div>
-          <div class="lrow-s emp-r">جودة ومراجعة</div>
+          <div class="row" style="gap:5px;align-items:center">
+            <div class="lrow-t emp-n" style="font-size:14px">كريم رشاد</div>
+            <button class="icon-btn emp-pen" title="إعادة تسمية" onclick="empRename(this.closest('.card').dataset.emp)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 4.6a2.1 2.1 0 0 1 3 3L8.8 18.3l-4.2 1.1 1.1-4.2Z"/></svg></button>
+          </div>
+          <div class="lrow-s emp-r">جودة ومراجعة<span class="lockb" title="المسمى الوظيفي مرتبط بالبريف والمهام — مش قابل للتعديل"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span></div>
         </div>
         <span class="chip neutral"><i class="dot"></i>غير متصل</span>
       </div>
+      <div class="emp-edit"></div>
       <div class="divider" style="margin:12px 0"></div>
       <div class="kv tiny">
         <dt>المهمة الحالية</dt><dd>تدقيق مخرجات</dd>
@@ -1590,17 +1674,21 @@ details.tech pre{background:rgba(2,6,14,.7);border:1px solid var(--line-soft);bo
         <dt>مهام مكتملة</dt><dd class="num">10</dd>
         <dt>تقييم</dt><dd class="num"><span dir="ltr">4.7 / 5</span></dd>
       </div>
-      <div class="row" style="margin-top:12px;gap:7px"><button class="btn btn-ghost btn-sm " onclick="openTpl('تعيين مهمة — كريم رشاد','tpl-assign')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>تعيين مهمة</span></button><button class="btn btn-quiet btn-sm " onclick="openTpl('ملف كريم رشاد','tpl-employee')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.7-3.6 3.5-5.6 7.2-5.6s6.5 2 7.2 5.6"/></svg><span>الملف</span></button><button class="icon-btn" title="تعديل الاسم والمسمى" onclick="empEditMode(true,'كريم رشاد')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 4.6a2.1 2.1 0 0 1 3 3L8.8 18.3l-4.2 1.1 1.1-4.2Z"/></svg></button></div>
+      <div class="row" style="margin-top:12px;gap:7px"><button class="btn btn-ghost btn-sm " onclick="openTpl('تعيين مهمة — كريم رشاد','tpl-assign')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>تعيين مهمة</span></button><button class="btn btn-quiet btn-sm " onclick="openTpl('ملف كريم رشاد','tpl-employee')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.7-3.6 3.5-5.6 7.2-5.6s6.5 2 7.2 5.6"/></svg><span>الملف</span></button></div>
     </div>
     <div class="card pad" data-emp="دينا سمير">
       <div class="row" style="align-items:flex-start">
         <span class="avatar tone-violet" style="--as:42px">د</span>
         <div style="flex:1;min-width:0">
-          <div class="lrow-t emp-n" style="font-size:14px">دينا سمير</div>
-          <div class="lrow-s emp-r">تنسيق مشاريع</div>
+          <div class="row" style="gap:5px;align-items:center">
+            <div class="lrow-t emp-n" style="font-size:14px">دينا سمير</div>
+            <button class="icon-btn emp-pen" title="إعادة تسمية" onclick="empRename(this.closest('.card').dataset.emp)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 4.6a2.1 2.1 0 0 1 3 3L8.8 18.3l-4.2 1.1 1.1-4.2Z"/></svg></button>
+          </div>
+          <div class="lrow-s emp-r">تنسيق مشاريع<span class="lockb" title="المسمى الوظيفي مرتبط بالبريف والمهام — مش قابل للتعديل"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span></div>
         </div>
         <span class="chip ok"><i class="dot"></i>متاحة</span>
       </div>
+      <div class="emp-edit"></div>
       <div class="divider" style="margin:12px 0"></div>
       <div class="kv tiny">
         <dt>المهمة الحالية</dt><dd>متابعة تسليمات Riva</dd>
@@ -1608,17 +1696,21 @@ details.tech pre{background:rgba(2,6,14,.7);border:1px solid var(--line-soft);bo
         <dt>مهام مكتملة</dt><dd class="num">13</dd>
         <dt>تقييم</dt><dd class="num"><span dir="ltr">4.8 / 5</span></dd>
       </div>
-      <div class="row" style="margin-top:12px;gap:7px"><button class="btn btn-ghost btn-sm " onclick="openTpl('تعيين مهمة — دينا سمير','tpl-assign')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>تعيين مهمة</span></button><button class="btn btn-quiet btn-sm " onclick="openTpl('ملف دينا سمير','tpl-employee')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.7-3.6 3.5-5.6 7.2-5.6s6.5 2 7.2 5.6"/></svg><span>الملف</span></button><button class="icon-btn" title="تعديل الاسم والمسمى" onclick="empEditMode(true,'دينا سمير')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 4.6a2.1 2.1 0 0 1 3 3L8.8 18.3l-4.2 1.1 1.1-4.2Z"/></svg></button></div>
+      <div class="row" style="margin-top:12px;gap:7px"><button class="btn btn-ghost btn-sm " onclick="openTpl('تعيين مهمة — دينا سمير','tpl-assign')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>تعيين مهمة</span></button><button class="btn btn-quiet btn-sm " onclick="openTpl('ملف دينا سمير','tpl-employee')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.7-3.6 3.5-5.6 7.2-5.6s6.5 2 7.2 5.6"/></svg><span>الملف</span></button></div>
     </div>
     <div class="card pad" data-emp="علي حسن">
       <div class="row" style="align-items:flex-start">
         <span class="avatar tone-cyan" style="--as:42px">ع</span>
         <div style="flex:1;min-width:0">
-          <div class="lrow-t emp-n" style="font-size:14px">علي حسن</div>
-          <div class="lrow-s emp-r">بيانات</div>
+          <div class="row" style="gap:5px;align-items:center">
+            <div class="lrow-t emp-n" style="font-size:14px">علي حسن</div>
+            <button class="icon-btn emp-pen" title="إعادة تسمية" onclick="empRename(this.closest('.card').dataset.emp)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 4.6a2.1 2.1 0 0 1 3 3L8.8 18.3l-4.2 1.1 1.1-4.2Z"/></svg></button>
+          </div>
+          <div class="lrow-s emp-r">بيانات<span class="lockb" title="المسمى الوظيفي مرتبط بالبريف والمهام — مش قابل للتعديل"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span></div>
         </div>
         <span class="chip info"><i class="dot"></i>مشغول</span>
       </div>
+      <div class="emp-edit"></div>
       <div class="divider" style="margin:12px 0"></div>
       <div class="kv tiny">
         <dt>المهمة الحالية</dt><dd>تنظيف قاعدة العملاء</dd>
@@ -1626,29 +1718,29 @@ details.tech pre{background:rgba(2,6,14,.7);border:1px solid var(--line-soft);bo
         <dt>مهام مكتملة</dt><dd class="num">6</dd>
         <dt>تقييم</dt><dd class="num"><span dir="ltr">4.4 / 5</span></dd>
       </div>
-      <div class="row" style="margin-top:12px;gap:7px"><button class="btn btn-ghost btn-sm " onclick="openTpl('تعيين مهمة — علي حسن','tpl-assign')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>تعيين مهمة</span></button><button class="btn btn-quiet btn-sm " onclick="openTpl('ملف علي حسن','tpl-employee')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.7-3.6 3.5-5.6 7.2-5.6s6.5 2 7.2 5.6"/></svg><span>الملف</span></button><button class="icon-btn" title="تعديل الاسم والمسمى" onclick="empEditMode(true,'علي حسن')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 4.6a2.1 2.1 0 0 1 3 3L8.8 18.3l-4.2 1.1 1.1-4.2Z"/></svg></button></div>
+      <div class="row" style="margin-top:12px;gap:7px"><button class="btn btn-ghost btn-sm " onclick="openTpl('تعيين مهمة — علي حسن','tpl-assign')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>تعيين مهمة</span></button><button class="btn btn-quiet btn-sm " onclick="openTpl('ملف علي حسن','tpl-employee')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.7-3.6 3.5-5.6 7.2-5.6s6.5 2 7.2 5.6"/></svg><span>الملف</span></button></div>
     </div></div>
 <script>
 var STORE_KEY = 'mario.staff.v1';
-var MEM = {};
+var MEM = {}, BULK = false;
 function staffGet(){ try { var v = localStorage.getItem(STORE_KEY); if (v) return JSON.parse(v); } catch(e){} return MEM; }
 function staffPut(o){ MEM = o; try { localStorage.setItem(STORE_KEY, JSON.stringify(o)); return true; } catch(e){ return false; } }
+function esc(x){ return String(x==null?'':x).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function shortOf(v, key){ return (v && v.s) ? v.s : String(key||'').split(' ')[0]; }
 function applyEmployees(){
   var o = staffGet();
   qsa('.card[data-emp]').forEach(function(c){
     var k = c.dataset.emp, v = o[k]; if (!v) return;
-    var n = c.querySelector('.emp-n'), r = c.querySelector('.emp-r');
-    if (n && !n.querySelector('input')) n.textContent = v.n || k;
-    if (r && !r.querySelector('input')) r.textContent = v.r || r.dataset.orig || r.textContent;
+    var n = c.querySelector('.emp-n');
+    if (n && !c.querySelector('.emp-edit.on')) n.textContent = v.n || k;
   });
 }
 function applyFaces(){
   var o = staffGet();
   qsa('.fcard[data-nm]').forEach(function(c){
     var v = o[c.dataset.nm]; if (!v) return;
-    var n = c.querySelector('.fname'), r = c.querySelector('.frole');
+    var n = c.querySelector('.fname');
     if (n) n.textContent = v.n || c.dataset.nm;
-    if (r && v.r) r.textContent = v.r;
   });
 }
 function applyOffice(){
@@ -1656,63 +1748,108 @@ function applyOffice(){
   var o = staffGet();
   qsa('.emp[data-nm]').forEach(function(g){
     var k = g.dataset.nm, v = o[k]; if (!v) return;
-    var i = +g.dataset.i; if (NAMES[i]) { NAMES[i].n = v.n || k; if (v.r) NAMES[i].r = v.r; }
-    var t = g.querySelector('text'); if (t) t.textContent = (v.n || k).split(' ')[0];
-    var ti = g.querySelector('title'); if (ti) ti.textContent = (v.n || k) + ' — ' + (v.r || '') + ' — ' + (STAFF_ST[i] || '');
+    var i = +g.dataset.i;
+    if (NAMES[i]) NAMES[i].n = v.n || k;
+    var t = g.querySelector('text'); if (t) t.textContent = shortOf(v, k);
+    var ti = g.querySelector('title'); if (ti) ti.textContent = (v.n || k) + ' — ' + (NAMES[i] ? NAMES[i].r : '') + ' — ' + (STAFF_ST[i] || '');
   });
 }
 function applyStaff(){ applyEmployees(); applyFaces(); applyOffice(); }
-function empEditMode(on, focusName){
-  var sc = qs('#s-employees'), bar = qs('#empEditBar');
+
+function closeEditors(){
+  qsa('.card[data-emp] .emp-edit').forEach(function(e){ e.classList.remove('on'); e.innerHTML = ''; });
+  qsa('.card[data-emp] .emp-n').forEach(function(n){ n.style.display = ''; });
+  qsa('.card[data-emp] .emp-pen').forEach(function(b){ b.style.display = ''; });
+  BULK = false;
+}
+function empRename(name){
+  if (BULK) closeEditors();
+  var c = qs('.card[data-emp="' + name + '"]'); if (!c) return;
+  closeEditors();
+  var o = staffGet(), v = o[name] || {};
+  var full = v.n || name, sh = v.s || String(name).split(' ')[0];
+  var box = c.querySelector('.emp-edit');
+  box.innerHTML =
+    '<div class="rn"><input class="inp emp-in" id="rnFull" value="' + esc(full) + '" placeholder="الاسم الكامل">' +
+    '<button class="btn btn-primary btn-xs" onclick="empRenameSave(this.closest(\'.card\').dataset.emp)">حفظ</button>' +
+    '<button class="btn btn-quiet btn-xs" onclick="closeEditors()">إلغاء</button></div>' +
+    '<div class="rn" style="margin-top:6px"><input class="inp emp-in" id="rnShort" value="' + esc(sh) + '" placeholder="اسم مختصر (بيظهر على خريطة المكتب)"></div>' +
+    '<div class="tiny dim" style="margin-top:5px">المسمى الوظيفي مش بيتعدل — مرتبط بالبريف والمهام اللي بيقدر ينفذها.</div>';
+  c.querySelector('.emp-n').style.display = 'none';
+  c.querySelector('.emp-pen').style.display = 'none';
+  box.classList.add('on');
+  var i = qs('#rnFull');
+  if (i) { i.focus(); i.select(); i.onkeydown = function(e){ if (e.key === 'Enter') empRenameSave(name); if (e.key === 'Escape') closeEditors(); }; }
+}
+function empRenameSave(name){
+  var full = ((qs('#rnFull')||{}).value || '').trim();
+  var sh = ((qs('#rnShort')||{}).value || '').trim();
+  if (!full) { toast('الاسم مينفعش يبقى فاضي','warn'); return; }
+  var o = staffGet(); o[name] = {n: full, s: sh};
+  var ok = staffPut(o);
+  closeEditors(); applyStaff();
+  toast(ok ? ('اتحفظ — "' + full + '" ظاهر في المكتب الافتراضي والوجوه') : ('التغيير ظاهر دلوقتي، بس المتصفح منع التخزين على file:// — هيتحفظ لما تفتح اللينك'), ok ? 'ok' : 'warn');
+}
+function empEditMode(on){
+  var bar = qs('#empEditBar'), sc = qs('#s-employees');
   if (on) {
+    closeEditors(); BULK = true;
     qsa('.card[data-emp]').forEach(function(c){
-      var n = c.querySelector('.emp-n'), r = c.querySelector('.emp-r');
-      if (!n || n.querySelector('input')) return;
-      if (!r.dataset.orig) r.dataset.orig = r.textContent.trim();
-      var nv = n.textContent.trim(), rv = r.dataset.orig;
-      n.innerHTML = '<input class="inp emp-in" data-f="n" value="' + nv.replace(/"/g,'&quot;') + '" placeholder="الاسم">';
-      r.innerHTML = '<input class="inp emp-in" data-f="r" value="' + rv.replace(/"/g,'&quot;') + '" placeholder="المسمى الوظيفي">';
+      var k = c.dataset.emp, o = staffGet(), v = o[k] || {};
+      var box = c.querySelector('.emp-edit');
+      box.innerHTML = '<div class="rn"><input class="inp emp-in" data-k="' + esc(k) + '" value="' + esc(v.n || k) + '" placeholder="الاسم"></div>';
+      c.querySelector('.emp-n').style.display = 'none';
+      c.querySelector('.emp-pen').style.display = 'none';
+      box.classList.add('on');
+      box.querySelector('input').addEventListener('input', empDirty);
     });
+    if (sc) sc.classList.add('edit-mode');
+    document.body.appendChild(bar);
+    document.body.classList.add('editing');
     bar.classList.add('on');
-    if (focusName) {
-      var card = qs('.card[data-emp="' + focusName + '"]');
-      var inp = card && card.querySelector('.emp-in');
-      if (inp) { inp.focus(); inp.select(); }
-    }
-    toast('وضع التحرير — غيّر الاسم أو المسمى واضغط حفظ','info');
+    empDirty();
+    toast('تحرير الأسماء — غيّر الاسم واضغط «حفظ الكل» في الشريط اللي تحت','info');
   } else {
-    qsa('.card[data-emp]').forEach(function(c){
-      var n = c.querySelector('.emp-n'), r = c.querySelector('.emp-r');
-      var nIn = n && n.querySelector('input'), rIn = r && r.querySelector('input');
-      if (nIn) n.textContent = c.dataset.emp;
-      if (rIn) r.textContent = r.dataset.orig || '';
-    });
+    closeEditors();
+    if (sc) sc.classList.remove('edit-mode');
+    document.body.classList.remove('editing');
     bar.classList.remove('on');
     applyStaff();
   }
 }
+function empDirty(){
+  var n = 0, o = staffGet();
+  qsa('.emp-edit.on input[data-k]').forEach(function(i){
+    var k = i.dataset.k, cur = (o[k] && o[k].n) || k;
+    if (i.value.trim() && i.value.trim() !== cur) n++;
+  });
+  var btn = qs('#empSaveBtn'), t = qs('#empDirty');
+  if (btn) btn.disabled = (n === 0);
+  if (t) { t.textContent = n === 0 ? 'مفيش تغيير' : (n + ' اسم متغيّر'); t.style.color = n === 0 ? '' : 'var(--ok)'; }
+  return n;
+}
 function empSave(){
   var o = staffGet(), n = 0;
-  qsa('.card[data-emp]').forEach(function(c){
-    var k = c.dataset.emp;
-    var ni = c.querySelector('.emp-in[data-f="n"]'), ri = c.querySelector('.emp-in[data-f="r"]');
-    if (!ni) return;
-    var nv = ni.value.trim() || k, rv = ri.value.trim();
-    if (nv !== k || rv !== (c.querySelector('.emp-r').dataset.orig || '')) { o[k] = {n: nv, r: rv}; n++; }
+  qsa('.emp-edit.on input[data-k]').forEach(function(i){
+    var k = i.dataset.k, nv = i.value.trim();
+    if (!nv) return;
+    var cur = (o[k] && o[k].n) || k;
+    if (nv !== cur) { o[k] = {n: nv, s: (o[k] && o[k].s) || ''}; n++; }
   });
+  if (!n) { toast('مفيش تغيير محتاج حفظ','info'); return; }
   var ok = staffPut(o);
   empEditMode(false);
-  toast(ok ? ('اتحفظ تعديل ' + n + ' موظف — ظاهر في المكتب الافتراضي والوجوه') : ('اتحفظ في الصفحة بس — المتصفح منع التخزين على file://، هيتحفظ لما تفتح اللينك'), ok ? 'ok' : 'warn');
+  toast(ok ? ('اتحفظ — ' + n + ' اسم جديد') : ('اتحفظ في الصفحة بس — المتصفح منع التخزين على file://'), ok ? 'ok' : 'warn');
+}
+function empEditCancel(){
+  var n = empDirty();
+  empEditMode(false);
+  toast(n ? 'اتلغى التحرير — مفيش حاجة اتغيرت' : 'خرجت من وضع التحرير','info');
 }
 function staffReset(){
   MEM = {}; try { localStorage.removeItem(STORE_KEY); } catch(e){}
-  qsa('.card[data-emp]').forEach(function(c){
-    var n = c.querySelector('.emp-n'), r = c.querySelector('.emp-r');
-    if (n) n.textContent = c.dataset.emp;
-    if (r) r.textContent = r.dataset.orig || '';
-  });
-  applyStaff();
-  toast('رجعت الأسماء والمسميات الأصلية','ok');
+  closeEditors(); applyStaff();
+  toast('رجعت الأسماء الأصلية','ok');
 }
 window.addEventListener('load', function(){ applyStaff(); if (location.search.indexOf('edit=1') > -1) empEditMode(true); });
 </script>

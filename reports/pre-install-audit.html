@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الفحص قبل التركيب · MARIO-AI</title>
+<link rel="stylesheet" href="reports.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">MARIO-<span>AI</span></div>
+  <div class="tag">تقارير</div>
+  <div class="spacer"></div>
+  <nav><a href="index.html">الفهرس</a><a href="../prototype/">البروتوتايب</a></nav>
+</header>
+<main>
+<h1>تقرير الفحص قبل التركيب</h1>
+<p class="sub">سكربت قراءة فقط: <span class="mono">mario_audit_readonly.py</span> — مكتوب ومُراجَع،
+ولم يُشغّل بعد على الجهاز.</p>
+
+<div class="note">
+الحالة: <b>لسه ما اشتغلش.</b> الجسر (cloudflared) على جهاز محمد كان واقع وقت التنفيذ
+(التونل بيرجع 530 والاسم الجديد مش بيتحل في الـDNS)، والسكربت بيتبعت ويشتغل من الجسر.
+أول ما الجسر يرجع: يتشغّل، وتتحط نتايجه هنا بنفس الشكل.
+</div>
+
+<h2>إيه اللي السكربت بيعمله بالظبط</h2>
+<ul class="clean">
+  <li><span class="mark">١</span><span>بيفتح قاعدة البيانات <span class="mono">mario.db</span> بـ <span class="mono">mode=ro</span> — أي محاولة كتابة بتفشل.</span></li>
+  <li><span class="mark">٢</span><span>بيقرا الملفات ويحسب <span class="mono">sha256</span> لكل ملف تحت <span class="mono">Core / Interface / tests / Libraries</span>.</span></li>
+  <li><span class="mark">٣</span><span>بيقرا اللوج وآخر 40 سطر، ويعدّ سطور الأخطاء.</span></li>
+  <li><span class="mark">٤</span><span>بيسأل عن المساحة الحرة على C: و D: و E: و F:.</span></li>
+  <li><span class="mark">٥</span><span>بيسأل إصدار Python في الـvenv و<b>pip freeze</b> (PySide6، fastapi، uvicorn…).</span></li>
+  <li><span class="mark">٦</span><span>بيدوّر على مفتاح تركيب، نسخ احتياطية، ومجلدات/ملفات فيها كلمة employee/prompt/agent.</span></li>
+  <li><span class="mark">٧</span><span>بيكتب 3 ملفات بس: <span class="mono">report.json</span> و <span class="mono">report.txt</span> و <span class="mono">files.sha256</span> في مجلد واحد.</span></li>
+</ul>
+
+<h2>الأمان</h2>
+<table>
+  <thead><tr><th>البند</th><th>الحالة</th></tr></thead>
+  <tbody>
+    <tr><td>تعديل أي ملف</td><td><span class="pill ok">مفيش</span> السكربت مش بيفتح أي ملف للكتابة غير مخرجاته</td></tr>
+    <tr><td>حذف أو نقل</td><td><span class="pill ok">مفيش</span> ولا استدعاء واحد لـ delete/move</td></tr>
+    <tr><td>التركيب أو التحديث</td><td><span class="pill ok">مفيش</span> مش بينادي mario-release ولا أي مثبّت</td></tr>
+    <tr><td>قاعدة البيانات</td><td><span class="pill ok">mode=ro</span> وأي كتابة بترجع خطأ بدل ما تعدّل</td></tr>
+    <tr><td>تشغيل البرنامج</td><td><span class="pill ok">لأ</span> مش بيبدأ التطبيق ولا السيرفر</td></tr>
+    <tr><td>اتصال بالنت</td><td><span class="pill ok">مفيش</span> كل حاجة محلية</td></tr>
+  </tbody>
+</table>
+
+<h2>اللي هيطلع في التقرير (شكل الجدول)</h2>
+<table>
+  <thead><tr><th>القسم</th><th>الحقول</th></tr></thead>
+  <tbody>
+    <tr><td>machine</td><td>النظام، البناء، المعالج، الرام، المساحات لكل قرص</td></tr>
+    <tr><td>install</td><td>النسخة من <span class="mono">-version</span> ومن <span class="mono">__init__.py</span>، وجود <span class="mono">installed.json</span>، أحجام المجلدات</td></tr>
+    <tr><td>database</td><td>الحجم، <span class="mono">integrity_check</span>، عدد الصفحات، وعدد صفوف كل جدول</td></tr>
+    <tr><td>config</td><td>مفاتيح الإعدادات فقط (مش القيم)، المزوّدين المفعّلين، اللغة</td></tr>
+    <tr><td>data_root</td><td>أحجام Backups / Models / Faces / web / temp</td></tr>
+    <tr><td>logs</td><td>الحجم، عدد السطور، عدد الأخطاء، آخر 40 سطر</td></tr>
+    <tr><td>manifest</td><td>عدد الملفات الموقّعة + بصمة <span class="mono">-version</span> و <span class="mono">MANIFEST.json</span></td></tr>
+  </tbody>
+</table>
+
+<h2>خط الأساس اللي عندنا دلوقتي (من غير السكربت)</h2>
+<div class="grid">
+  <div class="card"><b>0.16.19</b><small>النسخة المركّبة (<span class="mono">C:\MarioAI\-version</span>)</small></div>
+  <div class="card"><b>0.16.19</b><small>بصمة الصفحة (<span class="mono">E:\MarioAI_Data\web\.page-version</span>)</small></div>
+  <div class="card"><b>2,122</b><small>ملف برنامج في نسخة الباكب المُتحقَّق منها</small></div>
+  <div class="card"><b>91.1 GB</b><small>فاضي على E: بعد حذف 14 باكب قديم (93.2 GB)</small></div>
+</div>
+<footer>
+  كل الأرقام دي من سجلات التركيب والفحص الفعلية على جهاز محمد، مش تقديرات.
+  التواريخ بتوقيت القاهرة.
+</footer>
+</main>
+</body>
+</html>

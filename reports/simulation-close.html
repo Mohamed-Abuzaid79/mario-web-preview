@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إغلاق المحاكاة · MARIO-AI</title>
+<link rel="stylesheet" href="reports.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">MARIO-<span>AI</span></div>
+  <div class="tag">تقارير</div>
+  <div class="spacer"></div>
+  <nav><a href="index.html">الفهرس</a><a href="../prototype/">البروتوتايب</a></nav>
+</header>
+<main>
+<h1>تقرير إغلاق المحاكاة</h1>
+<p class="sub">نسخة المعاينة الآمنة والبروتوتايب: إيه اللي اتعمل، وإيه اللي اتقفل فعليًا.</p>
+
+<h2>١. نسخة المعاينة (الديمو)</h2>
+<table>
+  <thead><tr><th>البند</th><th>الحالة</th><th>التفصيل</th></tr></thead>
+  <tbody>
+    <tr><td>نفس كود الواجهة</td><td><span class="pill ok">تم</span></td><td>نفس index/app.js/styles.css، ومعاها <span class="mono">mock.js</span></td></tr>
+    <tr><td>صفر اتصال بالباك إند</td><td><span class="pill ok">تم</span></td><td>كل <span class="mono">fetch</span> بيترد من بيانات جوه الصفحة</td></tr>
+    <tr><td>بيانات وهمية</td><td><span class="pill ok">تم</span></td><td>6 أشخاص، 240 مجموعة، 24 ملف، محادثة من 6 رسائل</td></tr>
+    <tr><td>صور placeholders</td><td><span class="pill ok">تم</span></td><td>SVG مولّد في المتصفح، مفيش ملفات صور</td></tr>
+    <tr><td>أي إجراء شكلي</td><td><span class="pill ok">تم</span></td><td>الأزرار بتفتح وتنقّل، ومفيش حفظ أو حذف</td></tr>
+    <tr><td>مفيش بيانات شخصية</td><td><span class="pill ok">تم</span></td><td>مفيش صور من مكتبته ولا أسماء ناس ولا مسارات</td></tr>
+    <tr><td>منشور على GitHub Pages</td><td><span class="pill ok">تم</span></td><td><a href="https://mohamed-abuzaid79.github.io/mario-web-preview/">mario-web-preview</a></td></tr>
+  </tbody>
+</table>
+
+<h2>٢. البروتوتايب (التصميم الجديد)</h2>
+<table>
+  <thead><tr><th>البند</th><th>الحالة</th><th>التفصيل</th></tr></thead>
+  <tbody>
+    <tr><td>آخر نسخة مرفوعة</td><td><span class="pill ok">v9</span></td><td>5,776,459 بايت + 261 بايت سطر الفتح التلقائي</td></tr>
+    <tr><td>عدد الشاشات</td><td><span class="pill ok">18</span></td><td>home, chat, employees, tasks, projects, files, faces, memory, accounts, skills, activity, audit, settings, ia, ds…</td></tr>
+    <tr><td>يفتح من اللينك مباشرة</td><td><span class="pill ok">تم</span></td><td>كان بيفتح على هيكل فاضي؛ اتضاف سطر واحد يفتح <span class="mono">#home</span></td></tr>
+    <tr><td>اللينك</td><td><span class="pill ok">200</span></td><td><a href="../prototype/">/prototype/</a></td></tr>
+  </tbody>
+</table>
+
+<h2>٣. اللي اتقفل</h2>
+<ul class="clean">
+  <li><span class="mark">✓</span><span>الواجهة بقى لها نسخة معاينة آمنة تتبعت لأي حد من غير أي بيانات.</span></li>
+  <li><span class="mark">✓</span><span>البروتوتايب مرفوع ومتأكد منه بالحجم والبصمة على كل نسخة.</span></li>
+  <li><span class="mark">✓</span><span>مشكلة القرص المليان على E: اتحلت (0 GB ← 91.1 GB).</span></li>
+  <li><span class="mark">✓</span><span>مشكلة فشل إعداد مجلد الويب (WinError 5) اتضّح إنها كانت من المساحة، ومجرد رجوعها اتحلت.</span></li>
+</ul>
+
+<h2>٤. اللي لسه مفتوح</h2>
+<ul class="clean">
+  <li><span class="mark">!</span><span>سياسة الباكب (الاحتفاظ بآخر نسختين + مسح تلقائي) — اتطلب ومتعملش لسه.</span></li>
+  <li><span class="mark">!</span><span>الفحص القراءة فقط على الجهاز — مستني الجسر.</span></li>
+  <li><span class="mark">!</span><span>الوصول من بره (الجسر والتونل) بيتقطع كل شوية، وكل مرة بيتغير اللينك.</span></li>
+</ul>
+<footer>
+  كل الأرقام دي من سجلات التركيب والفحص الفعلية على جهاز محمد، مش تقديرات.
+  التواريخ بتوقيت القاهرة.
+</footer>
+</main>
+</body>
+</html>

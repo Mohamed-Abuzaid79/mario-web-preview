@@ -2583,10 +2583,10 @@ setTimeout(function(){ try{ offSel(0); offCounts(); }catch(e){} }, 400);
   </div>
 
   <div class="grid g4" style="margin-bottom:16px">
-    <div class="stat"><div class="row" style="align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><div class="stat-v num">2</div><div class="stat-l">شغالة الآن</div></div><span class="stat-ico2"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3 5 13.5h5.5L10 21l8.5-10.5H13Z"/></svg></span></div></div>
-    <div class="stat"><div class="row" style="align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><div class="stat-v num">2</div><div class="stat-l">تنتظر موافقة</div></div><span class="stat-ico2"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span></div></div>
-    <div class="stat"><div class="row" style="align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><div class="stat-v num">14</div><div class="stat-l">خلصت النهارده</div></div><span class="stat-ico2"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg></span></div></div>
-    <div class="stat"><div class="row" style="align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><div class="stat-v num">2.4د</div><div class="stat-l">متوسط زمن المهمة</div></div><span class="stat-ico2"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg></span></div></div>
+    <div class="stat"><div class="row" style="align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><div class="stat-v num">2</div><div class="stat-l">شغالة الآن</div></div><span class="stat-ico2"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3 5 13.5h5.5L10 21l8.5-10.5H13Z"/></svg></span></div><div class="stat-x"><span class="dim">على سقف 2 نشطين</span></div></div>
+    <div class="stat"><div class="row" style="align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><div class="stat-v num">2</div><div class="stat-l">تنتظر موافقة</div></div><span class="stat-ico2"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span></div><div class="stat-x"><span class="warn-t">محتاجة قرارك</span></div></div>
+    <div class="stat"><div class="row" style="align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><div class="stat-v num">14</div><div class="stat-l">خلصت النهارده</div></div><span class="stat-ico2"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg></span></div><div class="stat-x"><span class="dim">منهم 6 بمراجعة</span></div></div>
+    <div class="stat"><div class="row" style="align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><div class="stat-v num">2.4د</div><div class="stat-l">متوسط زمن المهمة</div></div><span class="stat-ico2"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg></span></div><div class="stat-x"><span class="dim">آخر 24 ساعة</span></div></div>
   </div>
 
   <div class="card pad">
@@ -2598,131 +2598,198 @@ setTimeout(function(){ try{ offSel(0); offCounts(); }catch(e){} }, 400);
         <button data-fbtn="tasks" onclick="filterRows('tasks','done',this)">مكتملة</button>
       </div>
       <div class="spacer"></div>
-      <div class="row" style="gap:6px"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16l-6 7v5.2l-4 1.8v-7Z"/></svg><span class="tiny dim">دوس على أي مهمة تشوف خطواتها</span></div>
+      <div class="row" style="gap:6px"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16l-6 7v5.2l-4 1.8v-7Z"/></svg><span class="tiny dim">دوس على أي مهمة تشوف خطواتها ومخرجاتها</span></div>
     </div>
     <table class="tbl">
-      <thead><tr><th>المهمة</th><th>الموظف</th><th>الحالة</th><th>التقدم</th><th>الخطوة الحالية</th><th>آخر تحديث</th><th></th></tr></thead>
+      <thead><tr><th>المهمة</th><th>الموظف المسؤول</th><th>الحالة</th><th>التقدم</th><th>الخطوة الحالية</th><th>آخر تحديث</th><th></th></tr></thead>
       <tbody>
-    <tr data-frow="tasks" data-ftags="running" onclick="openTpl('جمع أسعار 6 موردين — Softgel','tpl-task')">
-      <td><div class="lrow-t">جمع أسعار 6 موردين — Softgel</div><div class="lrow-s mono">T-1042</div></td>
-      <td><span class="row" style="gap:6px"><span class="avatar tone-cyan" style="--as:24px">ا</span><span class="small">الأبحاث</span></span></td>
+    <tr data-frow="tasks" data-ftags="running" onclick="taskDetail('T-1042')" style="cursor:pointer">
+      <td><div class="lrow-t" style="font-size:12.6px;line-height:1.45">جمع أسعار 6 موردين — Softgel</div><div class="lrow-s mono">T-1042</div></td>
+      <td><div class="lrow-t" style="font-size:11.6px;line-height:1.45">محلل الأبحاث والمعلومات</div><div class="lrow-s" dir="ltr" style="font-size:9.8px;text-align:right">Business & Research</div></td>
       <td><span class="chip info"><i class="dot"></i>شغالة</span></td>
-      <td style="min-width:110px"><div class="progress sm"><i style="width:48%"></i></div><div class="tiny dim" style="margin-top:4px">48%</div></td>
+      <td style="min-width:104px"><div class="progress sm"><i style="width:48%"></i></div><div class="tiny dim" style="margin-top:4px">48%</div></td>
       <td class="small muted">جمع الأسعار (2/4)</td>
       <td class="tiny dim">منذ 6 دقايق</td>
-      <td><button class="icon-btn" onclick="event.stopPropagation();toast('فتح المهمة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button></td>
+      <td><button class="icon-btn" onclick="event.stopPropagation();taskDetail('T-1042')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button></td>
     </tr>
-    <tr data-frow="tasks" data-ftags="done" onclick="openTpl('مقارنة عروض Riva','tpl-task')">
-      <td><div class="lrow-t">مقارنة عروض Riva</div><div class="lrow-s mono">T-1041</div></td>
-      <td><span class="row" style="gap:6px"><span class="avatar tone-cyan" style="--as:24px">ا</span><span class="small">المالي</span></span></td>
+    <tr data-frow="tasks" data-ftags="done" onclick="taskDetail('T-1041')" style="cursor:pointer">
+      <td><div class="lrow-t" style="font-size:12.6px;line-height:1.45">مقارنة عروض Riva</div><div class="lrow-s mono">T-1041</div></td>
+      <td><div class="lrow-t" style="font-size:11.6px;line-height:1.45">المحلل المالي والتجاري</div><div class="lrow-s" dir="ltr" style="font-size:9.8px;text-align:right">Business & Research</div></td>
       <td><span class="chip ok"><i class="dot"></i>مكتملة</span></td>
-      <td style="min-width:110px"><div class="progress sm"><i style="width:100%"></i></div><div class="tiny dim" style="margin-top:4px">100%</div></td>
+      <td style="min-width:104px"><div class="progress sm"><i style="width:100%"></i></div><div class="tiny dim" style="margin-top:4px">100%</div></td>
       <td class="small muted">تم — الملفات جاهزة</td>
       <td class="tiny dim">منذ دقيقتين</td>
-      <td><button class="icon-btn" onclick="event.stopPropagation();toast('فتح المهمة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button></td>
+      <td><button class="icon-btn" onclick="event.stopPropagation();taskDetail('T-1041')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button></td>
     </tr>
-    <tr data-frow="tasks" data-ftags="approval" onclick="openTpl('مسودة متابعة Riva','tpl-task')">
-      <td><div class="lrow-t">مسودة متابعة Riva</div><div class="lrow-s mono">T-1040</div></td>
-      <td><span class="row" style="gap:6px"><span class="avatar tone-cyan" style="--as:24px">ا</span><span class="small">المحتوى</span></span></td>
+    <tr data-frow="tasks" data-ftags="approval" onclick="taskDetail('T-1040')" style="cursor:pointer">
+      <td><div class="lrow-t" style="font-size:12.6px;line-height:1.45">مسودة متابعة Riva</div><div class="lrow-s mono">T-1040</div></td>
+      <td><div class="lrow-t" style="font-size:11.6px;line-height:1.45">متخصص كتابة المحتوى والإعلانات</div><div class="lrow-s" dir="ltr" style="font-size:9.8px;text-align:right">Marketing & Creative</div></td>
       <td><span class="chip warn"><i class="dot"></i>تنتظر موافقة</span></td>
-      <td style="min-width:110px"><div class="progress sm"><i style="width:88%"></i></div><div class="tiny dim" style="margin-top:4px">88%</div></td>
+      <td style="min-width:104px"><div class="progress sm"><i style="width:88%"></i></div><div class="tiny dim" style="margin-top:4px">88%</div></td>
       <td class="small muted">بانتظار قرارك على البريد</td>
       <td class="tiny dim">منذ 12 دقيقة</td>
-      <td><button class="icon-btn" onclick="event.stopPropagation();toast('فتح المهمة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button></td>
+      <td><button class="icon-btn" onclick="event.stopPropagation();taskDetail('T-1040')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button></td>
     </tr>
-    <tr data-frow="tasks" data-ftags="running" onclick="openTpl('مراجعة عقود التوريد','tpl-task')">
-      <td><div class="lrow-t">مراجعة عقود التوريد</div><div class="lrow-s mono">T-1039</div></td>
-      <td><span class="row" style="gap:6px"><span class="avatar tone-cyan" style="--as:24px">ا</span><span class="small">العمليات</span></span></td>
+    <tr data-frow="tasks" data-ftags="running" onclick="taskDetail('T-1039')" style="cursor:pointer">
+      <td><div class="lrow-t" style="font-size:12.6px;line-height:1.45">مراجعة عقود التوريد</div><div class="lrow-s mono">T-1039</div></td>
+      <td><div class="lrow-t" style="font-size:11.6px;line-height:1.45">مدير العمليات</div><div class="lrow-s" dir="ltr" style="font-size:9.8px;text-align:right">Executive Operations</div></td>
       <td><span class="chip info"><i class="dot"></i>شغالة</span></td>
-      <td style="min-width:110px"><div class="progress sm"><i style="width:26%"></i></div><div class="tiny dim" style="margin-top:4px">26%</div></td>
+      <td style="min-width:104px"><div class="progress sm"><i style="width:26%"></i></div><div class="tiny dim" style="margin-top:4px">26%</div></td>
       <td class="small muted">قراءة العقد الثاني (1/3)</td>
       <td class="tiny dim">منذ 8 دقايق</td>
-      <td><button class="icon-btn" onclick="event.stopPropagation();toast('فتح المهمة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button></td>
+      <td><button class="icon-btn" onclick="event.stopPropagation();taskDetail('T-1039')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button></td>
     </tr>
-    <tr data-frow="tasks" data-ftags="approval" onclick="openTpl('التقرير اليومي','tpl-task')">
-      <td><div class="lrow-t">التقرير اليومي</div><div class="lrow-s mono">T-1038</div></td>
-      <td><span class="row" style="gap:6px"><span class="avatar tone-cyan" style="--as:24px">ا</span><span class="small">المحتوى</span></span></td>
+    <tr data-frow="tasks" data-ftags="approval" onclick="taskDetail('T-1038')" style="cursor:pointer">
+      <td><div class="lrow-t" style="font-size:12.6px;line-height:1.45">التقرير اليومي</div><div class="lrow-s mono">T-1038</div></td>
+      <td><div class="lrow-t" style="font-size:11.6px;line-height:1.45">متخصص كتابة المحتوى والإعلانات</div><div class="lrow-s" dir="ltr" style="font-size:9.8px;text-align:right">Marketing & Creative</div></td>
       <td><span class="chip warn"><i class="dot"></i>تنتظر موافقة</span></td>
-      <td style="min-width:110px"><div class="progress sm"><i style="width:92%"></i></div><div class="tiny dim" style="margin-top:4px">92%</div></td>
+      <td style="min-width:104px"><div class="progress sm"><i style="width:92%"></i></div><div class="tiny dim" style="margin-top:4px">92%</div></td>
       <td class="small muted">بانتظار قرارك</td>
       <td class="tiny dim">منذ 34 دقيقة</td>
-      <td><button class="icon-btn" onclick="event.stopPropagation();toast('فتح المهمة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button></td>
+      <td><button class="icon-btn" onclick="event.stopPropagation();taskDetail('T-1038')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button></td>
     </tr>
-    <tr data-frow="tasks" data-ftags="done" onclick="openTpl('تلخيص 3 ملفات PDF','tpl-task')">
-      <td><div class="lrow-t">تلخيص 3 ملفات PDF</div><div class="lrow-s mono">T-1037</div></td>
-      <td><span class="row" style="gap:6px"><span class="avatar tone-cyan" style="--as:24px">ا</span><span class="small">المالي</span></span></td>
+    <tr data-frow="tasks" data-ftags="done" onclick="taskDetail('T-1037')" style="cursor:pointer">
+      <td><div class="lrow-t" style="font-size:12.6px;line-height:1.45">تلخيص 3 ملفات PDF</div><div class="lrow-s mono">T-1037</div></td>
+      <td><div class="lrow-t" style="font-size:11.6px;line-height:1.45">المحلل المالي والتجاري</div><div class="lrow-s" dir="ltr" style="font-size:9.8px;text-align:right">Business & Research</div></td>
       <td><span class="chip ok"><i class="dot"></i>مكتملة</span></td>
-      <td style="min-width:110px"><div class="progress sm"><i style="width:100%"></i></div><div class="tiny dim" style="margin-top:4px">100%</div></td>
+      <td style="min-width:104px"><div class="progress sm"><i style="width:100%"></i></div><div class="tiny dim" style="margin-top:4px">100%</div></td>
       <td class="small muted">تم</td>
       <td class="tiny dim">منذ ساعة</td>
-      <td><button class="icon-btn" onclick="event.stopPropagation();toast('فتح المهمة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button></td>
+      <td><button class="icon-btn" onclick="event.stopPropagation();taskDetail('T-1037')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button></td>
     </tr></tbody>
     </table>
+    <div class="note" style="margin-top:14px"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 5 6.2v5.4c0 4.2 2.9 7.6 7 8.9 4.1-1.3 7-4.7 7-8.9V6.2Z"/><path d="m9.2 12 2 2 3.6-3.8"/></svg>
+      <div>أي مهمة فيها إجراء خارجي (إرسال، تعديل ملف، شراء) بتوقف عند خطوة موافقة، ومش بتكمل غير بقرارك.</div>
+    </div>
   </div>
+  <script>var ICO = {"check": "<svg class=\"ic \" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 12.5 4.5 4.5L19 7\"/></svg>", "search": "<svg class=\"ic \" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10.8\" cy=\"10.8\" r=\"6.3\"/><path d=\"m15.5 15.5 4 4\"/></svg>", "clock": "<svg class=\"ic \" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 1.8\"/></svg>", "files": "<svg class=\"ic \" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 3.5H8A2.5 2.5 0 0 0 5.5 6v12A2.5 2.5 0 0 0 8 20.5h8a2.5 2.5 0 0 0 2.5-2.5V8Z\"/><path d=\"M13.8 3.6V8h4.5\"/><path d=\"M9 12.5h6M9 16h4\"/></svg>"};
+  var TD = {"T-1042": {"n": "جمع أسعار 6 موردين — Softgel", "e": "محلل الأبحاث والمعلومات", "d": "Business & Research", "st": "running", "lb": "شغالة", "pct": 48, "step": "جمع الأسعار (2/4)", "upd": "منذ 6 دقايق", "src": "محادثة · لوحة القيادة", "steps": [["تحديد الموردين المستهدفين", "6 موردين · تم", "done"], ["جمع الأسعار", "3 من 6 خلصوا", "run"], ["المقارنة والتلخيص", "مستنية الجمع", "wait"], ["موافقة قبل التواصل", "أي مراسلة للموردين بتوقف عندك", "wait"]], "out": [], "act": ["إلغاء المهمة"]}, "T-1041": {"n": "مقارنة عروض Riva", "e": "المحلل المالي والتجاري", "d": "Business & Research", "st": "done", "lb": "مكتملة", "pct": 100, "step": "تم — الملفات جاهزة", "upd": "منذ دقيقتين", "src": "محادثة مشروع Riva", "steps": [["قراءة العرضين", "6 أعمدة · 20 صف", "done"], ["المقارنة على السعر والمهلة", "فرق 2,600 دولار", "done"], ["تجهيز الملفات", "PDF + Excel", "done"]], "out": ["مقارنة-عروض-Riva.pdf", "تفصيل-التكلفة.xlsx"], "act": ["فتح الملفات"]}, "T-1040": {"n": "مسودة متابعة Riva", "e": "متخصص كتابة المحتوى والإعلانات", "d": "Marketing & Creative", "st": "approval", "lb": "تنتظر موافقة", "pct": 88, "step": "بانتظار قرارك على البريد", "upd": "منذ 12 دقيقة", "src": "محادثة مشروع Riva", "steps": [["تجميع نقاط المتابعة", "من المقارنة والذاكرة", "done"], ["كتابة المسودة", "بالعربي · أسلوب محمد", "done"], ["موافقة قبل الإرسال", "إلى ahmed.hany@example.com", "wait"]], "out": ["مسودة-متابعة-Riva.eml"], "act": ["مراجعة المسودة", "رفض"]}, "T-1039": {"n": "مراجعة عقود التوريد", "e": "مدير العمليات", "d": "Executive Operations", "st": "running", "lb": "شغالة", "pct": 26, "step": "قراءة العقد الثاني (1/3)", "upd": "منذ 8 دقايق", "src": "مهمة مجدولة · مدير العمليات", "steps": [["قراءة العقد الثاني", "1 من 3", "run"], ["مقارنة البنود بالعقد الأول", "مدة، دفع، جزاءات", "wait"], ["ملخص المخاطر", "قبل أي توقيع", "wait"]], "out": [], "act": ["إلغاء المهمة"]}, "T-1038": {"n": "التقرير اليومي", "e": "متخصص كتابة المحتوى والإعلانات", "d": "Marketing & Creative", "st": "approval", "lb": "تنتظر موافقة", "pct": 92, "step": "بانتظار قرارك", "upd": "منذ 34 دقيقة", "src": "إجراء مجدول · كل يوم 5 م", "steps": [["تجميع مهام اليوم", "ملخص + ملفات", "done"], ["صياغة التقرير بالعربي", "أسلوب محمد", "done"], ["موافقة قبل الإرسال", "إلى المدير المباشر", "wait"]], "out": ["التقرير-اليومي.docx"], "act": ["مراجعة المسودة"]}, "T-1037": {"n": "تلخيص 3 ملفات PDF", "e": "المحلل المالي والتجاري", "d": "Business & Research", "st": "done", "lb": "مكتملة", "pct": 100, "step": "تم", "upd": "منذ ساعة", "src": "محادثة", "steps": [["قراءة الملفات الثلاثة", "12 صفحة", "done"], ["التلخيص", "نقاط + أرقام", "done"]], "out": ["ملخص-3-ملفات.pdf"], "act": ["فتح الملف"]}};
+  function taskAct(a){ toast(a + ' (نموذج)'); }
+  function taskDetail(tid){
+    var t = TD[tid]; if (!t) return;
+    var tone = t.st === 'done' ? 'ok' : (t.st === 'approval' ? 'warn' : 'info');
+    var steps = (t.steps || []).map(function(s){
+      var ic = s[2] === 'done' ? 'check' : (s[2] === 'run' ? 'search' : 'clock');
+      return '<div class="step ' + s[2] + '"><span class="step-dot">' + (ICO[ic] || '') + '</span>' +
+        '<div><div class="step-t">' + s[0] + '</div><div class="step-s">' + s[1] + '</div></div></div>';
+    }).join('');
+    var out = (t.out && t.out.length)
+      ? t.out.map(function(f){ return '<div class="lrow" style="padding:6px 0;cursor:default"><span class="ico-tile">' + ICO.files + '</span><div style="flex:1"><div class="lrow-t" style="font-size:11.8px">' + f + '</div></div></div>'; }).join('')
+      : '<div class="tiny dim">لسه مفيش ملفات ناتجة.</div>';
+    var acts = (t.act || []).map(function(a){ return '<button class="btn btn-quiet btn-sm" onclick="taskAct(this.textContent)">' + a + '</button>'; }).join('');
+    var html = '<div class="row" style="gap:8px;margin-bottom:10px"><span class="chip ' + tone + '"><i class="dot"></i>' + t.lb + '</span>' +
+      '<span class="tiny dim mono">' + tid + '</span><div class="spacer"></div><span class="tiny dim">' + t.upd + '</span></div>' +
+      '<div class="row" style="margin:6px 0 5px"><span class="tiny dim">التقدم</span><span class="tiny dim" style="margin-inline-start:auto">' + t.pct + '%</span></div>' +
+      '<div style="height:7px;border-radius:99px;background:rgba(255,255,255,.08)"><div style="width:' + t.pct + '%;height:100%;border-radius:99px;background:linear-gradient(90deg,#0E62F8,#2FD8FF)"></div></div>' +
+      '<div class="divider" style="margin:12px 0"></div>' +
+      '<div class="tiny dim">الخطوات</div><div class="steps" style="margin-top:8px">' + steps + '</div>' +
+      '<div class="divider" style="margin:12px 0"></div>' +
+      '<div class="kv tiny"><dt>الموظف المسؤول</dt><dd>' + t.e + '</dd><dt>القسم</dt><dd dir="ltr" style="text-align:right">' + t.d + '</dd>' +
+      '<dt>المصدر</dt><dd>' + t.src + '</dd><dt>الخطوة الحالية</dt><dd>' + t.step + '</dd></div>' +
+      '<div class="divider" style="margin:12px 0"></div>' +
+      '<div class="tiny dim">المخرجات</div><div style="margin-top:6px">' + out + '</div>' +
+      '<div class="row wrap" style="gap:8px;margin-top:14px">' + acts + '</div>';
+    openDrawer(t.n, html, '');
+  }
+  </script>
 </section>
 <section class="screen" id="s-projects">
   <div class="page-h">
     <div>
       <div class="eyebrow">مساحات العمل</div>
       <h1>المشاريع</h1>
-      <p>كل مشروع بيجمع ملفاته ومحادثاته وموظفينه في مكان واحد، فماريو بيلاقي السياق من غير ما تكرره.</p>
+      <p>كل مشروع بيجمع ملفاته ومحادثاته ومهامه وموظفينه في مكان واحد، فماريو بيلاقي السياق من غير ما تكرره.</p>
     </div>
     <div class="spacer"></div>
     <span class="chip newchip">جديد — معتمد من محمد</span>
+    <button class="btn btn-primary btn-sm" onclick="openTpl('مشروع جديد','tpl-newproject')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> مشروع جديد</button>
   </div>
+
+  <div class="grid g4" style="margin-bottom:16px">
+    <div class="stat"><div class="row" style="align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><div class="stat-v num">3</div><div class="stat-l">مشاريع نشطة</div></div><span class="stat-ico2"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h3.2l1.8 2.2h8A2 2 0 0 1 20.5 9.7v7.3a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z"/></svg></span></div><div class="stat-x"><span class="dim">كلها بتشتغل بالتوازي</span></div></div>
+    <div class="stat"><div class="row" style="align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><div class="stat-v num">12</div><div class="stat-l">ملف داخل المشاريع</div></div><span class="stat-ico2"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H8A2.5 2.5 0 0 0 5.5 6v12A2.5 2.5 0 0 0 8 20.5h8a2.5 2.5 0 0 0 2.5-2.5V8Z"/><path d="M13.8 3.6V8h4.5"/><path d="M9 12.5h6M9 16h4"/></svg></span></div><div class="stat-x"><span class="dim">مصادر ومخرجات</span></div></div>
+    <div class="stat"><div class="row" style="align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><div class="stat-v num">6</div><div class="stat-l">مهمة مرتبطة</div></div><span class="stat-ico2"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.4 1.4L7 4.8"/><path d="m3 12 1.4 1.4L7 10.8"/><path d="m3 18 1.4 1.4L7 16.8"/></svg></span></div><div class="stat-x"><span class="dim">شغالة ومكتملة</span></div></div>
+    <div class="stat"><div class="row" style="align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><div class="stat-v num">4</div><div class="stat-l">محادثة بسياق المشروع</div></div><span class="stat-ico2"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5a2.5 2.5 0 0 1-2.5 2.5H8l-4 3.5V6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5Z"/><path d="M8.5 9h7M8.5 12.5h4.5"/></svg></span></div><div class="stat-x"><span class="dim">مش محادثات عامة</span></div></div>
+  </div>
+
   <div class="grid g3" style="margin-bottom:16px">
-    <div class="card pad">
-      <div class="row" style="align-items:flex-start">
+    <div class="card pad" onclick="projectDetail(0)" style="cursor:pointer">
+      <div class="row" style="align-items:flex-start;gap:10px">
         <span class="ico-tile" style="background:#2FD8FF22;border-color:#2FD8FF44;color:#2FD8FF"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h3.2l1.8 2.2h8A2 2 0 0 1 20.5 9.7v7.3a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z"/></svg></span>
         <div style="flex:1;min-width:0">
-          <div class="lrow-t" style="font-size:14px">Riva — عرض سعر Softgel</div>
-          <div class="lrow-s">3 ملفات · الموظفون: المالي + المحتوى</div>
+          <div class="lrow-t" style="font-size:13.4px;line-height:1.5">Riva — عرض سعر Softgel</div>
+          <div class="lrow-s">عميل Riva</div>
         </div>
         <span class="chip neutral">منتجات</span>
       </div>
-      <div style="margin:14px 0 6px" class="row"><span class="tiny dim">التقدم</span><span class="tiny dim" style="margin-inline-start:auto">62%</span></div>
+      <div class="row" style="margin:13px 0 6px"><span class="tiny dim">التقدم</span><span class="tiny dim" style="margin-inline-start:auto">62%</span></div>
       <div class="progress "><i style="width:62%"></i></div>
-      <div class="row" style="margin-top:12px">
-        <span class="tiny dim">آخر نشاط: منذ دقيقتين</span>
+      <div class="row wrap" style="gap:6px;margin-top:11px"><span class="chip neutral" title="المحلل المالي والتجاري · Business & Research" style="font-size:10.6px">المالي</span><span class="chip neutral" title="متخصص كتابة المحتوى والإعلانات · Marketing & Creative" style="font-size:10.6px">المحتوى</span></div>
+      <div class="row" style="gap:12px;margin-top:10px">
+        <span class="tiny dim"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H8A2.5 2.5 0 0 0 5.5 6v12A2.5 2.5 0 0 0 8 20.5h8a2.5 2.5 0 0 0 2.5-2.5V8Z"/><path d="M13.8 3.6V8h4.5"/><path d="M9 12.5h6M9 16h4"/></svg> 3 ملفات</span>
+        <span class="tiny dim"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5a2.5 2.5 0 0 1-2.5 2.5H8l-4 3.5V6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5Z"/><path d="M8.5 9h7M8.5 12.5h4.5"/></svg> 2 محادثة</span>
+        <span class="tiny dim"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.4 1.4L7 4.8"/><path d="m3 12 1.4 1.4L7 10.8"/><path d="m3 18 1.4 1.4L7 16.8"/></svg> 3 مهام</span>
+      </div>
+      <div class="lrow-s" style="margin-top:9px;font-size:11.4px">الخطوة الجاية: متابعة العرض قبل الخميس</div>
+      <div class="row" style="margin-top:11px">
+        <span class="tiny dim">منذ دقيقتين</span>
         <div class="spacer"></div>
-        <button class="btn btn-ghost btn-sm" onclick="toast('فتح المشروع (نموذج)')">فتح</button>
+        <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();projectDetail(0)">فتح</button>
+        <button class="btn btn-quiet btn-sm" onclick="event.stopPropagation();go('chat')">محادثة</button>
       </div>
     </div>
-    <div class="card pad">
-      <div class="row" style="align-items:flex-start">
+    <div class="card pad" onclick="projectDetail(1)" style="cursor:pointer">
+      <div class="row" style="align-items:flex-start;gap:10px">
         <span class="ico-tile" style="background:#6E5BFF22;border-color:#6E5BFF44;color:#6E5BFF"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h3.2l1.8 2.2h8A2 2 0 0 1 20.5 9.7v7.3a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z"/></svg></span>
         <div style="flex:1;min-width:0">
-          <div class="lrow-t" style="font-size:14px">Obaid — تطوير كبسولات</div>
-          <div class="lrow-s">5 ملفات · الموظفون: العمليات</div>
+          <div class="lrow-t" style="font-size:13.4px;line-height:1.5">Obaid — تطوير كبسولات</div>
+          <div class="lrow-s">عميل Obaid</div>
         </div>
         <span class="chip neutral">عقود</span>
       </div>
-      <div style="margin:14px 0 6px" class="row"><span class="tiny dim">التقدم</span><span class="tiny dim" style="margin-inline-start:auto">35%</span></div>
+      <div class="row" style="margin:13px 0 6px"><span class="tiny dim">التقدم</span><span class="tiny dim" style="margin-inline-start:auto">35%</span></div>
       <div class="progress "><i style="width:35%"></i></div>
-      <div class="row" style="margin-top:12px">
-        <span class="tiny dim">آخر نشاط: أمس</span>
+      <div class="row wrap" style="gap:6px;margin-top:11px"><span class="chip neutral" title="مدير العمليات · Executive Operations" style="font-size:10.6px">العمليات</span><span class="chip neutral" title="المراجع والمدقق المستقل · Quality & Security" style="font-size:10.6px">التدقيق</span></div>
+      <div class="row" style="gap:12px;margin-top:10px">
+        <span class="tiny dim"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H8A2.5 2.5 0 0 0 5.5 6v12A2.5 2.5 0 0 0 8 20.5h8a2.5 2.5 0 0 0 2.5-2.5V8Z"/><path d="M13.8 3.6V8h4.5"/><path d="M9 12.5h6M9 16h4"/></svg> 5 ملفات</span>
+        <span class="tiny dim"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5a2.5 2.5 0 0 1-2.5 2.5H8l-4 3.5V6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5Z"/><path d="M8.5 9h7M8.5 12.5h4.5"/></svg> 1 محادثة</span>
+        <span class="tiny dim"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.4 1.4L7 4.8"/><path d="m3 12 1.4 1.4L7 10.8"/><path d="m3 18 1.4 1.4L7 16.8"/></svg> 2 مهام</span>
+      </div>
+      <div class="lrow-s" style="margin-top:9px;font-size:11.4px">الخطوة الجاية: مراجعة عقد التوريد الثاني</div>
+      <div class="row" style="margin-top:11px">
+        <span class="tiny dim">أمس</span>
         <div class="spacer"></div>
-        <button class="btn btn-ghost btn-sm" onclick="toast('فتح المشروع (نموذج)')">فتح</button>
+        <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();projectDetail(1)">فتح</button>
+        <button class="btn btn-quiet btn-sm" onclick="event.stopPropagation();go('chat')">محادثة</button>
       </div>
     </div>
-    <div class="card pad">
-      <div class="row" style="align-items:flex-start">
+    <div class="card pad" onclick="projectDetail(2)" style="cursor:pointer">
+      <div class="row" style="align-items:flex-start;gap:10px">
         <span class="ico-tile" style="background:#2BE2A622;border-color:#2BE2A644;color:#2BE2A6"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h3.2l1.8 2.2h8A2 2 0 0 1 20.5 9.7v7.3a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z"/></svg></span>
         <div style="flex:1;min-width:0">
-          <div class="lrow-t" style="font-size:14px">توقعات 2027</div>
-          <div class="lrow-s">4 ملفات · الموظفون: المحتوى</div>
+          <div class="lrow-t" style="font-size:13.4px;line-height:1.5">توقعات 2027</div>
+          <div class="lrow-s">داخلي</div>
         </div>
         <span class="chip neutral">تقارير</span>
       </div>
-      <div style="margin:14px 0 6px" class="row"><span class="tiny dim">التقدم</span><span class="tiny dim" style="margin-inline-start:auto">80%</span></div>
+      <div class="row" style="margin:13px 0 6px"><span class="tiny dim">التقدم</span><span class="tiny dim" style="margin-inline-start:auto">80%</span></div>
       <div class="progress "><i style="width:80%"></i></div>
-      <div class="row" style="margin-top:12px">
-        <span class="tiny dim">آخر نشاط: منذ 3 ساعات</span>
+      <div class="row wrap" style="gap:6px;margin-top:11px"><span class="chip neutral" title="المحلل المالي والتجاري · Business & Research" style="font-size:10.6px">المالي</span><span class="chip neutral" title="مدير المعرفة والابتكار · Knowledge & Innovation" style="font-size:10.6px">المعرفة</span></div>
+      <div class="row" style="gap:12px;margin-top:10px">
+        <span class="tiny dim"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H8A2.5 2.5 0 0 0 5.5 6v12A2.5 2.5 0 0 0 8 20.5h8a2.5 2.5 0 0 0 2.5-2.5V8Z"/><path d="M13.8 3.6V8h4.5"/><path d="M9 12.5h6M9 16h4"/></svg> 4 ملفات</span>
+        <span class="tiny dim"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5a2.5 2.5 0 0 1-2.5 2.5H8l-4 3.5V6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5Z"/><path d="M8.5 9h7M8.5 12.5h4.5"/></svg> 1 محادثة</span>
+        <span class="tiny dim"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.4 1.4L7 4.8"/><path d="m3 12 1.4 1.4L7 10.8"/><path d="m3 18 1.4 1.4L7 16.8"/></svg> 1 مهام</span>
+      </div>
+      <div class="lrow-s" style="margin-top:9px;font-size:11.4px">الخطوة الجاية: تثبيت سيناريو التكلفة</div>
+      <div class="row" style="margin-top:11px">
+        <span class="tiny dim">منذ 3 ساعات</span>
         <div class="spacer"></div>
-        <button class="btn btn-ghost btn-sm" onclick="toast('فتح المشروع (نموذج)')">فتح</button>
+        <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();projectDetail(2)">فتح</button>
+        <button class="btn btn-quiet btn-sm" onclick="event.stopPropagation();go('chat')">محادثة</button>
       </div>
     </div></div>
-  <div class="card pad">
+
+  <div class="card pad" style="margin-bottom:16px">
     <div class="card-h"><div><div class="card-t">إيه اللي بيتجمع في المشروع</div><div class="card-s">السياق اللي ماريو بيستخدمه</div></div><div class="spacer"></div></div>
     <div class="grid g4">
       <div class="lrow" style="cursor:default"><span class="ico-tile "><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H8A2.5 2.5 0 0 0 5.5 6v12A2.5 2.5 0 0 0 8 20.5h8a2.5 2.5 0 0 0 2.5-2.5V8Z"/><path d="M13.8 3.6V8h4.5"/><path d="M9 12.5h6M9 16h4"/></svg></span><div><div class="lrow-t">الملفات</div><div class="lrow-s">مصادر ومرفقات</div></div></div>
@@ -2730,7 +2797,36 @@ setTimeout(function(){ try{ offSel(0); offCounts(); }catch(e){} }, 400);
       <div class="lrow" style="cursor:default"><span class="ico-tile "><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.4 1.4L7 4.8"/><path d="m3 12 1.4 1.4L7 10.8"/><path d="m3 18 1.4 1.4L7 16.8"/></svg></span><div><div class="lrow-t">المهام</div><div class="lrow-s">شغالة ومكتملة</div></div></div>
       <div class="lrow" style="cursor:default"><span class="ico-tile "><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6.5" rx="7.5" ry="2.8"/><path d="M4.5 6.5v11c0 1.6 3.4 2.9 7.5 2.9s7.5-1.3 7.5-2.9v-11"/><path d="M4.5 12c0 1.6 3.4 2.9 7.5 2.9s7.5-1.3 7.5-2.9"/></svg></span><div><div class="lrow-t">الذاكرة</div><div class="lrow-s">قرارات وتفضيلات</div></div></div>
     </div>
+    <div class="note info" style="margin-top:12px"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 5 6.2v5.4c0 4.2 2.9 7.6 7 8.9 4.1-1.3 7-4.7 7-8.9V6.2Z"/><path d="m9.2 12 2 2 3.6-3.8"/></svg>
+      <div><b>حدود السياق:</b> ماريو بيستخدم ملفات ومذكرات المشروع ده بس في شغل المشروع. أي حاجة من مشروع تاني مش بتتخلط، ولو محتاج حاجة من برّه بيسألك الأول.</div>
+    </div>
   </div>
+  <script>var PROJ = {"p": [{"n": "Riva — عرض سعر Softgel", "c": "عميل Riva", "tag": "منتجات", "pct": 62, "f": 3, "ch": 2, "t": 3, "m": 4, "last": "منذ دقيقتين", "next": "متابعة العرض قبل الخميس", "team": [{"t": "المحلل المالي والتجاري", "s": "المالي", "d": "Business & Research"}, {"t": "متخصص كتابة المحتوى والإعلانات", "s": "المحتوى", "d": "Marketing & Creative"}]}, {"n": "Obaid — تطوير كبسولات", "c": "عميل Obaid", "tag": "عقود", "pct": 35, "f": 5, "ch": 1, "t": 2, "m": 3, "last": "أمس", "next": "مراجعة عقد التوريد الثاني", "team": [{"t": "مدير العمليات", "s": "العمليات", "d": "Executive Operations"}, {"t": "المراجع والمدقق المستقل", "s": "التدقيق", "d": "Quality & Security"}]}, {"n": "توقعات 2027", "c": "داخلي", "tag": "تقارير", "pct": 80, "f": 4, "ch": 1, "t": 1, "m": 2, "last": "منذ 3 ساعات", "next": "تثبيت سيناريو التكلفة", "team": [{"t": "المحلل المالي والتجاري", "s": "المالي", "d": "Business & Research"}, {"t": "مدير المعرفة والابتكار", "s": "المعرفة", "d": "Knowledge & Innovation"}]}]};
+  function pGo(k, primary){ closeDrawer(); go(k); }
+  function projectDetail(i){
+    var p = PROJ.p[i]; if (!p) return;
+    var team = p.team.map(function(x){ return '<span class="chip neutral" title="' + x.d + '" style="margin:0 0 6px 6px">' + x.s + '</span>'; }).join('');
+    var html = '<div class="row" style="gap:8px;margin-bottom:10px">' +
+      '<span class="chip neutral">' + p.tag + '</span><span class="tiny dim">' + p.c + '</span>' +
+      '<div class="spacer"></div><span class="tiny dim">' + p.last + '</span></div>' +
+      '<div class="row" style="margin:6px 0 5px"><span class="tiny dim">التقدم</span><span class="tiny dim" style="margin-inline-start:auto">' + p.pct + '%</span></div>' +
+      '<div class="pbar" style="height:7px;border-radius:99px;background:rgba(255,255,255,.08)"><div style="width:' + p.pct + '%;height:100%;border-radius:99px;background:linear-gradient(90deg,#0E62F8,#2FD8FF)"></div></div>' +
+      '<div class="divider" style="margin:12px 0"></div>' +
+      '<div class="tiny dim">الخطوة الجاية</div><div class="small" style="margin-top:3px">' + p.next + '</div>' +
+      '<div class="divider" style="margin:12px 0"></div>' +
+      '<div class="tiny dim">الفريق</div><div class="row wrap" style="gap:0;margin-top:6px">' + team + '</div>' +
+      '<div class="divider" style="margin:12px 0"></div>' +
+      '<div class="kv tiny"><dt>ملفات</dt><dd class="num">' + p.f + '</dd><dt>محادثات</dt><dd class="num">' + p.ch + '</dd>' +
+      '<dt>مهام</dt><dd class="num">' + p.t + '</dd><dt>مذكرات مستخدمة</dt><dd class="num">' + p.m + '</dd></div>' +
+      '<div class="row" style="gap:8px;margin-top:14px">' +
+      '<button class="btn btn-primary btn-sm" id="pdChat">افتح المحادثة</button>' +
+      '<button class="btn btn-quiet btn-sm" id="pdFiles">الملفات</button>' +
+      '<button class="btn btn-quiet btn-sm" id="pdTasks">المهام</button></div>';
+    openDrawer(p.n, html, '');
+    var bind = function(id, dest){ var el = qs('#' + id); if (el) el.onclick = function(){ closeDrawer(); go(dest); }; };
+    bind('pdChat', 'chat'); bind('pdFiles', 'files'); bind('pdTasks', 'tasks');
+  }
+  </script>
 </section>
 <section class="screen" id="s-design">
   <div class="page-h">
@@ -4670,6 +4766,14 @@ function setRestore(){ openModal('استعادة إعدادات؟','الاستع
     <div class="askbar" style="margin:0 0 10px"><input placeholder="اسم المهمة…"></div>
     <div class="row wrap" style="gap:7px"><span class="chip neutral">تحليل ملف</span><span class="chip neutral">بحث ويب</span><span class="chip neutral">مراجعة عقد</span><span class="chip neutral">تقرير</span></div>
     <button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="closeDrawer();toast('تم إنشاء المهمة (نموذج)')">إنشاء</button>
+  </div>
+  <div id="tpl-newproject">
+    <div class="small muted" style="margin-bottom:10px">المشروع بيجمع الملفات والمحادثات والمهام في مكان واحد، وماريو بيستخدم سياقه هو بس.</div>
+    <div class="askbar" style="margin:0 0 10px"><input placeholder="اسم المشروع…"></div>
+    <div class="askbar" style="margin:0 0 10px"><input placeholder="العميل أو الجهة…"></div>
+    <div class="row wrap" style="gap:7px;margin-bottom:10px"><span class="chip neutral">منتجات</span><span class="chip neutral">عقود</span><span class="chip neutral">تقارير</span><span class="chip neutral">داخلي</span></div>
+    <div class="tiny dim" style="margin-bottom:12px">الخطوة اللي بعدها: ترفع أول ملف أو تفتح محادثة جوه المشروع.</div>
+    <button class="btn btn-primary" style="width:100%" onclick="closeDrawer();toast('تم إنشاء المشروع (نموذج)','ok')">إنشاء المشروع</button>
   </div>
   <div id="tpl-account">
     <div class="row" style="gap:9px;margin-bottom:10px"><span class="chip ok"><i class="dot"></i>متصل</span><span class="tiny dim">آخر مزامنة قبل 4 دقايق</span></div>

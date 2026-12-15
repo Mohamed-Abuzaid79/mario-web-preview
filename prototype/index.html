@@ -618,6 +618,9 @@ body.editing .toasts{inset-block-end:84px}
 .emp-in{width:100%;font-size:12.4px;padding:4px 7px;margin:2px 0}
 #s-employees.edit-mode .card[data-emp]{border-color:rgba(47,216,255,.4)}
 
+.afon{color:#fff!important;background:linear-gradient(to left,rgba(14,98,248,.30),rgba(0,197,255,.12))!important;
+  border-color:rgba(47,216,255,.40)!important;box-shadow:0 0 0 1px rgba(47,216,255,.18)}
+
 .rr{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--line-soft)}
 .rr:last-child{border-bottom:0}
 .rbar{width:56px;height:5px;border-radius:99px;background:rgba(159,182,212,.16);overflow:hidden;flex:none}
@@ -4251,60 +4254,181 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
     <div class="spacer"></div>
     <span class="chip ok">موجود — الشكل الجديد</span>
   </div>
+
+  <div class="grid g4" style="margin-bottom:14px">
+    <div class="stat"><div class="row" style="align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><div class="stat-v num">8</div><div class="stat-l">حدث النهارده</div></div><span class="stat-ico2"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3 5 13.5h5.5L10 21l8.5-10.5H13Z"/></svg></span></div><div class="stat-x"><span class="dim">آخرهم 4:38 م</span></div></div>
+    <div class="stat"><div class="row" style="align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><div class="stat-v num">2</div><div class="stat-l">طلب موافقة</div></div><span class="stat-ico2"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span></div><div class="stat-x"><span class="warn-t">واحد لسه بانتظارك</span></div></div>
+    <div class="stat"><div class="row" style="align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><div class="stat-v num">3</div><div class="stat-l">ملف اتعمل أو اتحدّث</div></div><span class="stat-ico2"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H8A2.5 2.5 0 0 0 5.5 6v12A2.5 2.5 0 0 0 8 20.5h8a2.5 2.5 0 0 0 2.5-2.5V8Z"/><path d="M13.8 3.6V8h4.5"/><path d="M9 12.5h6M9 16h4"/></svg></span></div><div class="stat-x"><span class="dim">منهم 2 من مهمة واحدة</span></div></div>
+    <div class="stat"><div class="row" style="align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><div class="stat-v num">16</div><div class="stat-l">إجمالي الأحداث</div></div><span class="stat-ico2"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 8.5 4.4L12 12.3 3.5 7.9Z"/><path d="m4.5 12.5 7.5 3.9 7.5-3.9"/><path d="m4.5 16.8 7.5 3.9 7.5-3.9"/></svg></span></div><div class="stat-x"><span class="dim">3 أيام</span></div></div>
+  </div>
+
   <div class="row wrap" style="gap:7px;margin-bottom:14px">
-    <span class="chip info">الكل</span><span class="chip neutral">مهام</span><span class="chip neutral">موافقات</span><span class="chip neutral">ملفات</span><span class="chip neutral">إعدادات</span>
+    <button class="btn btn-quiet btn-sm" data-afk="all" onclick="afilter('all',this)">الكل</button>
+    <button class="btn btn-quiet btn-sm" data-afk="tasks" onclick="afilter('tasks',this)">مهام</button>
+    <button class="btn btn-quiet btn-sm" data-afk="appr" onclick="afilter('appr',this)">موافقات</button>
+    <button class="btn btn-quiet btn-sm" data-afk="files" onclick="afilter('files',this)">ملفات</button>
+    <button class="btn btn-quiet btn-sm" data-afk="set" onclick="afilter('set',this)">إعدادات</button>
     <div class="spacer"></div>
+    <span class="tiny dim">الفترة:</span>
+    <button class="btn btn-quiet btn-sm" data-ad="all" onclick="aday('all',this)">الكل</button>
+    <button class="btn btn-quiet btn-sm" data-ad="today" onclick="aday('today',this)">اليوم</button>
+    <button class="btn btn-quiet btn-sm" data-ad="7" onclick="aday('7',this)">7 أيام</button>
+    <button class="btn btn-quiet btn-sm" data-ad="30" onclick="aday('30',this)">30 يوم</button>
+    <span class="tiny dim" id="actHits">16 من 16 حدث</span>
     <button class="btn btn-quiet btn-sm" onclick="toast('تصدير السجل (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M4.5 19.5h15"/></svg> تصدير</button>
   </div>
+
+  <div class="note" style="margin-bottom:12px"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.2"/><circle cx="12" cy="8" r=".9" fill="currentColor" stroke="none"/></svg>
+    <div>الحدث المرتبط بمهمة بيفتح تفاصيلها بالضغط عليه. السجل بيتسجل تلقائيًا ومفيش حد يقدر يعدّل فيه أو يمسح منه.</div>
+  </div>
+
   
-    <div class="card pad" style="margin-bottom:12px">
-      <div class="card-h"><div><div class="card-t">اليوم</div></div><div class="spacer"></div></div>
+    <div class="card pad acard" data-days="0" style="margin-bottom:12px">
+      <div class="card-h"><div><div class="card-t">اليوم</div></div><div class="spacer"></div><span class="chip neutral ahits">8 حدث</span></div>
       
-      <div class="lrow" style="cursor:default">
+      <div class="lrow arow" data-afk="tasks" onclick="taskDetail('T-1041')" style="cursor:pointer">
         <span class="ico-tile t-ok"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg></span>
-        <div style="flex:1;min-width:0"><div class="lrow-t">خلصت مهمة «مقارنة عروض Riva»</div><div class="lrow-s">المالي · مهمة T-1041</div></div>
+        <div style="flex:1;min-width:0"><div class="lrow-t">خلصت مهمة «مقارنة عروض Riva»</div><div class="lrow-s">المحلل المالي والتجاري · مهمة T-1041</div></div>
         <span class="tiny dim">4:38 م</span>
+        <svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
       </div>
-      <div class="lrow" style="cursor:default">
+      <div class="lrow arow" data-afk="files"  style="cursor:pointer">
         <span class="ico-tile "><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H8A2.5 2.5 0 0 0 5.5 6v12A2.5 2.5 0 0 0 8 20.5h8a2.5 2.5 0 0 0 2.5-2.5V8Z"/><path d="M13.8 3.6V8h4.5"/><path d="M9 12.5h6M9 16h4"/></svg></span>
         <div style="flex:1;min-width:0"><div class="lrow-t">تم إنشاء ملفين: مقارنة-عروض-Riva.pdf، تفصيل-التكلفة.xlsx</div><div class="lrow-s">ماريو · محادثة Riva</div></div>
         <span class="tiny dim">4:32 م</span>
+        
       </div>
-      <div class="lrow" style="cursor:default">
+      <div class="lrow arow" data-afk="appr"  style="cursor:pointer">
         <span class="ico-tile t-warn"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span>
         <div style="flex:1;min-width:0"><div class="lrow-t">طلب موافقة: إرسال بريد متابعة</div><div class="lrow-s">ماريو · بانتظار قرارك</div></div>
         <span class="tiny dim">4:28 م</span>
+        
       </div>
-      <div class="lrow" style="cursor:default">
+      <div class="lrow arow" data-afk="other"  style="cursor:pointer">
         <span class="ico-tile "><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3.5v5M15 3.5v5"/><path d="M6.5 8.5h11v2.2a5.5 5.5 0 0 1-11 0Z"/><path d="M12 16.2v4.3"/></svg></span>
         <div style="flex:1;min-width:0"><div class="lrow-t">مزامنة حساب البريد — 12 رسالة جديدة</div><div class="lrow-s">نظام · البريد</div></div>
         <span class="tiny dim">4:20 م</span>
+        
       </div>
-      <div class="lrow" style="cursor:default">
+      <div class="lrow arow" data-afk="other"  style="cursor:pointer">
         <span class="ico-tile "><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6.5" rx="7.5" ry="2.8"/><path d="M4.5 6.5v11c0 1.6 3.4 2.9 7.5 2.9s7.5-1.3 7.5-2.9v-11"/><path d="M4.5 12c0 1.6 3.4 2.9 7.5 2.9s7.5-1.3 7.5-2.9"/></svg></span>
         <div style="flex:1;min-width:0"><div class="lrow-t">تحديث ذاكرة: تفضيل «التقرير اليومي بالعربي»</div><div class="lrow-s">ماريو · الذاكرة</div></div>
         <span class="tiny dim">4:12 م</span>
+        
+      </div>
+      <div class="lrow arow" data-afk="tasks"  style="cursor:pointer">
+        <span class="ico-tile "><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.4 1.4L7 4.8"/><path d="m3 12 1.4 1.4L7 10.8"/><path d="m3 18 1.4 1.4L7 16.8"/></svg></span>
+        <div style="flex:1;min-width:0"><div class="lrow-t">بدأ مهندس الجودة والاختبار مهمة «اختبار وحدة الطابور»</div><div class="lrow-s">مهندس الجودة والاختبار · Quality & Security</div></div>
+        <span class="tiny dim">3:58 م</span>
+        
+      </div>
+      <div class="lrow arow" data-afk="appr"  style="cursor:pointer">
+        <span class="ico-tile t-ok"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 5 6.2v5.4c0 4.2 2.9 7.6 7 8.9 4.1-1.3 7-4.7 7-8.9V6.2Z"/><path d="m9.2 12 2 2 3.6-3.8"/></svg></span>
+        <div style="flex:1;min-width:0"><div class="lrow-t">راجع المراجع والمدقق المستقل مخرجات مهمة Riva</div><div class="lrow-s">المراجع والمدقق المستقل · Quality & Security</div></div>
+        <span class="tiny dim">3:40 م</span>
+        
+      </div>
+      <div class="lrow arow" data-afk="other"  style="cursor:pointer">
+        <span class="ico-tile "><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5a2.5 2.5 0 0 1-2.5 2.5H8l-4 3.5V6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5Z"/><path d="M8.5 9h7M8.5 12.5h4.5"/></svg></span>
+        <div style="flex:1;min-width:0"><div class="lrow-t">محادثة جديدة في مشروع Obaid</div><div class="lrow-s">مدير العمليات · Obaid</div></div>
+        <span class="tiny dim">2:20 م</span>
+        
       </div>
     </div>
-    <div class="card pad" style="margin-bottom:12px">
-      <div class="card-h"><div><div class="card-t">أمس</div></div><div class="spacer"></div></div>
+    <div class="card pad acard" data-days="1" style="margin-bottom:12px">
+      <div class="card-h"><div><div class="card-t">أمس</div></div><div class="spacer"></div><span class="chip neutral ahits">5 حدث</span></div>
       
-      <div class="lrow" style="cursor:default">
+      <div class="lrow arow" data-afk="tasks" onclick="taskDetail('T-1042')" style="cursor:pointer">
         <span class="ico-tile "><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.4 1.4L7 4.8"/><path d="m3 12 1.4 1.4L7 10.8"/><path d="m3 18 1.4 1.4L7 16.8"/></svg></span>
-        <div style="flex:1;min-width:0"><div class="lrow-t">أنشأت مهمة «جمع أسعار 6 موردين»</div><div class="lrow-s">الأبحاث · T-1042</div></div>
+        <div style="flex:1;min-width:0"><div class="lrow-t">أنشأت مهمة «جمع أسعار 6 موردين»</div><div class="lrow-s">محلل الأبحاث والمعلومات · T-1042</div></div>
         <span class="tiny dim">8:40 م</span>
+        <svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
       </div>
-      <div class="lrow" style="cursor:default">
+      <div class="lrow arow" data-afk="other"  style="cursor:pointer">
+        <span class="ico-tile "><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6.5" rx="7.5" ry="2.8"/><path d="M4.5 6.5v11c0 1.6 3.4 2.9 7.5 2.9s7.5-1.3 7.5-2.9v-11"/><path d="M4.5 12c0 1.6 3.4 2.9 7.5 2.9s7.5-1.3 7.5-2.9"/></svg></span>
+        <div style="flex:1;min-width:0"><div class="lrow-t">تحديث ذاكرة: «التقرير اليومي بالعربي»</div><div class="lrow-s">ماريو · الذاكرة</div></div>
+        <span class="tiny dim">7:05 م</span>
+        
+      </div>
+      <div class="lrow arow" data-afk="appr"  style="cursor:pointer">
         <span class="ico-tile t-ok"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 5 6.2v5.4c0 4.2 2.9 7.6 7 8.9 4.1-1.3 7-4.7 7-8.9V6.2Z"/><path d="m9.2 12 2 2 3.6-3.8"/></svg></span>
         <div style="flex:1;min-width:0"><div class="lrow-t">تم رفض طلب إرسال بريد</div><div class="lrow-s">أنت · الموافقات</div></div>
         <span class="tiny dim">6:15 م</span>
+        
       </div>
-      <div class="lrow" style="cursor:default">
+      <div class="lrow arow" data-afk="appr"  style="cursor:pointer">
+        <span class="ico-tile t-warn"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span>
+        <div style="flex:1;min-width:0"><div class="lrow-t">طلب موافقة: إرسال بريد متابعة</div><div class="lrow-s">ماريو · بانتظار قرارك</div></div>
+        <span class="tiny dim">5:50 م</span>
+        
+      </div>
+      <div class="lrow arow" data-afk="set"  style="cursor:pointer">
         <span class="ico-tile "><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.8"/><path d="M19.4 14.6a1.6 1.6 0 0 0 .3 1.8l.1.1a1.9 1.9 0 1 1-2.7 2.7l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5v.2a1.9 1.9 0 1 1-3.8 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a1.9 1.9 0 1 1-2.7-2.7l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3.5a1.9 1.9 0 1 1 0-3.8h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a1.9 1.9 0 1 1 2.7-2.7l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3.5a1.9 1.9 0 1 1 3.8 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a1.9 1.9 0 1 1 2.7 2.7l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1h.2a1.9 1.9 0 1 1 0 3.8h-.1a1.6 1.6 0 0 0-1.5 1Z"/></svg></span>
         <div style="flex:1;min-width:0"><div class="lrow-t">تغيير إعداد: إشعارات المهام</div><div class="lrow-s">أنت · الإعدادات</div></div>
         <span class="tiny dim">11:02 ص</span>
+        
       </div>
     </div>
+    <div class="card pad acard" data-days="2" style="margin-bottom:12px">
+      <div class="card-h"><div><div class="card-t">منذ يومين</div></div><div class="spacer"></div><span class="chip neutral ahits">3 حدث</span></div>
+      
+      <div class="lrow arow" data-afk="files"  style="cursor:pointer">
+        <span class="ico-tile "><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H8A2.5 2.5 0 0 0 5.5 6v12A2.5 2.5 0 0 0 8 20.5h8a2.5 2.5 0 0 0 2.5-2.5V8Z"/><path d="M13.8 3.6V8h4.5"/><path d="M9 12.5h6M9 16h4"/></svg></span>
+        <div style="flex:1;min-width:0"><div class="lrow-t">تم إنشاء «توقعات-2027.xlsx»</div><div class="lrow-s">المحلل المالي والتجاري · توقعات 2027</div></div>
+        <span class="tiny dim">11:30 ص</span>
+        
+      </div>
+      <div class="lrow arow" data-afk="set"  style="cursor:pointer">
+        <span class="ico-tile "><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.8"/><path d="M19.4 14.6a1.6 1.6 0 0 0 .3 1.8l.1.1a1.9 1.9 0 1 1-2.7 2.7l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5v.2a1.9 1.9 0 1 1-3.8 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a1.9 1.9 0 1 1-2.7-2.7l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3.5a1.9 1.9 0 1 1 0-3.8h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a1.9 1.9 0 1 1 2.7-2.7l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3.5a1.9 1.9 0 1 1 3.8 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a1.9 1.9 0 1 1 2.7 2.7l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1h.2a1.9 1.9 0 1 1 0 3.8h-.1a1.6 1.6 0 0 0-1.5 1Z"/></svg></span>
+        <div style="flex:1;min-width:0"><div class="lrow-t">تغيير إعداد: سقف الموظفين النشطين = 2</div><div class="lrow-s">أنت · الإعدادات</div></div>
+        <span class="tiny dim">9:15 ص</span>
+        
+      </div>
+      <div class="lrow arow" data-afk="tasks" onclick="taskDetail('T-1037')" style="cursor:pointer">
+        <span class="ico-tile t-ok"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg></span>
+        <div style="flex:1;min-width:0"><div class="lrow-t">خلصت مهمة «تلخيص 3 ملفات PDF»</div><div class="lrow-s">المحلل المالي والتجاري · T-1037</div></div>
+        <span class="tiny dim">8:50 ص</span>
+        <svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
+      </div>
+    </div>
+  <script>
+var AK = 'all', AD = 'all';
+function aType(ic){
+  if (ic === 'check-circle' || ic === 'tasks') return 'tasks';
+  if (ic === 'lock' || ic === 'shield') return 'appr';
+  if (ic === 'files') return 'files';
+  if (ic === 'settings') return 'set';
+  return 'other';
+}
+function afilter(k, btn){
+  AK = k;
+  qsa('[data-afk]').forEach(function(b){ b.classList.toggle('btn-ghost', b === btn); b.classList.toggle('afon', b === btn); });
+  adraw();
+}
+function aday(k, btn){
+  AD = k;
+  qsa('[data-ad]').forEach(function(b){ b.classList.toggle('btn-ghost', b === btn); b.classList.toggle('afon', b === btn); });
+  adraw();
+}
+function adraw(){
+  var shown = 0, total = 0;
+  qsa('.acard').forEach(function(card){
+    var days = parseInt(card.getAttribute('data-days'), 10) || 0;
+    var dayOk = (AD === 'all') || (AD === 'today' && days === 0) || (AD === '7' && days <= 6) || (AD === '30');
+    var vis = 0;
+    qsa('.arow', card).forEach(function(r){
+      total++;
+      var ok = dayOk && (AK === 'all' || r.getAttribute('data-afk') === AK);
+      r.classList.toggle('hide', !ok);
+      if (ok) { vis++; shown++; }
+    });
+    card.classList.toggle('hide', vis === 0);
+    var h = qs('.ahits', card);
+    if (h) h.textContent = vis + ' حدث';
+  });
+  var t = qs('#actHits'); if (t) t.textContent = shown + ' من ' + total + ' حدث';
+}
+</script>
 </section>
 <section class="screen" id="s-settings">
   <div class="page-h">
@@ -4327,12 +4451,24 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
         <button data-slv onclick="slv('dev',this)">Developer</button>
       </div>
       <div class="spacer"></div>
-      <span class="tiny dim" id="setHits">44 إعداد</span>
+      <span class="tiny dim" id="setHits">47 إعداد</span>
       <button class="btn btn-ghost btn-sm" onclick="setExport()"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M4.5 19.5h15"/></svg> تصدير</button>
       <button class="btn btn-ghost btn-sm" onclick="setRestore()"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V8.5"/><path d="m7.5 12.5 4.5-4.5 4.5 4.5"/><path d="M4.5 4.5h15"/></svg> استعادة</button>
     </div>
     <div class="divider" style="margin:10px 0"></div>
     <div class="row wrap" style="gap:6px"><span class="chip ok">فعّال</span><span class="chip warn">يحتاج إعادة تشغيل</span><span class="chip neutral">خيار غير منفذ</span><span class="chip info">محمي — بموافقة</span></div>
+  </div>
+
+  
+  <div class="card pad" style="margin-bottom:12px;border-color:rgba(255,184,77,.34)">
+    <div class="row wrap" style="gap:10px">
+      <span class="ico-tile t-warn"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></span>
+      <div style="flex:1;min-width:220px">
+        <div class="lrow-t">2 إعدادات محتاجة إعادة تشغيل</div>
+        <div class="lrow-s">القيمة اتسجلت، بس البرنامج لسه شغال بالقديمة لحد ما يعيد التشغيل — «سحابي / محلي» (دلوقتي سحابي) · «حد التزامن» (دلوقتي 4)</div>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="restartAsk('«سحابي / محلي» (دلوقتي سحابي) · «حد التزامن» (دلوقتي 4)')">مراجعة وإعادة تشغيل</button>
+    </div>
   </div>
 
   <div class="set-wrap">
@@ -4349,7 +4485,7 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
           
         </div>
         <div class="sval mono" dir="auto">العربية</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="اللغة" data-v="العربية" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       <div class="srow" data-lv="basic" data-sk="اتجاه الواجهة RTL أو LTR — بيأثر على كل الشاشات RTL">
         <div style="flex:1;min-width:0">
@@ -4358,7 +4494,7 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
           
         </div>
         <div class="sval mono" dir="auto">RTL</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="اتجاه الواجهة" data-v="RTL" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       <div class="srow" data-lv="basic" data-sk="المظهر ليلي / نهاري / حسب النظام ليلي">
         <div style="flex:1;min-width:0">
@@ -4367,7 +4503,7 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
           
         </div>
         <div class="sval mono" dir="auto">ليلي</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="المظهر" data-v="ليلي" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       <div class="srow" data-lv="basic" data-sk="بدء التشغيل يفتح مع ويندوز ولا يدوي يدوي">
         <div style="flex:1;min-width:0">
@@ -4376,7 +4512,7 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
           
         </div>
         <div class="sval mono" dir="auto">يدوي</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="بدء التشغيل" data-v="يدوي" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       <div class="srow" data-lv="basic" data-sk="الإشعارات تنبيه لما مهمة تخلص أو تحتاج قرارك مفعّلة">
         <div style="flex:1;min-width:0">
@@ -4385,7 +4521,7 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
           
         </div>
         <div class="sval mono" dir="auto">مفعّلة</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="الإشعارات" data-v="مفعّلة" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       </div>
     </div>
@@ -4395,12 +4531,12 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
         
       <div class="srow" data-lv="adv" data-sk="سحابي / محلي مصدر النموذج — محلي يعني مفيش إنترنت سحابي">
         <div style="flex:1;min-width:0">
-          <div class="row wrap" style="gap:6px"><b style="font-size:12.8px">سحابي / محلي</b><span class="chip ok"><i class="dot"></i>فعّال</span><span class="chip neutral">Advanced</span></div>
+          <div class="row wrap" style="gap:6px"><b style="font-size:12.8px">سحابي / محلي</b><span class="chip warn"><i class="dot"></i>يحتاج إعادة تشغيل</span><span class="chip neutral">Advanced</span></div>
           <div class="lrow-s" style="margin-top:2px">مصدر النموذج — محلي يعني مفيش إنترنت</div>
           <div class="srisk"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2 21 19.5H3Z"/><path d="M12 9.5v4.2"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></svg> لو النت قطع والشغل سحابي بس، المهام بتقف.</div>
         </div>
         <div class="sval mono" dir="auto">سحابي</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="سحابي / محلي" data-v="سحابي" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       <div class="srow" data-lv="adv" data-sk="اختيار النموذج أي موديل بيستخدمه ماريو demo-model">
         <div style="flex:1;min-width:0">
@@ -4409,7 +4545,7 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
           
         </div>
         <div class="sval mono" dir="auto">demo-model</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="اختيار النموذج" data-v="demo-model" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       <div class="srow" data-lv="adv" data-sk="Temperature درجة الإبداع في الردود (0 دقيق — 1 متنوع) 0.4">
         <div style="flex:1;min-width:0">
@@ -4418,7 +4554,7 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
           
         </div>
         <div class="sval mono" dir="auto">0.4</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="Temperature" data-v="0.4" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       <div class="srow" data-lv="adv" data-sk="Context Window أقصى سياق بيتقرأ في المحادثة الواحدة 8K">
         <div style="flex:1;min-width:0">
@@ -4427,7 +4563,7 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
           <div class="srisk"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2 21 19.5H3Z"/><path d="M12 9.5v4.2"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></svg> رفعه بيزوّد استهلاك الذاكرة على جهازك.</div>
         </div>
         <div class="sval mono" dir="auto">8K</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="Context Window" data-v="8K" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       <div class="srow" data-lv="adv" data-sk="Fallback يعمل إيه لو النموذج الأساسي وقع مفيش">
         <div style="flex:1;min-width:0">
@@ -4436,7 +4572,16 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
           <div class="srisk"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2 21 19.5H3Z"/><path d="M12 9.5v4.2"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></svg> من غيره، أي عطل في المزوّد بيوقف الشغل.</div>
         </div>
         <div class="sval mono" dir="auto">مفيش</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="Fallback" data-v="مفيش" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+      </div>
+      <div class="srow" data-lv="dev" data-sk="حد التزامن أقصى طلبات متوازية للمزوّد في نفس اللحظة 4">
+        <div style="flex:1;min-width:0">
+          <div class="row wrap" style="gap:6px"><b style="font-size:12.8px">حد التزامن</b><span class="chip warn"><i class="dot"></i>يحتاج إعادة تشغيل</span><span class="chip neutral">Developer</span></div>
+          <div class="lrow-s" style="margin-top:2px">أقصى طلبات متوازية للمزوّد في نفس اللحظة</div>
+          <div class="srisk"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2 21 19.5H3Z"/><path d="M12 9.5v4.2"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></svg> رفعه بيزوّد السرعة بس ممكن يخلي المزوّد يرفض الطلبات.</div>
+        </div>
+        <div class="sval mono" dir="auto">4</div>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="حد التزامن" data-v="4" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       </div>
     </div>
@@ -4444,23 +4589,41 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
       <div class="card pad" style="margin-bottom:12px">
         <div class="card-h"><div><div class="card-t">الموظفون والوكلاء</div><div class="card-s">مكان كل إعداد وقيمته الحالية وتأثير تغييره</div></div><div class="spacer"></div><span class="chip prop">محتاج تطوير Backend</span></div>
         
-      <div class="srow" data-lv="basic" data-sk="عدد الموظفين 18 موظف + ماريو كـCEO 18">
+      <div class="srow" data-lv="basic" data-sk="الفريق 18 مسمى وظيفي في 6 أقسام + MARIO 18">
         <div style="flex:1;min-width:0">
-          <div class="row wrap" style="gap:6px"><b style="font-size:12.8px">عدد الموظفين</b><span class="chip ok"><i class="dot"></i>فعّال</span><span class="chip neutral">Basic</span></div>
-          <div class="lrow-s" style="margin-top:2px">18 موظف + ماريو كـCEO</div>
+          <div class="row wrap" style="gap:6px"><b style="font-size:12.8px">الفريق</b><span class="chip ok"><i class="dot"></i>فعّال</span><span class="chip neutral">Basic</span></div>
+          <div class="lrow-s" style="margin-top:2px">18 مسمى وظيفي في 6 أقسام + MARIO</div>
           
         </div>
         <div class="sval mono" dir="auto">18</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="الفريق" data-v="18" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
-      <div class="srow" data-lv="basic" data-sk="الأسماء والتخصصات كل موظف ليه دور ومجال مضبوطة">
+      <div class="srow" data-lv="basic" data-sk="هوية الموظف المسمى الوظيفي هو الاسم — مفيش أسماء أشخاص في الواجهة مقفولة">
         <div style="flex:1;min-width:0">
-          <div class="row wrap" style="gap:6px"><b style="font-size:12.8px">الأسماء والتخصصات</b><span class="chip ok"><i class="dot"></i>فعّال</span><span class="chip neutral">Basic</span></div>
-          <div class="lrow-s" style="margin-top:2px">كل موظف ليه دور ومجال</div>
+          <div class="row wrap" style="gap:6px"><b style="font-size:12.8px">هوية الموظف</b><span class="chip info"><i class="dot"></i>محمي — بموافقة</span><span class="chip neutral">Basic</span></div>
+          <div class="lrow-s" style="margin-top:2px">المسمى الوظيفي هو الاسم — مفيش أسماء أشخاص في الواجهة</div>
+          <div class="srisk"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2 21 19.5H3Z"/><path d="M12 9.5v4.2"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></svg> تغييرها معناه تعديل على البريف المعتمد نفسه، مش إعداد في البرنامج.</div>
+        </div>
+        <div class="sval mono" dir="auto">مقفولة</div>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="هوية الموظف" data-v="مقفولة" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+      </div>
+      <div class="srow" data-lv="basic" data-sk="سقف النشطين أقصى عدد موظفين بينفذوا في نفس الوقت 2">
+        <div style="flex:1;min-width:0">
+          <div class="row wrap" style="gap:6px"><b style="font-size:12.8px">سقف النشطين</b><span class="chip ok"><i class="dot"></i>فعّال</span><span class="chip neutral">Basic</span></div>
+          <div class="lrow-s" style="margin-top:2px">أقصى عدد موظفين بينفذوا في نفس الوقت</div>
           
         </div>
-        <div class="sval mono" dir="auto">مضبوطة</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <div class="sval mono" dir="auto">2</div>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="سقف النشطين" data-v="2" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+      </div>
+      <div class="srow" data-lv="basic" data-sk="الاسم المختصر على الخريطة اللي بيظهر جوه المكتب — الوحيد القابل للتعديل قابل للتعديل">
+        <div style="flex:1;min-width:0">
+          <div class="row wrap" style="gap:6px"><b style="font-size:12.8px">الاسم المختصر على الخريطة</b><span class="chip ok"><i class="dot"></i>فعّال</span><span class="chip neutral">Basic</span></div>
+          <div class="lrow-s" style="margin-top:2px">اللي بيظهر جوه المكتب — الوحيد القابل للتعديل</div>
+          
+        </div>
+        <div class="sval mono" dir="auto">قابل للتعديل</div>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="الاسم المختصر على الخريطة" data-v="قابل للتعديل" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       <div class="srow" data-lv="adv" data-sk="توزيع المهام ماريو بيختار الموظف حسب التخصص والتوفر تلقائي">
         <div style="flex:1;min-width:0">
@@ -4469,7 +4632,7 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
           
         </div>
         <div class="sval mono" dir="auto">تلقائي</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="توزيع المهام" data-v="تلقائي" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       <div class="srow" data-lv="adv" data-sk="التعاون أكثر من موظف على نفس المهمة مقفول">
         <div style="flex:1;min-width:0">
@@ -4478,7 +4641,7 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
           
         </div>
         <div class="sval mono" dir="auto">مقفول</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="التعاون" data-v="مقفول" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       <div class="srow" data-lv="adv" data-sk="الذاكرة المشتركة الموظفين يشوفوا نفس سياق المشروع مقفولة">
         <div style="flex:1;min-width:0">
@@ -4487,7 +4650,7 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
           <div class="srisk"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2 21 19.5H3Z"/><path d="M12 9.5v4.2"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></svg> لو اتفتحت، أي موظف يقدر يقرأ ملفات مشروع مش بتاعه.</div>
         </div>
         <div class="sval mono" dir="auto">مقفولة</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="الذاكرة المشتركة" data-v="مقفولة" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       </div>
     </div>
@@ -4502,7 +4665,7 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
           
         </div>
         <div class="sval mono" dir="auto">يدوي</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="إدارة المهارات" data-v="يدوي" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       <div class="srow" data-lv="basic" data-sk="الصلاحيات كل أداة بتطلب صلاحية قبل التفعيل معروضة">
         <div style="flex:1;min-width:0">
@@ -4511,7 +4674,7 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
           
         </div>
         <div class="sval mono" dir="auto">معروضة</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="الصلاحيات" data-v="معروضة" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       <div class="srow" data-lv="adv" data-sk="الاختبار والتشخيص اختبار فعلي بعد التثبيت قبل ما تتعلّم مفعّلة مطلوب">
         <div style="flex:1;min-width:0">
@@ -4520,7 +4683,7 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
           
         </div>
         <div class="sval mono" dir="auto">مطلوب</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="الاختبار والتشخيص" data-v="مطلوب" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       </div>
     </div>
@@ -4535,7 +4698,7 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
           
         </div>
         <div class="sval mono" dir="auto">4/6</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="الحسابات" data-v="4/6" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       <div class="srow" data-lv="adv" data-sk="إعدادات API مفتاح ومزوّد لكل خدمة 3 خدمات">
         <div style="flex:1;min-width:0">
@@ -4544,7 +4707,7 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
           
         </div>
         <div class="sval mono" dir="auto">3 خدمات</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="إعدادات API" data-v="3 خدمات" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       <div class="srow" data-lv="adv" data-sk="حالة الخدمات آخر فحص ونتيجته فحص كل 15 دقيقة">
         <div style="flex:1;min-width:0">
@@ -4553,7 +4716,7 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
           
         </div>
         <div class="sval mono" dir="auto">فحص كل 15 دقيقة</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="حالة الخدمات" data-v="فحص كل 15 دقيقة" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       <div class="srow" data-lv="adv" data-sk="إدارة المفاتيح بتتخزن مشفّرة ومش بتتعرض كنص مشفّرة">
         <div style="flex:1;min-width:0">
@@ -4562,7 +4725,7 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
           <div class="srisk"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2 21 19.5H3Z"/><path d="M12 9.5v4.2"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></svg> أي مفتاح بيتعرض كنص مكشوف = خطر. هنا بيتعرض كـ«موجود» بس.</div>
         </div>
         <div class="sval mono" dir="auto">مشفّرة</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="إدارة المفاتيح" data-v="مشفّرة" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       </div>
     </div>
@@ -4577,7 +4740,7 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
           
         </div>
         <div class="sval mono" dir="auto">محلي</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="تخزين الذاكرة" data-v="محلي" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       <div class="srow" data-lv="adv" data-sk="الاحتفاظ مدة الاحتفاظ بالسياق القديم دائم">
         <div style="flex:1;min-width:0">
@@ -4586,7 +4749,7 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
           
         </div>
         <div class="sval mono" dir="auto">دائم</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="الاحتفاظ" data-v="دائم" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       <div class="srow" data-lv="adv" data-sk="مراجعة ومسح تشوف وتمسح أي ذكرى متاح">
         <div style="flex:1;min-width:0">
@@ -4595,7 +4758,7 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
           
         </div>
         <div class="sval mono" dir="auto">متاح</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="مراجعة ومسح" data-v="متاح" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       </div>
     </div>
@@ -4610,7 +4773,7 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
           
         </div>
         <div class="sval mono" dir="auto">مفعّل</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="تنفيذ المهام" data-v="مفعّل" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       <div class="srow" data-lv="basic" data-sk="نظام الموافقات أي إجراء خارجي بيقف عند قرارك مفعّل">
         <div style="flex:1;min-width:0">
@@ -4619,7 +4782,7 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
           <div class="srisk"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2 21 19.5H3Z"/><path d="M12 9.5v4.2"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></svg> مقفول — مش بيتغير من الشاشة دي.</div>
         </div>
         <div class="sval mono" dir="auto">مفعّل</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="نظام الموافقات" data-v="مفعّل" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       <div class="srow" data-lv="adv" data-sk="صلاحيات ويندوز قراءة/كتابة ملفات، تشغيل برامج محدودة">
         <div style="flex:1;min-width:0">
@@ -4628,7 +4791,7 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
           <div class="srisk"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2 21 19.5H3Z"/><path d="M12 9.5v4.2"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></svg> توسيعها بيوسّع أثر أي مهمة على الجهاز.</div>
         </div>
         <div class="sval mono" dir="auto">محدودة</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="صلاحيات ويندوز" data-v="محدودة" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       <div class="srow" data-lv="adv" data-sk="Sandbox تشغيل السكربتات في مساحة معزولة مقفول">
         <div style="flex:1;min-width:0">
@@ -4637,7 +4800,7 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
           
         </div>
         <div class="sval mono" dir="auto">مقفول</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="Sandbox" data-v="مقفول" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       <div class="srow" data-lv="adv" data-sk="المراقبة والمهام المجدولة تشغيل مهام في وقت محدد مفعّلة">
         <div style="flex:1;min-width:0">
@@ -4646,7 +4809,7 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
           
         </div>
         <div class="sval mono" dir="auto">مفعّلة</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="المراقبة والمهام المجدولة" data-v="مفعّلة" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       </div>
     </div>
@@ -4661,7 +4824,7 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
           
         </div>
         <div class="sval mono" dir="auto">C: + E:</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="مسارات الملفات" data-v="C: + E:" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       <div class="srow" data-lv="basic" data-sk="المساحة المستخدم من كل متاح 128 جيجا / 400">
         <div style="flex:1;min-width:0">
@@ -4670,7 +4833,7 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
           
         </div>
         <div class="sval mono" dir="auto">128 جيجا / 400</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="المساحة" data-v="128 جيجا / 400" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       <div class="srow" data-lv="basic" data-sk="النسخ الاحتياطي تلقائي يومي 3:00 ص مفعّل">
         <div style="flex:1;min-width:0">
@@ -4679,7 +4842,7 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
           
         </div>
         <div class="sval mono" dir="auto">مفعّل</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="النسخ الاحتياطي" data-v="مفعّل" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       <div class="srow" data-lv="adv" data-sk="الملفات المؤقتة بتتمسح لما حجمها يعدي حد 7 أيام">
         <div style="flex:1;min-width:0">
@@ -4688,7 +4851,7 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
           
         </div>
         <div class="sval mono" dir="auto">7 أيام</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="الملفات المؤقتة" data-v="7 أيام" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       </div>
     </div>
@@ -4703,7 +4866,7 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
           
         </div>
         <div class="sval mono" dir="auto">0.16.19-demo</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="معلومات النظام" data-v="0.16.19-demo" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       <div class="srow" data-lv="dev" data-sk="السجلات وأخطاء آخر الأخطاء بالوقت والسبب متاح">
         <div style="flex:1;min-width:0">
@@ -4712,7 +4875,7 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
           
         </div>
         <div class="sval mono" dir="auto">متاح</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="السجلات وأخطاء" data-v="متاح" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       <div class="srow" data-lv="dev" data-sk="الأداء والموارد معالج وذاكرة وقرص مراقبة">
         <div style="flex:1;min-width:0">
@@ -4721,7 +4884,7 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
           
         </div>
         <div class="sval mono" dir="auto">مراقبة</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="الأداء والموارد" data-v="مراقبة" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       <div class="srow" data-lv="dev" data-sk="حالة API وقاعدة البيانات متصل / بطيء / واقف سليمة">
         <div style="flex:1;min-width:0">
@@ -4730,7 +4893,7 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
           
         </div>
         <div class="sval mono" dir="auto">سليمة</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="حالة API وقاعدة البيانات" data-v="سليمة" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       <div class="srow" data-lv="dev" data-sk="Configuration Inspector كل الإعدادات وقيمها الفعلية في مكان واحد متاح">
         <div style="flex:1;min-width:0">
@@ -4739,7 +4902,7 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
           
         </div>
         <div class="sval mono" dir="auto">متاح</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="Configuration Inspector" data-v="متاح" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       </div>
     </div>
@@ -4754,7 +4917,7 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
           
         </div>
         <div class="sval mono" dir="auto">افتراضي آمن</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="الصلاحيات" data-v="افتراضي آمن" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       <div class="srow" data-lv="basic" data-sk="سجل الموافقات كل قرار: مين، إمتى، إيه محفوظ">
         <div style="flex:1;min-width:0">
@@ -4763,7 +4926,7 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
           
         </div>
         <div class="sval mono" dir="auto">محفوظ</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="سجل الموافقات" data-v="محفوظ" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       <div class="srow" data-lv="basic" data-sk="سجل العمليات كل إجراء اتنفذ محفوظ">
         <div style="flex:1;min-width:0">
@@ -4772,7 +4935,7 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
           
         </div>
         <div class="sval mono" dir="auto">محفوظ</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="سجل العمليات" data-v="محفوظ" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       <div class="srow" data-lv="adv" data-sk="الحماية قفل بعد فترة خمول 15 دقيقة">
         <div style="flex:1;min-width:0">
@@ -4781,7 +4944,7 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
           
         </div>
         <div class="sval mono" dir="auto">15 دقيقة</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="الحماية" data-v="15 دقيقة" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       <div class="srow" data-lv="adv" data-sk="الوصول للملفات والخدمات نطاق مسموح محدود">
         <div style="flex:1;min-width:0">
@@ -4790,7 +4953,7 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
           <div class="srisk"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2 21 19.5H3Z"/><path d="M12 9.5v4.2"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></svg> أي توسيع للنطاق بيتسجل في السجل ويحتاج موافقتك.</div>
         </div>
         <div class="sval mono" dir="auto">محدود</div>
-        <button class="icon-btn" title="رجوع للقيمة السابقة" onclick="toast('اترجعت للقيمة السابقة (نموذج)')"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
+        <button class="icon-btn" title="رجوع للقيمة السابقة" data-t="الوصول للملفات والخدمات" data-v="محدود" onclick="revertAsk(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.4 6.4L4 8.8"/><path d="M4 4.5v4.3h4.3"/><path d="M4 12.5a8 8 0 0 0 13.6 5.1L20 15.2"/><path d="M20 19.5v-4.3h-4.3"/></svg></button>
       </div>
       </div>
     </div></div>
@@ -4827,8 +4990,32 @@ function sfilter(){
   });
   var c = qs('#setHits'); if (c) c.textContent = n + ' إعداد';
 }
-function setExport(){ toast('اتصدّر ملف إعدادات (نموذج) — من غير أي مفتاح أو كلمة مرور','ok'); }
-function setRestore(){ openModal('استعادة إعدادات؟','الاستعادة بترجّع كل القيم من نسخة محفوظة. أي تغيير عملته بعد النسخة دي بيضيع.','استعادة',function(){toast('اترجعت (نموذج)','warn')}); }
+function setExport(){
+  openModal('تصدير الإعدادات؟',
+    'هيتعمل ملف JSON فيه القيم الحالية لكل الإعدادات. الملف مش فيه أي مفتاح API ولا كلمة مرور — المفاتيح بتتصدّر كـ«موجود» بس. ' +
+    'لو شاركت الملف، اللي يقراه يعرف إعداداتك وموديلك وحدودك، فخليه معاك.',
+    'صدّر الملف', function(){ toast('اتصدّر ملف الإعدادات (نموذج)','ok'); });
+}
+function setRestore(){
+  openModal('استعادة إعدادات من ملف؟',
+    'الاستعادة بترجّع كل الإعدادات من الملف المختار، وأي تغيير عملته بعد النسخة دي بيضيع. ' +
+    'مش بتمسح ملفات ولا محادثات ولا ذاكرة — الإعدادات بس. وبنسخة تلقائية من الوضع الحالي بتتحفظ قبل الاستعادة.',
+    'اختار ملف واستعيد', function(){ toast('اترجعت الإعدادات من الملف (نموذج)','warn'); });
+}
+function revertAsk(el){
+  var t = el.getAttribute('data-t'), v = el.getAttribute('data-v');
+  openModal('ترجّع إعداد «' + t + '»؟',
+    'القيمة الحالية: ' + v + '. الرجوع بيرجّع القيمة المسجّلة قبل آخر تغيير، وبيسجّل الحدث في سجل النشاط باسمك. ' +
+    'الإعدادات المحمية (مفاتيح، صلاحيات) مش بتترجع من هنا — دي بتطلب موافقة من جديد.',
+    'رجّع القيمة', function(){ toast('اترجعت القيمة السابقة لـ«' + t + '» (نموذج)','ok'); });
+}
+function restartAsk(names){
+  openModal('إعادة تشغيل البرنامج؟',
+    'الإعدادات دي اتسجلت بس لسه شغالة بقيمتها القديمة: ' + names + '. ' +
+    'إعادة التشغيل بتوقف المهام الشغالة لحظيًا وبترجعها تكمل من نفس النقطة بعد ما يقوم — مفيش شغل بيضيع ومفيش محادثة بتتقفل. ' +
+    'مش هيحصل أي تثبيت ولا تحديث للبرنامج.',
+    'إعادة التشغيل الآن', function(){ toast('البرنامج بيعيد التشغيل (نموذج)','warn'); });
+}
 </script>
 </section>
 <div class="hide">

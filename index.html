@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04070F">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/branding/mario-app-icon-32.png">
+<link rel="apple-touch-icon" href="/branding/mario-app-icon-512.png">
+<link rel="stylesheet" href="/styles.css">
+<title>Mario AI</title>
+</head>
+<body>
+<header class="top">
+  <div class="demo-flag">نسخة معاينة · بيانات وهمية</div>
+  <div class="brand">
+    <img src="/branding/mario-logo-horizontal-on-dark.png" alt="MARIO-AI" onerror="this.style.display='none'">
+    <span>Mario AI</span>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="chat" class="on">الشات</button>
+    <button data-tab="files">الملفات</button>
+    <button data-tab="faces">الوجوه</button>
+    <button data-tab="memory">الذاكرة</button>
+    <button data-tab="tasks">المهام</button>
+    <button data-tab="approvals">الموافقات</button>
+    <button data-tab="settings">الإعدادات</button>
+  </nav>
+  <button id="home-btn" class="home" title="الرئيسية">الرئيسية</button>
+  <div class="state" id="state">…</div>
+  <div class="temp-badge" id="temp-badge" hidden></div>
+</header>
+
+<div class="crumb" id="crumb" hidden>
+  <button id="crumb-back" class="ghost">رجوع</button>
+  <span id="crumb-path"></span>
+</div>
+
+<main>
+  <section id="tab-chat" class="tab on">
+    <div class="row">
+      <select id="conv-list"><option value="">محادثة جديدة</option></select>
+      <button id="conv-new" class="ghost">جديدة</button>
+      <button id="conv-del" class="ghost">حذف</button>
+    </div>
+    <div class="messages" id="messages"></div>
+    <form class="composer" id="composer">
+      <textarea id="input" rows="1" placeholder="اكتب اللي عايزه…"></textarea>
+      <button type="submit" id="send">إرسال</button>
+    </form>
+    <div class="hint" id="chat-hint"></div>
+  </section>
+
+  <section id="tab-files" class="tab">
+    <div class="row">
+      <input id="file-q" placeholder="ابحث في الملفات المفهرسة">
+      <button id="file-search">بحث</button>
+      <button id="file-scan">فحص جديد</button>
+    </div>
+    <div class="row">
+      <input id="file-kind" placeholder="النوع (image / pdf / sheet)">
+      <input id="file-since" type="date" title="من تاريخ">
+      <input id="file-until" type="date" title="إلى تاريخ">
+      <button id="file-dups" class="ghost">المكررات</button>
+    </div>
+    <div class="stats" id="file-stats"></div>
+    <div class="row">
+      <input id="root-path" placeholder="مسار مجلد تضيفه للفهرسة (مثال E:\Files)">
+      <button id="root-add">إضافة مجلد</button>
+      <button id="file-scan-cancel" class="ghost">إلغاء الفحص</button>
+    </div>
+    <ul class="list" id="roots-list"></ul>
+    <div id="file-detail" class="detail" hidden></div>
+    <ul class="list" id="file-list"></ul>
+  </section>
+
+  <section id="tab-faces" class="tab">
+    <div class="row">
+      <input id="faces-q" placeholder="ابحث باسم شخص">
+      <button id="faces-search">بحث</button>
+      <button id="faces-groups">ابحث عن مجموعات</button>
+      <button id="faces-refresh" class="ghost">تحديث</button>
+    </div>
+    <div class="stats" id="faces-stats"></div>
+    <h3>الأشخاص</h3>
+    <ul class="list compact" id="people-list"></ul>
+    <h3>مجموعات بلا اسم <small>(الأكبر الأول · علّم على مجموعتين لو هما نفس الشخص)</small></h3>
+    <div class="row">
+      <input id="groups-q" placeholder="فلتر المجموعات بالاسم أو الرقم">
+      <small id="groups-count-note"></small>
+    </div>
+    <ul class="list compact" id="faces-list"></ul>
+    <div class="note" id="groups-tail"></div>
+    <div class="row" id="groups-bar" hidden>
+      <small id="groups-count"></small>
+      <button id="groups-merge" disabled>دمج المختار</button>
+      <button class="ghost" id="groups-clear">إلغاء التحديد</button>
+    </div>
+    <div id="pick-bar" class="pick" hidden>
+      <small id="pick-count">مختار 0 صورة</small>
+      <input id="pick-person" list="people-names" placeholder="اسم الشخص">
+      <datalist id="people-names"></datalist>
+      <button id="pick-assign">ضم لشخص</button>
+      <button class="ghost" id="pick-clear">إلغاء التحديد</button>
+    </div>
+    <div id="faces-person" class="person" hidden>
+      <div class="row">
+        <b id="person-title"></b>
+        <button id="person-rename" class="ghost">تغيير الاسم</button>
+        <button id="person-close" class="ghost">إغلاق</button>
+      </div>
+      <div id="person-note" class="note"></div>
+      <div id="person-photos" class="grid"></div>
+      <div class="row"><button id="person-more" class="ghost" hidden>المزيد</button></div>
+    </div>
+    <div id="group-note" class="note"></div>
+    <div id="faces-photos" class="grid"></div>
+    <div class="row"><button id="group-more" class="ghost" hidden>المزيد</button></div>
+  </section>
+
+  <section id="tab-memory" class="tab">
+    <div class="row">
+      <input id="mem-q" placeholder="ابحث في الذاكرة">
+      <button id="mem-search">بحث</button>
+    </div>
+    <div class="row">
+      <input id="note-title" placeholder="عنوان الملاحظة">
+      <input id="note-body" placeholder="نص الملاحظة (اختياري)">
+      <button id="note-add">إضافة ملاحظة</button>
+    </div>
+    <ul class="list" id="mem-list"></ul>
+    <h3>الملاحظات</h3>
+    <ul class="list" id="notes-list"></ul>
+  </section>
+
+  <section id="tab-tasks" class="tab">
+    <div class="row">
+      <input id="task-title" placeholder="عنوان المهمة">
+      <select id="task-kind"></select>
+      <button id="task-add">إنشاء مهمة</button>
+    </div>
+    <ul class="list" id="tasks-list"></ul>
+  </section>
+
+  <section id="tab-approvals" class="tab">
+    <h3>مستنية موافقتك</h3>
+    <ul class="list" id="approvals-list"></ul>
+    <h3>تصاريح دائمة</h3>
+    <ul class="list" id="grants-list"></ul>
+    <h3>آخر التنفيذ</h3>
+    <ul class="list" id="executions-list"></ul>
+  </section>
+
+  <section id="tab-settings" class="tab">
+    <div class="stats" id="settings-stats"></div>
+    <div class="row">
+      <button id="stop-all" class="danger">إيقاف طارئ</button>
+      <button id="resume-all">استئناف</button>
+      <button id="reload-token">تغيير التوكن</button>
+    </div>
+    <h3>فتح مؤقت للصفحة</h3>
+    <div class="row">
+      <select id="temp-minutes">
+        <option value="15">15 دقيقة</option>
+        <option value="30">30 دقيقة</option>
+        <option value="60" selected>ساعة</option>
+        <option value="240">4 ساعات</option>
+      </select>
+      <button id="temp-open">افتح للكل</button>
+      <button id="temp-close" class="danger">اقفل دلوقتي</button>
+    </div>
+    <div class="note" id="temp-left"></div>
+    <h3>الزوار</h3>
+    <div class="stats" id="visitors-stats"></div>
+    <ul class="list" id="visitors-list"></ul>
+    <h3>الموديلات <button id="models-health" class="ghost">افحص الموديلات</button></h3>
+    <ul class="list" id="models-list"></ul>
+    <h3>الإضافات</h3>
+    <ul class="list" id="extensions-list"></ul>
+    <pre id="settings-raw"></pre>
+  </section>
+</main>
+
+<div class="unlock" id="unlock" hidden>
+  <div class="card">
+    <h2>افتح ماريو</h2>
+    <p>الصق التوكن اللي ظهر في نافذة التشغيل على الكمبيوتر.</p>
+    <input id="token" placeholder="التوكن">
+    <button id="unlock-go">دخول</button>
+  </div>
+</div>
+
+<script src="/mock.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

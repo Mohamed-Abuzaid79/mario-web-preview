@@ -1,0 +1,137 @@
+/* the official MARIO-AI tokens (brand package v1.0, tokens.css) */
+:root{
+  --m-ink-900:#04070F; --m-ink-800:#070C18; --m-ink-700:#0B1220;
+  --m-cyan:#2FD8FF; --m-cyan-600:#00A8D6; --m-violet:#6E5BFF; --m-titanium:#C9D6E8;
+  --m-ok:#2BE2A6; --m-warn:#FFB84D; --m-danger:#FF5C7A;
+  --m-bg:#04070F; --m-panel:rgba(13,20,36,.74); --m-line:rgba(122,170,255,.10);
+  --m-text:#E9F1FF; --m-text-2:#93A6C6; --m-text-3:#5F7092;
+  --m-radius-sm:12px; --m-radius-md:16px; --m-radius-lg:22px;
+  --m-ease:cubic-bezier(.16,1,.3,1);
+  --ink:var(--m-bg); --surface:var(--m-panel); --surface2:var(--m-ink-700);
+  --sapphire:var(--m-violet); --cyan:var(--m-cyan); --cyan2:var(--m-cyan);
+  --cyan-200:var(--m-cyan); --text:var(--m-text); --text2:var(--m-text-2);
+  --text3:var(--m-text-3); --ok:var(--m-ok); --warn:var(--m-warn); --danger:var(--m-danger);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--ink);color:var(--text);
+  font-family:"Cairo","Segoe UI",Tahoma,system-ui,sans-serif}
+body{display:flex;flex-direction:column;min-height:100%}
+.top{display:flex;align-items:center;gap:14px;padding:10px 16px;flex-wrap:wrap;
+  border-bottom:1px solid rgba(255,255,255,.08);background:rgba(7,16,34,.9);
+  position:sticky;top:0;z-index:5;backdrop-filter:blur(6px)}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700}
+.brand img{height:26px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{background:transparent;border:1px solid rgba(255,255,255,.12);color:var(--text2);
+  padding:6px 12px;border-radius:10px;font:inherit;font-size:13px;cursor:pointer}
+.tabs button.on{color:var(--cyan-200);border-color:var(--cyan);background:rgba(0,197,255,.12)}
+.state{margin-inline-start:auto;color:var(--text3);font-size:12px}
+main{flex:1;display:flex;min-height:0}
+.tab{display:none;width:100%;padding:14px 16px;gap:10px;flex-direction:column}
+.tab.on{display:flex}
+.messages{flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:6px 2px}
+.msg{max-width:min(760px,92%);padding:10px 12px;border-radius:14px;white-space:pre-wrap;
+  line-height:1.7;font-size:14px}
+.msg.user{align-self:flex-start;background:rgba(14,98,248,.18);border:1px solid rgba(14,98,248,.4)}
+.msg.bot{align-self:flex-end;background:var(--surface);border:1px solid rgba(255,255,255,.08)}
+.msg.err{align-self:flex-end;background:rgba(255,60,80,.12);border:1px solid rgba(255,60,80,.5)}
+.composer{display:flex;gap:8px;align-items:flex-end;border:1px solid rgba(255,255,255,.12);
+  border-radius:16px;padding:8px;background:var(--surface)}
+.composer textarea{flex:1;background:transparent;border:0;color:var(--text);font:inherit;
+  resize:none;max-height:180px;outline:none}
+button{background:var(--sapphire);color:#fff;border:0;border-radius:10px;padding:8px 14px;
+  font:inherit;font-size:13px;cursor:pointer}
+button.ghost{background:transparent;border:1px solid rgba(255,255,255,.16);color:var(--text2)}
+button.danger{background:var(--danger)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=text],input:not([type]),#file-q,#mem-q,#token{background:var(--surface);
+  border:1px solid rgba(255,255,255,.12);color:var(--text);border-radius:10px;padding:8px 10px;
+  font:inherit;min-width:220px}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:var(--surface);border:1px solid rgba(255,255,255,.08);border-radius:12px;
+  padding:8px 12px;min-width:120px}
+.stat b{display:block;font-size:18px}
+.stat span{color:var(--text3);font-size:12px}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;overflow:auto}
+.list li{background:var(--surface);border:1px solid rgba(255,255,255,.07);border-radius:10px;
+  padding:8px 10px;display:flex;gap:10px;align-items:center;font-size:13px}
+.list li .grow{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list li small{color:var(--text3)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.grid .cell{background:var(--surface);border:1px solid rgba(255,255,255,.08);border-radius:10px;
+  padding:6px;font-size:11px;display:flex;flex-direction:column;gap:6px}
+.grid .cell img{width:100%;height:88px;object-fit:cover;border-radius:8px;background:#0b1730}
+.hint{color:var(--text3);font-size:12px;min-height:16px}
+.unlock{position:fixed;inset:0;background:rgba(4,7,15,.94);display:flex;align-items:center;
+  justify-content:center;z-index:20}
+.unlock[hidden]{display:none}
+.card{background:var(--surface);border:1px solid rgba(255,255,255,.1);border-radius:16px;
+  padding:20px;max-width:360px;display:flex;flex-direction:column;gap:10px}
+pre{background:var(--surface);border-radius:10px;padding:10px;overflow:auto;font-size:12px;
+  color:var(--text2);max-height:320px}
+h3{font-size:13px;color:var(--text3);margin:12px 0 0}
+@media (max-width:640px){
+  .top{gap:8px;padding:8px 10px}
+  .tabs button{padding:5px 9px;font-size:12px}
+  .tab{padding:10px}
+  .state{display:none}
+}
+
+/* faces: pick, merge, name on the photo */
+.tick { position: absolute; top: 4px; inset-inline-end: 4px; z-index: 2; }
+.tick input { width: 20px; height: 20px; }
+.cell { position: relative; }
+.cell .badge {
+  position: absolute; bottom: 26px; inset-inline-start: 4px; max-width: 90%;
+  background: rgba(11, 30, 51, .78); color: #fff; font-size: 12px;
+  padding: 2px 6px; border-radius: 6px; overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cell .fname { display: block; font-size: 11px; opacity: .7; overflow: hidden;
+  text-overflow: ellipsis; white-space: nowrap; }
+.pick {
+  position: sticky; bottom: 0; display: flex; gap: 8px; align-items: center;
+  padding: 8px; background: #0b1e33; color: #fff; border-radius: 10px;
+  margin: 8px 0; flex-wrap: wrap;
+}
+.pick input { flex: 1 1 140px; }
+.note { font-size: 12px; opacity: .75; margin: 4px 0; }
+
+/* the page is open to anyone with the link, and says so in the header */
+.temp-badge {
+  display: inline-block; margin-inline-start: 8px; padding: 2px 8px; border-radius: 999px;
+  background: #f5b301; color: #0b1e33; font-size: 12px; font-weight: 600;
+}
+
+/* getting back out of a detail view */
+.home {
+  margin-inline-start: 8px; padding: 4px 10px; border-radius: 8px;
+  background: #14395f; color: #fff; border: 0; font-weight: 600;
+}
+.crumb {
+  display: flex; gap: 8px; align-items: center; padding: 6px 12px;
+  background: #0b1e33; color: #fff; font-size: 13px;
+}
+.crumb #crumb-path { opacity: .9; }
+
+/* a long list has to fit: tighter rows, and only the visible part is drawn */
+.list.compact li { padding: 2px 6px; font-size: 13px; line-height: 1.35; min-height: 0; }
+.list.compact li small { font-size: 11px; }
+.list.compact li button { padding: 1px 8px; font-size: 12px; }
+.list.compact .tick input { width: 16px; height: 16px; }
+
+/* a long list scrolls with the page, not inside a squeezed box: the lists used to be
+   clipped to a single visible row when the tab was height-bound */
+#tab-files, #tab-faces, #tab-memory, #tab-tasks, #tab-approvals, #tab-settings { overflow-y: auto; }
+#tab-files .list, #tab-faces .list, #tab-memory .list,
+#tab-tasks .list, #tab-approvals .list, #tab-settings .list { overflow: visible; flex: 0 0 auto; }
+#tab-faces .list li { min-height: 0; }
+
+/* a rule like .crumb{display:flex} beats the hidden attribute; this keeps it honest */
+[hidden] { display: none !important; }
+
+/* the preview ribbon */
+.demo-flag {
+  background: #FFB84D; color: #0b1e33; font-weight: 700; font-size: 12px;
+  padding: 3px 10px; border-radius: 999px; margin-inline-end: 8px;
+}

@@ -571,6 +571,9 @@ body.editing .toasts{inset-block-end:84px}
   font-family:inherit;font-size:12.5px;outline:none}
 .inp:focus{border-color:rgba(47,216,255,.5)}
 
+.tabc{display:inline-block;margin-inline-start:6px;padding:1px 6px;border-radius:99px;background:rgba(255,255,255,.08);font-size:10px;font-weight:800;opacity:.85}
+.seg button.on .tabc{background:rgba(0,0,0,.22)}
+
 .faces-wrap{display:grid;grid-template-columns:1fr 260px;gap:14px;align-items:start}
 @media(max-width:1150px){.faces-wrap{grid-template-columns:1fr}}
 .fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -2289,6 +2292,17 @@ setTimeout(function(){ try{ offSel(0); offCounts(); }catch(e){} }, 400);
     <span class="chip ok">نتيجة محاكاة</span>
   </div>
 
+  <div class="card pad" style="margin-bottom:12px">
+    <div class="row wrap" style="gap:16px">
+      <span class="tiny dim">تشغيل: 15 ديسمبر 2026 · 4:02 م</span>
+      <span class="tiny dim">المدة: 8 دقايق 12 ثانية</span>
+      <span class="tiny dim">البيئة: Windows 10 Pro · i5-2400 · 8GB</span>
+      <span class="tiny dim">إصدار الموظفين: 1.4.0</span>
+      <div class="spacer"></div>
+      <span class="chip info">محاكاة على نسخة منفصلة — مش على تركيب محمد</span>
+    </div>
+  </div>
+
   <div class="grid g4" style="margin-bottom:12px">
     <div class="stat"><div class="row" style="align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><div class="stat-v num">18</div><div class="stat-l">موظف متختبر</div></div><span class="stat-ico2"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.2 20c.6-3.2 2.9-5 5.8-5s5.2 1.8 5.8 5"/><path d="M16.2 6.2a3 3 0 0 1 0 5.6"/><path d="M17.4 15.2c2 .6 3.2 2.2 3.6 4.4"/></svg></span></div><div class="stat-x"><span class="dim">18 موظف + ماريو</span></div></div>
     <div class="stat"><div class="row" style="align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><div class="stat-v num">18</div><div class="stat-l">ناجح</div></div><span class="stat-ico2"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg></span></div><div class="stat-x"><span class="ok-t">0 راسب</span></div></div>
@@ -2417,6 +2431,52 @@ setTimeout(function(){ try{ offSel(0); offCounts(); }catch(e){} }, 400);
         </div>
     </div>
     <div class="stack">
+      <div class="card pad">
+        <div class="card-h"><div><div class="card-t">نتيجة الأقسام</div><div class="card-s">6 أقسام · كلها ناجحة</div></div><div class="spacer"></div></div>
+        <div class="row" style="gap:9px;padding:5px 0;border-bottom:1px solid var(--line)">
+          <b class="tiny" style="min-width:150px" dir="ltr">Executive Operations</b>
+          <span class="tiny dim">الإدارة التنفيذية</span>
+          <div class="spacer"></div>
+          <span class="tiny dim">1 موظف</span>
+          <span class="chip ok"><i class="dot"></i>PASS</span>
+          <span class="tiny dim num">6/6</span>
+        </div><div class="row" style="gap:9px;padding:5px 0;border-bottom:1px solid var(--line)">
+          <b class="tiny" style="min-width:150px" dir="ltr">Technology & Engineering</b>
+          <span class="tiny dim">التكنولوجيا والهندسة</span>
+          <div class="spacer"></div>
+          <span class="tiny dim">5 موظف</span>
+          <span class="chip ok"><i class="dot"></i>PASS</span>
+          <span class="tiny dim num">6/6</span>
+        </div><div class="row" style="gap:9px;padding:5px 0;border-bottom:1px solid var(--line)">
+          <b class="tiny" style="min-width:150px" dir="ltr">Business & Research</b>
+          <span class="tiny dim">الأعمال والبحوث</span>
+          <div class="spacer"></div>
+          <span class="tiny dim">4 موظف</span>
+          <span class="chip ok"><i class="dot"></i>PASS</span>
+          <span class="tiny dim num">6/6</span>
+        </div><div class="row" style="gap:9px;padding:5px 0;border-bottom:1px solid var(--line)">
+          <b class="tiny" style="min-width:150px" dir="ltr">Marketing & Creative</b>
+          <span class="tiny dim">التسويق والإبداع</span>
+          <div class="spacer"></div>
+          <span class="tiny dim">4 موظف</span>
+          <span class="chip ok"><i class="dot"></i>PASS</span>
+          <span class="tiny dim num">6/6</span>
+        </div><div class="row" style="gap:9px;padding:5px 0;border-bottom:1px solid var(--line)">
+          <b class="tiny" style="min-width:150px" dir="ltr">Quality & Security</b>
+          <span class="tiny dim">الجودة والأمن</span>
+          <div class="spacer"></div>
+          <span class="tiny dim">3 موظف</span>
+          <span class="chip ok"><i class="dot"></i>PASS</span>
+          <span class="tiny dim num">6/6</span>
+        </div><div class="row" style="gap:9px;padding:5px 0;border-bottom:1px solid var(--line)">
+          <b class="tiny" style="min-width:150px" dir="ltr">Knowledge & Innovation</b>
+          <span class="tiny dim">المعرفة والابتكار</span>
+          <div class="spacer"></div>
+          <span class="tiny dim">1 موظف</span>
+          <span class="chip ok"><i class="dot"></i>PASS</span>
+          <span class="tiny dim num">6/6</span>
+        </div>
+      </div>
       <div class="card pad">
         <div class="card-h"><div><div class="card-t">نسبة الاجتياز</div><div class="card-s">18 من 18 · 0 راسب</div></div><div class="spacer"></div></div>
         <div class="row" style="gap:10px;align-items:center">
@@ -3925,199 +3985,226 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
       <div class="spacer"></div>
       <span class="chip info">مفيش أداة بتظهر مفعّلة قبل اختبار ناجح</span>
     </div>
+    <div class="divider" style="margin:10px 0"></div>
+    <div class="row wrap" style="gap:8px">
+      <span class="tiny dim">الحالة:</span>
+      <button class="btn btn-quiet btn-sm" data-skf="all" onclick="skFilter(this)">الكل</button>
+      <button class="btn btn-quiet btn-sm" data-skf="enabled" onclick="skFilter(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg> مفعّل</button>
+      <button class="btn btn-quiet btn-sm" data-skf="needsconfig" onclick="skFilter(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2 21 19.5H3Z"/><path d="M12 9.5v4.2"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></svg> محتاج إعداد</button>
+      <button class="btn btn-quiet btn-sm" data-skf="error" onclick="skFilter(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2 21 19.5H3Z"/><path d="M12 9.5v4.2"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></svg> خطأ</button>
+      <button class="btn btn-quiet btn-sm" data-skf="disabled" onclick="skFilter(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg> متوقف</button>
+      <button class="btn btn-quiet btn-sm" data-skf="notinstalled" onclick="skFilter(this)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M4.5 19.5h15"/></svg> مش متثبت</button>
+      <div class="spacer"></div>
+      <span class="tiny dim" id="skCount">4 من 4</span>
+    </div>
   </div>
 
-  <div class="seg" style="margin-bottom:14px"><button data-tab="sk" class="on" onclick="tab('sk','skills',this)">Skills</button><button data-tab="sk" class="" onclick="tab('sk','tools',this)">Tools</button><button data-tab="sk" class="" onclick="tab('sk','plugins',this)">Plugins / Integrations</button><button data-tab="sk" class="" onclick="tab('sk','models',this)">Local Models</button><button data-tab="sk" class="" onclick="tab('sk','services',this)">External Services</button></div>
+  <div class="seg" style="margin-bottom:14px"><button data-tab="sk" class="on" onclick="tab('sk','skills',this)">Skills<span class="tabc">4</span></button><button data-tab="sk" class="" onclick="tab('sk','tools',this)">Tools<span class="tabc">4</span></button><button data-tab="sk" class="" onclick="tab('sk','plugins',this)">Plugins / Integrations<span class="tabc">3</span></button><button data-tab="sk" class="" onclick="tab('sk','models',this)">Local Models<span class="tabc">2</span></button><button data-tab="sk" class="" onclick="tab('sk','services',this)">External Services<span class="tabc">2</span></button></div>
   <div data-pane="sk" data-paneid="skills" class="">
-        <div class="card flat pad" style="margin-bottom:8px">
+        <div class="card flat pad" data-sk="enabled" style="margin-bottom:8px">
           <div class="row" style="align-items:flex-start;gap:10px">
             <span class="ico-tile "><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a3.5 3.5 0 0 1 4.6-3.3l-2.2 2.2 1.7 1.7 2.2-2.2a3.5 3.5 0 0 1-4.4 4.6L7.9 18a2.2 2.2 0 1 1-3.1-3.1l8.5-8.4Z"/><path d="m4.5 4.5 3 3"/></svg></span>
             <div style="flex:1;min-width:0">
               <div class="row wrap" style="gap:6px"><b style="font-size:13px">تحليل عروض الأسعار</b><span class="chip ok"><i class="dot"></i>Enabled</span><span class="chip neutral">المالي</span></div>
               <div class="lrow-s" style="margin-top:3px">استخراج الأرقام من PDF/Excel ومقارنتها في جدول واحد.</div>
               <div class="tiny dim" style="margin-top:5px">المتطلبات: PDF + Excel · الصلاحيات المطلوبة: قراءة ملفات</div>
+              <div class="tiny dim" style="margin-top:3px">المسميات المسموحة: المحلل المالي والتجاري · مدير المبيعات وإدارة العملاء</div>
               <div class="tiny" style="margin-top:4px">آخر اختبار: أمس 3:12 م · ناجح</div>
             </div>
             <div class="row" style="gap:6px;align-items:center"><button class="switch on" role="switch" aria-checked="true" onclick="sw(this)"></button></div>
           </div>
           <div class="row" style="margin-top:9px;gap:6px"><button class="btn btn-ghost btn-sm " skTest(this,'تحليل عروض الأسعار')><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3 5 13.5h5L9.5 21 19 10.5h-5.5Z"/></svg><span>اختبار</span></button><button class="btn btn-quiet btn-sm " openModal('حذف تحليل عروض الأسعار؟','الحذف بيشيل المهارة من ماريو — الملفات على الجهاز مش بتتمسح.','احذف',function(){toast('اتحذفت (نموذج)','warn')})><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15"/><path d="M9 7V4.8h6V7"/><path d="M6.5 7l.8 12a1.6 1.6 0 0 0 1.6 1.5h6.2a1.6 1.6 0 0 0 1.6-1.5L17.5 7"/></svg><span>حذف</span></button></div>
         </div>
-        <div class="card flat pad" style="margin-bottom:8px">
+        <div class="card flat pad" data-sk="enabled" style="margin-bottom:8px">
           <div class="row" style="align-items:flex-start;gap:10px">
             <span class="ico-tile "><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a3.5 3.5 0 0 1 4.6-3.3l-2.2 2.2 1.7 1.7 2.2-2.2a3.5 3.5 0 0 1-4.4 4.6L7.9 18a2.2 2.2 0 1 1-3.1-3.1l8.5-8.4Z"/><path d="m4.5 4.5 3 3"/></svg></span>
             <div style="flex:1;min-width:0">
               <div class="row wrap" style="gap:6px"><b style="font-size:13px">مراجعة عقود</b><span class="chip ok"><i class="dot"></i>Enabled</span><span class="chip neutral">العمليات</span></div>
               <div class="lrow-s" style="margin-top:3px">بيدور على بنود الخطر والمدة والدفع ويطلّع ملخص.</div>
               <div class="tiny dim" style="margin-top:5px">المتطلبات: قراءة ملفات · الصلاحيات المطلوبة: قراءة ملفات</div>
+              <div class="tiny dim" style="margin-top:3px">المسميات المسموحة: مدير العمليات · المراجع والمدقق المستقل</div>
               <div class="tiny" style="margin-top:4px">آخر اختبار: اليوم 11:40 ص · ناجح</div>
             </div>
             <div class="row" style="gap:6px;align-items:center"><button class="switch on" role="switch" aria-checked="true" onclick="sw(this)"></button></div>
           </div>
           <div class="row" style="margin-top:9px;gap:6px"><button class="btn btn-ghost btn-sm " skTest(this,'مراجعة عقود')><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3 5 13.5h5L9.5 21 19 10.5h-5.5Z"/></svg><span>اختبار</span></button><button class="btn btn-quiet btn-sm " openModal('حذف مراجعة عقود؟','الحذف بيشيل المهارة من ماريو — الملفات على الجهاز مش بتتمسح.','احذف',function(){toast('اتحذفت (نموذج)','warn')})><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15"/><path d="M9 7V4.8h6V7"/><path d="M6.5 7l.8 12a1.6 1.6 0 0 0 1.6 1.5h6.2a1.6 1.6 0 0 0 1.6-1.5L17.5 7"/></svg><span>حذف</span></button></div>
         </div>
-        <div class="card flat pad" style="margin-bottom:8px">
+        <div class="card flat pad" data-sk="disabled" style="margin-bottom:8px">
           <div class="row" style="align-items:flex-start;gap:10px">
             <span class="ico-tile "><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a3.5 3.5 0 0 1 4.6-3.3l-2.2 2.2 1.7 1.7 2.2-2.2a3.5 3.5 0 0 1-4.4 4.6L7.9 18a2.2 2.2 0 1 1-3.1-3.1l8.5-8.4Z"/><path d="m4.5 4.5 3 3"/></svg></span>
             <div style="flex:1;min-width:0">
               <div class="row wrap" style="gap:6px"><b style="font-size:13px">كتابة إيميل عربي</b><span class="chip neutral"><i class="dot"></i>Disabled</span><span class="chip neutral">المحتوى</span></div>
               <div class="lrow-s" style="margin-top:3px">صياغة بريد بأسلوبك من ملاحظات قصيرة.</div>
               <div class="tiny dim" style="margin-top:5px">المتطلبات: — · الصلاحيات المطلوبة: صياغة فقط</div>
+              <div class="tiny dim" style="margin-top:3px">المسميات المسموحة: متخصص كتابة المحتوى والإعلانات · مدير التسويق</div>
               <div class="tiny" style="margin-top:4px">آخر اختبار: منذ 3 أيام · ناجح</div>
             </div>
             <div class="row" style="gap:6px;align-items:center"><button class="switch" role="switch" aria-checked="false" onclick="sw(this)"></button></div>
           </div>
           <div class="row" style="margin-top:9px;gap:6px"><button class="btn btn-ghost btn-sm " skTest(this,'كتابة إيميل عربي')><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3 5 13.5h5L9.5 21 19 10.5h-5.5Z"/></svg><span>اختبار</span></button><button class="btn btn-quiet btn-sm " openModal('حذف كتابة إيميل عربي؟','الحذف بيشيل المهارة من ماريو — الملفات على الجهاز مش بتتمسح.','احذف',function(){toast('اتحذفت (نموذج)','warn')})><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15"/><path d="M9 7V4.8h6V7"/><path d="M6.5 7l.8 12a1.6 1.6 0 0 0 1.6 1.5h6.2a1.6 1.6 0 0 0 1.6-1.5L17.5 7"/></svg><span>حذف</span></button></div>
         </div>
-        <div class="card flat pad" style="margin-bottom:8px">
+        <div class="card flat pad" data-sk="notinstalled" style="margin-bottom:8px">
           <div class="row" style="align-items:flex-start;gap:10px">
             <span class="ico-tile "><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a3.5 3.5 0 0 1 4.6-3.3l-2.2 2.2 1.7 1.7 2.2-2.2a3.5 3.5 0 0 1-4.4 4.6L7.9 18a2.2 2.2 0 1 1-3.1-3.1l8.5-8.4Z"/><path d="m4.5 4.5 3 3"/></svg></span>
             <div style="flex:1;min-width:0">
               <div class="row wrap" style="gap:6px"><b style="font-size:13px">تلخيص فيديو</b><span class="chip neutral"><i class="dot"></i>Not Installed</span><span class="chip neutral">ماريو</span></div>
               <div class="lrow-s" style="margin-top:3px">يحتاج تفريغ صوتي — لسه مش متثبت.</div>
               <div class="tiny dim" style="margin-top:5px">المتطلبات: Speech-to-text · الصلاحيات المطلوبة: ميكروفون/ملفات</div>
+              <div class="tiny dim" style="margin-top:3px">المسميات المسموحة: ماريو (يوزّع على مسمّى واحد بعد موافقتك)</div>
               <div class="tiny" style="margin-top:4px">آخر اختبار: —</div>
             </div>
             <div class="row" style="gap:6px;align-items:center"><button class="switch" role="switch" aria-checked="false" onclick="sw(this)"></button></div>
           </div>
           <div class="row" style="margin-top:9px;gap:6px"><button class="btn btn-primary btn-sm " openModal('تثبيت تلخيص فيديو؟','التثبيت بيضيف ملفات ومكتبات على الجهاز. مش بيشتغل غير بعد موافقتك، وبعدها بنعمله اختبار فعلي.','ثبّت',function(){toast('بدأ التثبيت (نموذج)','ok')})><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M4.5 19.5h15"/></svg><span>تثبيت</span></button></div>
         </div></div><div data-pane="sk" data-paneid="tools" class="hide">
-        <div class="card flat pad" style="margin-bottom:8px">
+        <div class="card flat pad" data-sk="enabled" style="margin-bottom:8px">
           <div class="row" style="align-items:flex-start;gap:10px">
             <span class="ico-tile "><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3 5 13.5h5L9.5 21 19 10.5h-5.5Z"/></svg></span>
             <div style="flex:1;min-width:0">
               <div class="row wrap" style="gap:6px"><b style="font-size:13px">قراءة ملفات محلية</b><span class="chip ok"><i class="dot"></i>Enabled</span><span class="chip neutral">النظام</span></div>
               <div class="lrow-s" style="margin-top:3px">فتح PDF/Excel/صور من مجلدات C: و E:.</div>
               <div class="tiny dim" style="margin-top:5px">المتطلبات: مسارات معتمدة · الصلاحيات المطلوبة: قراءة ملفات</div>
+              <div class="tiny dim" style="margin-top:3px">المسميات المسموحة: كل المسميات (بموافقة عند الإجراء الخارجي)</div>
               <div class="tiny" style="margin-top:4px">آخر اختبار: اليوم 9:05 ص · ناجح</div>
             </div>
             <div class="row" style="gap:6px;align-items:center"><button class="switch on" role="switch" aria-checked="true" onclick="sw(this)"></button></div>
           </div>
           <div class="row" style="margin-top:9px;gap:6px"><button class="btn btn-ghost btn-sm " skTest(this,'قراءة ملفات محلية')><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3 5 13.5h5L9.5 21 19 10.5h-5.5Z"/></svg><span>اختبار</span></button><button class="btn btn-quiet btn-sm " openModal('حذف قراءة ملفات محلية؟','الحذف بيشيل المهارة من ماريو — الملفات على الجهاز مش بتتمسح.','احذف',function(){toast('اتحذفت (نموذج)','warn')})><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15"/><path d="M9 7V4.8h6V7"/><path d="M6.5 7l.8 12a1.6 1.6 0 0 0 1.6 1.5h6.2a1.6 1.6 0 0 0 1.6-1.5L17.5 7"/></svg><span>حذف</span></button></div>
         </div>
-        <div class="card flat pad" style="margin-bottom:8px">
+        <div class="card flat pad" data-sk="enabled" style="margin-bottom:8px">
           <div class="row" style="align-items:flex-start;gap:10px">
             <span class="ico-tile "><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3 5 13.5h5L9.5 21 19 10.5h-5.5Z"/></svg></span>
             <div style="flex:1;min-width:0">
               <div class="row wrap" style="gap:6px"><b style="font-size:13px">بحث في الويب</b><span class="chip ok"><i class="dot"></i>Enabled</span><span class="chip neutral">النظام</span></div>
               <div class="lrow-s" style="margin-top:3px">بحث وجلب صفحات للقراءة.</div>
               <div class="tiny dim" style="margin-top:5px">المتطلبات: اتصال إنترنت · الصلاحيات المطلوبة: شبكة</div>
+              <div class="tiny dim" style="margin-top:3px">المسميات المسموحة: كل المسميات (بموافقة عند الإجراء الخارجي)</div>
               <div class="tiny" style="margin-top:4px">آخر اختبار: اليوم 10:22 ص · ناجح</div>
             </div>
             <div class="row" style="gap:6px;align-items:center"><button class="switch on" role="switch" aria-checked="true" onclick="sw(this)"></button></div>
           </div>
           <div class="row" style="margin-top:9px;gap:6px"><button class="btn btn-ghost btn-sm " skTest(this,'بحث في الويب')><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3 5 13.5h5L9.5 21 19 10.5h-5.5Z"/></svg><span>اختبار</span></button><button class="btn btn-quiet btn-sm " openModal('حذف بحث في الويب؟','الحذف بيشيل المهارة من ماريو — الملفات على الجهاز مش بتتمسح.','احذف',function(){toast('اتحذفت (نموذج)','warn')})><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15"/><path d="M9 7V4.8h6V7"/><path d="M6.5 7l.8 12a1.6 1.6 0 0 0 1.6 1.5h6.2a1.6 1.6 0 0 0 1.6-1.5L17.5 7"/></svg><span>حذف</span></button></div>
         </div>
-        <div class="card flat pad" style="margin-bottom:8px">
+        <div class="card flat pad" data-sk="error" style="margin-bottom:8px">
           <div class="row" style="align-items:flex-start;gap:10px">
             <span class="ico-tile "><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3 5 13.5h5L9.5 21 19 10.5h-5.5Z"/></svg></span>
             <div style="flex:1;min-width:0">
               <div class="row wrap" style="gap:6px"><b style="font-size:13px">تشغيل سكربت Python</b><span class="chip danger"><i class="dot"></i>Error</span><span class="chip neutral">النظام</span></div>
               <div class="lrow-s" style="margin-top:3px">تنفيذ سكربت محلي في مجلد معزول.</div>
               <div class="tiny dim" style="margin-top:5px">المتطلبات: Python على الجهاز · الصلاحيات المطلوبة: تنفيذ أوامر</div>
+              <div class="tiny dim" style="margin-top:3px">المسميات المسموحة: كل المسميات (بموافقة عند الإجراء الخارجي)</div>
               <div class="tiny" style="margin-top:4px">آخر اختبار: اليوم 10:31 ص · فشل: Python مش موجود</div>
             </div>
             <div class="row" style="gap:6px;align-items:center"><button class="switch" role="switch" aria-checked="false" onclick="sw(this)"></button></div>
           </div>
           <div class="row" style="margin-top:9px;gap:6px"><button class="btn btn-ghost btn-sm " skTest(this,'تشغيل سكربت Python')><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3 5 13.5h5L9.5 21 19 10.5h-5.5Z"/></svg><span>اختبار</span></button><button class="btn btn-quiet btn-sm " openModal('حذف تشغيل سكربت Python؟','الحذف بيشيل المهارة من ماريو — الملفات على الجهاز مش بتتمسح.','احذف',function(){toast('اتحذفت (نموذج)','warn')})><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15"/><path d="M9 7V4.8h6V7"/><path d="M6.5 7l.8 12a1.6 1.6 0 0 0 1.6 1.5h6.2a1.6 1.6 0 0 0 1.6-1.5L17.5 7"/></svg><span>حذف</span></button></div>
         </div>
-        <div class="card flat pad" style="margin-bottom:8px">
+        <div class="card flat pad" data-sk="needsconfig" style="margin-bottom:8px">
           <div class="row" style="align-items:flex-start;gap:10px">
             <span class="ico-tile "><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3 5 13.5h5L9.5 21 19 10.5h-5.5Z"/></svg></span>
             <div style="flex:1;min-width:0">
               <div class="row wrap" style="gap:6px"><b style="font-size:13px">كتابة ملف</b><span class="chip warn"><i class="dot"></i>Needs Configuration</span><span class="chip neutral">النظام</span></div>
               <div class="lrow-s" style="margin-top:3px">إنشاء وتعديل ملفات في مجلد المشروع.</div>
               <div class="tiny dim" style="margin-top:5px">المتطلبات: — · الصلاحيات المطلوبة: كتابة ملفات</div>
+              <div class="tiny dim" style="margin-top:3px">المسميات المسموحة: كل المسميات (بموافقة عند الإجراء الخارجي)</div>
               <div class="tiny" style="margin-top:4px">آخر اختبار: محتاج تحديد مجلد مسموح</div>
             </div>
             <div class="row" style="gap:6px;align-items:center"><button class="switch" role="switch" aria-checked="false" onclick="sw(this)"></button></div>
           </div>
           <div class="row" style="margin-top:9px;gap:6px"><button class="btn btn-ghost btn-sm " skTest(this,'كتابة ملف')><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3 5 13.5h5L9.5 21 19 10.5h-5.5Z"/></svg><span>اختبار</span></button><button class="btn btn-quiet btn-sm " openModal('حذف كتابة ملف؟','الحذف بيشيل المهارة من ماريو — الملفات على الجهاز مش بتتمسح.','احذف',function(){toast('اتحذفت (نموذج)','warn')})><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15"/><path d="M9 7V4.8h6V7"/><path d="M6.5 7l.8 12a1.6 1.6 0 0 0 1.6 1.5h6.2a1.6 1.6 0 0 0 1.6-1.5L17.5 7"/></svg><span>حذف</span></button></div>
         </div></div><div data-pane="sk" data-paneid="plugins" class="hide">
-        <div class="card flat pad" style="margin-bottom:8px">
+        <div class="card flat pad" data-sk="enabled" style="margin-bottom:8px">
           <div class="row" style="align-items:flex-start;gap:10px">
             <span class="ico-tile "><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3.5v5M15 3.5v5"/><path d="M6.5 8.5h11v2.2a5.5 5.5 0 0 1-11 0Z"/><path d="M12 16.2v4.3"/></svg></span>
             <div style="flex:1;min-width:0">
               <div class="row wrap" style="gap:6px"><b style="font-size:13px">Gmail</b><span class="chip ok"><i class="dot"></i>Enabled</span><span class="chip neutral">تكامل خارجي</span></div>
               <div class="lrow-s" style="margin-top:3px">قراءة وإرسال بريد بعد موافقتك.</div>
               <div class="tiny dim" style="margin-top:5px">المتطلبات: OAuth · الصلاحيات المطلوبة: بريد</div>
+              <div class="tiny dim" style="margin-top:3px">المسميات المسموحة: كل المسميات (بموافقة عند الإجراء الخارجي)</div>
               <div class="tiny" style="margin-top:4px">آخر اختبار: اليوم 8:50 ص · ناجح</div>
             </div>
             <div class="row" style="gap:6px;align-items:center"><button class="switch on" role="switch" aria-checked="true" onclick="sw(this)"></button></div>
           </div>
           <div class="row" style="margin-top:9px;gap:6px"><button class="btn btn-ghost btn-sm " skTest(this,'Gmail')><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3 5 13.5h5L9.5 21 19 10.5h-5.5Z"/></svg><span>اختبار</span></button><button class="btn btn-quiet btn-sm " openModal('حذف Gmail؟','الحذف بيشيل المهارة من ماريو — الملفات على الجهاز مش بتتمسح.','احذف',function(){toast('اتحذفت (نموذج)','warn')})><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15"/><path d="M9 7V4.8h6V7"/><path d="M6.5 7l.8 12a1.6 1.6 0 0 0 1.6 1.5h6.2a1.6 1.6 0 0 0 1.6-1.5L17.5 7"/></svg><span>حذف</span></button></div>
         </div>
-        <div class="card flat pad" style="margin-bottom:8px">
+        <div class="card flat pad" data-sk="needsconfig" style="margin-bottom:8px">
           <div class="row" style="align-items:flex-start;gap:10px">
             <span class="ico-tile "><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3.5v5M15 3.5v5"/><path d="M6.5 8.5h11v2.2a5.5 5.5 0 0 1-11 0Z"/><path d="M12 16.2v4.3"/></svg></span>
             <div style="flex:1;min-width:0">
               <div class="row wrap" style="gap:6px"><b style="font-size:13px">Google Calendar</b><span class="chip warn"><i class="dot"></i>Needs Configuration</span><span class="chip neutral">تكامل خارجي</span></div>
               <div class="lrow-s" style="margin-top:3px">قراءة المواعيد وإنشاء حدث بعد موافقتك.</div>
               <div class="tiny dim" style="margin-top:5px">المتطلبات: OAuth · الصلاحيات المطلوبة: تقويم</div>
+              <div class="tiny dim" style="margin-top:3px">المسميات المسموحة: كل المسميات (بموافقة عند الإجراء الخارجي)</div>
               <div class="tiny" style="margin-top:4px">آخر اختبار: محتاج إعادة ربط الحساب</div>
             </div>
             <div class="row" style="gap:6px;align-items:center"><button class="switch" role="switch" aria-checked="false" onclick="sw(this)"></button></div>
           </div>
           <div class="row" style="margin-top:9px;gap:6px"><button class="btn btn-ghost btn-sm " skTest(this,'Google Calendar')><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3 5 13.5h5L9.5 21 19 10.5h-5.5Z"/></svg><span>اختبار</span></button><button class="btn btn-quiet btn-sm " openModal('حذف Google Calendar؟','الحذف بيشيل المهارة من ماريو — الملفات على الجهاز مش بتتمسح.','احذف',function(){toast('اتحذفت (نموذج)','warn')})><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15"/><path d="M9 7V4.8h6V7"/><path d="M6.5 7l.8 12a1.6 1.6 0 0 0 1.6 1.5h6.2a1.6 1.6 0 0 0 1.6-1.5L17.5 7"/></svg><span>حذف</span></button></div>
         </div>
-        <div class="card flat pad" style="margin-bottom:8px">
+        <div class="card flat pad" data-sk="notinstalled" style="margin-bottom:8px">
           <div class="row" style="align-items:flex-start;gap:10px">
             <span class="ico-tile "><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3.5v5M15 3.5v5"/><path d="M6.5 8.5h11v2.2a5.5 5.5 0 0 1-11 0Z"/><path d="M12 16.2v4.3"/></svg></span>
             <div style="flex:1;min-width:0">
               <div class="row wrap" style="gap:6px"><b style="font-size:13px">WhatsApp Business</b><span class="chip neutral"><i class="dot"></i>Not Installed</span><span class="chip neutral">تكامل خارجي</span></div>
               <div class="lrow-s" style="margin-top:3px">إرسال رسائل عمل.</div>
               <div class="tiny dim" style="margin-top:5px">المتطلبات: API + رقم موثّق · الصلاحيات المطلوبة: رسائل</div>
+              <div class="tiny dim" style="margin-top:3px">المسميات المسموحة: كل المسميات (بموافقة عند الإجراء الخارجي)</div>
               <div class="tiny" style="margin-top:4px">آخر اختبار: —</div>
             </div>
             <div class="row" style="gap:6px;align-items:center"><button class="switch" role="switch" aria-checked="false" onclick="sw(this)"></button></div>
           </div>
           <div class="row" style="margin-top:9px;gap:6px"><button class="btn btn-primary btn-sm " openModal('تثبيت WhatsApp Business؟','التثبيت بيضيف ملفات ومكتبات على الجهاز. مش بيشتغل غير بعد موافقتك، وبعدها بنعمله اختبار فعلي.','ثبّت',function(){toast('بدأ التثبيت (نموذج)','ok')})><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M4.5 19.5h15"/></svg><span>تثبيت</span></button></div>
         </div></div><div data-pane="sk" data-paneid="models" class="hide">
-        <div class="card flat pad" style="margin-bottom:8px">
+        <div class="card flat pad" data-sk="enabled" style="margin-bottom:8px">
           <div class="row" style="align-items:flex-start;gap:10px">
             <span class="ico-tile "><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3.5v3M14 3.5v3M10 17.5v3M14 17.5v3M3.5 10h3M3.5 14h3M17.5 10h3M17.5 14h3"/></svg></span>
             <div style="flex:1;min-width:0">
               <div class="row wrap" style="gap:6px"><b style="font-size:13px">Ollama — llama3.2</b><span class="chip ok"><i class="dot"></i>Enabled</span><span class="chip neutral">محلي</span></div>
               <div class="lrow-s" style="margin-top:3px">موديل محلي شغال من غير إنترنت.</div>
               <div class="tiny dim" style="margin-top:5px">المتطلبات: Ollama + 4GB RAM · الصلاحيات المطلوبة: معالج/ذاكرة</div>
+              <div class="tiny dim" style="margin-top:3px">المسميات المسموحة: كل المسميات (بموافقة عند الإجراء الخارجي)</div>
               <div class="tiny" style="margin-top:4px">آخر اختبار: اليوم 7:40 ص · ناجح</div>
             </div>
             <div class="row" style="gap:6px;align-items:center"><button class="switch on" role="switch" aria-checked="true" onclick="sw(this)"></button></div>
           </div>
           <div class="row" style="margin-top:9px;gap:6px"><button class="btn btn-ghost btn-sm " skTest(this,'Ollama — llama3.2')><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3 5 13.5h5L9.5 21 19 10.5h-5.5Z"/></svg><span>اختبار</span></button><button class="btn btn-quiet btn-sm " openModal('حذف Ollama — llama3.2؟','الحذف بيشيل المهارة من ماريو — الملفات على الجهاز مش بتتمسح.','احذف',function(){toast('اتحذفت (نموذج)','warn')})><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15"/><path d="M9 7V4.8h6V7"/><path d="M6.5 7l.8 12a1.6 1.6 0 0 0 1.6 1.5h6.2a1.6 1.6 0 0 0 1.6-1.5L17.5 7"/></svg><span>حذف</span></button></div>
         </div>
-        <div class="card flat pad" style="margin-bottom:8px">
+        <div class="card flat pad" data-sk="notinstalled" style="margin-bottom:8px">
           <div class="row" style="align-items:flex-start;gap:10px">
             <span class="ico-tile "><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3.5v3M14 3.5v3M10 17.5v3M14 17.5v3M3.5 10h3M3.5 14h3M17.5 10h3M17.5 14h3"/></svg></span>
             <div style="flex:1;min-width:0">
               <div class="row wrap" style="gap:6px"><b style="font-size:13px">Whisper (تفريغ صوتي)</b><span class="chip neutral"><i class="dot"></i>Not Installed</span><span class="chip neutral">محلي</span></div>
               <div class="lrow-s" style="margin-top:3px">تحويل الصوت لنص.</div>
               <div class="tiny dim" style="margin-top:5px">المتطلبات: موديل 1.5GB · الصلاحيات المطلوبة: معالج</div>
+              <div class="tiny dim" style="margin-top:3px">المسميات المسموحة: كل المسميات (بموافقة عند الإجراء الخارجي)</div>
               <div class="tiny" style="margin-top:4px">آخر اختبار: —</div>
             </div>
             <div class="row" style="gap:6px;align-items:center"><button class="switch" role="switch" aria-checked="false" onclick="sw(this)"></button></div>
           </div>
           <div class="row" style="margin-top:9px;gap:6px"><button class="btn btn-primary btn-sm " openModal('تثبيت Whisper (تفريغ صوتي)؟','التثبيت بيضيف ملفات ومكتبات على الجهاز. مش بيشتغل غير بعد موافقتك، وبعدها بنعمله اختبار فعلي.','ثبّت',function(){toast('بدأ التثبيت (نموذج)','ok')})><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M4.5 19.5h15"/></svg><span>تثبيت</span></button></div>
         </div></div><div data-pane="sk" data-paneid="services" class="hide">
-        <div class="card flat pad" style="margin-bottom:8px">
+        <div class="card flat pad" data-sk="enabled" style="margin-bottom:8px">
           <div class="row" style="align-items:flex-start;gap:10px">
             <span class="ico-tile "><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3.5v5M15 3.5v5"/><path d="M6.5 8.5h11v2.2a5.5 5.5 0 0 1-11 0Z"/><path d="M12 16.2v4.3"/></svg></span>
             <div style="flex:1;min-width:0">
               <div class="row wrap" style="gap:6px"><b style="font-size:13px">مزوّد السحابة (AI)</b><span class="chip ok"><i class="dot"></i>Enabled</span><span class="chip neutral">خارجي</span></div>
               <div class="lrow-s" style="margin-top:3px">النموذج الافتراضي للشغل السحابي.</div>
               <div class="tiny dim" style="margin-top:5px">المتطلبات: API Key · الصلاحيات المطلوبة: شبكة</div>
+              <div class="tiny dim" style="margin-top:3px">المسميات المسموحة: كل المسميات (بموافقة عند الإجراء الخارجي)</div>
               <div class="tiny" style="margin-top:4px">آخر اختبار: اليوم 11:58 ص · ناجح</div>
             </div>
             <div class="row" style="gap:6px;align-items:center"><button class="switch on" role="switch" aria-checked="true" onclick="sw(this)"></button></div>
           </div>
           <div class="row" style="margin-top:9px;gap:6px"><button class="btn btn-ghost btn-sm " skTest(this,'مزوّد السحابة (AI)')><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3 5 13.5h5L9.5 21 19 10.5h-5.5Z"/></svg><span>اختبار</span></button><button class="btn btn-quiet btn-sm " openModal('حذف مزوّد السحابة (AI)؟','الحذف بيشيل المهارة من ماريو — الملفات على الجهاز مش بتتمسح.','احذف',function(){toast('اتحذفت (نموذج)','warn')})><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15"/><path d="M9 7V4.8h6V7"/><path d="M6.5 7l.8 12a1.6 1.6 0 0 0 1.6 1.5h6.2a1.6 1.6 0 0 0 1.6-1.5L17.5 7"/></svg><span>حذف</span></button></div>
         </div>
-        <div class="card flat pad" style="margin-bottom:8px">
+        <div class="card flat pad" data-sk="error" style="margin-bottom:8px">
           <div class="row" style="align-items:flex-start;gap:10px">
             <span class="ico-tile "><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3.5v5M15 3.5v5"/><path d="M6.5 8.5h11v2.2a5.5 5.5 0 0 1-11 0Z"/><path d="M12 16.2v4.3"/></svg></span>
             <div style="flex:1;min-width:0">
               <div class="row wrap" style="gap:6px"><b style="font-size:13px">خدمة OCR</b><span class="chip danger"><i class="dot"></i>Error</span><span class="chip neutral">خارجي</span></div>
               <div class="lrow-s" style="margin-top:3px">قراءة نصوص من صور ممسوحة.</div>
               <div class="tiny dim" style="margin-top:5px">المتطلبات: API Key · الصلاحيات المطلوبة: شبكة + ملفات</div>
+              <div class="tiny dim" style="margin-top:3px">المسميات المسموحة: كل المسميات (بموافقة عند الإجراء الخارجي)</div>
               <div class="tiny" style="margin-top:4px">آخر اختبار: أمس · فشل: المفتاح منتهي</div>
             </div>
             <div class="row" style="gap:6px;align-items:center"><button class="switch" role="switch" aria-checked="false" onclick="sw(this)"></button></div>
@@ -4130,6 +4217,18 @@ function fPvClose(){ qs('#fpv').classList.remove('on'); qs('#fpv').classList.rem
   </div>
 
     <script>
+  function skFilter(btn){
+    var st = btn.dataset.skf, pane = qs('[data-pane="sk"]:not(.hide)'); if (!pane) return;
+    qsa('[data-skf]').forEach(function(b){ b.classList.toggle('btn-ghost', b === btn); });
+    var shown = 0, total = 0;
+    qsa('[data-sk]', pane).forEach(function(c){
+      total++;
+      var ok = (st === 'all' || c.dataset.sk === st);
+      c.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    var t = qs('#skCount'); if (t) t.textContent = shown + ' من ' + total;
+  }
   function skTest(btn, name){
     var row = btn.closest('.card');
     btn.disabled = true; btn.textContent = 'بيختبر…';

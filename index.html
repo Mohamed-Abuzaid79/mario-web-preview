@@ -42,7 +42,12 @@
 <main>
   <section id="tab-chat" class="tab on">
     <div class="row">
-      <select id="conv-list"><option value="">محادثة جديدة</option></select>
+      <div class="picker" id="conv-picker">
+        <button id="conv-current" class="picker-btn" type="button">
+          <span id="conv-current-label">محادثة جديدة</span><span class="caret">▾</span>
+        </button>
+        <div class="menu" id="conv-menu" hidden></div>
+      </div>
       <button id="conv-new" class="ghost">جديدة</button>
       <button id="conv-del" class="ghost">حذف</button>
     </div>

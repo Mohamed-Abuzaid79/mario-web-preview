@@ -65,24 +65,47 @@ function addMessage(kind, text) {
 let conversationId = null;
 let lastSent = "";
 
+function convLabel(row) {
+  return row.title || row.summary || ("محادثة " + row.id);
+}
+
+function setConvLabel(text) {
+  const label = el("conv-current-label");
+  if (label) label.textContent = text;
+}
+
 async function loadConversations() {
   const data = await api("/conversations");
   const rows = data.conversations || [];
-  el("conv-list").innerHTML = '<option value="">محادثة جديدة</option>' + rows.map((row) =>
-    `<option value="${row.id}">${escapeHtml(row.title || row.summary || ("محادثة " + row.id))}</option>`
-  ).join("");
-  if (conversationId) el("conv-list").value = String(conversationId);
+  const menu = el("conv-menu");
+  if (menu) {
+    menu.innerHTML = `<button type="button" class="menu-row" data-conv="">محادثة جديدة</button>` +
+      rows.map((row) => `<button type="button" class="menu-row" data-conv="${row.id}">` +
+        `${escapeHtml(convLabel(row))}</button>`).join("");
+  }
+  const current = rows.find((row) => Number(row.id) === Number(conversationId));
+  setConvLabel(current ? convLabel(current) : "محادثة جديدة");
+  return rows;
+}
+
+function closeConvMenu() {
+  const menu = el("conv-menu");
+  if (menu) menu.hidden = true;
 }
 
 async function openConversation(id) {
   conversationId = id ? Number(id) : null;
+  closeConvMenu();
   el("messages").innerHTML = "";
-  if (!conversationId) return;
+  if (!conversationId) { setConvLabel("محادثة جديدة"); return; }
   const data = await api("/conversations/" + conversationId + "/messages");
   (data.messages || []).forEach((row) => {
     const mine = row.role === "user";
     addMessage(mine ? "user" : "bot", row.content || row.text || "");
   });
+  const rows = await loadConversations().catch(() => []);
+  const current = (rows || []).find((row) => Number(row.id) === Number(conversationId));
+  setConvLabel(current ? convLabel(current) : "محادثة " + conversationId);
 }
 
 async function send(text) {
@@ -127,8 +150,20 @@ el("composer").addEventListener("submit", (event) => {
 el("input").addEventListener("keydown", (event) => {
   if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); send(el("input").value); }
 });
-el("conv-list").addEventListener("change", () => openConversation(el("conv-list").value)
-  .catch((error) => alert(error.message)));
+el("conv-current").addEventListener("click", () => {
+  const menu = el("conv-menu");
+  if (menu) menu.hidden = !menu.hidden;
+});
+document.addEventListener("click", (event) => {
+  const target = event.target;
+  if (!(target instanceof HTMLElement)) return;
+  const picked = target.dataset.conv;
+  if (picked !== undefined) {
+    openConversation(picked).catch((error) => alert(error.message));
+    return;
+  }
+  if (!target.closest("#conv-picker")) closeConvMenu();
+});
 el("conv-new").addEventListener("click", () => { openConversation("").catch(() => {}); });
 el("conv-del").addEventListener("click", async () => {
   if (!conversationId) { alert("مفيش محادثة مفتوحة."); return; }
@@ -944,7 +979,10 @@ async function boot() {
     showUnlock(false);
     const wanted = tabFromHash();
     if (wanted && wanted !== "chat") showTab(wanted);
-    loadConversations().catch(() => {});
+    const rows = await loadConversations().catch(() => []);
+    if (!conversationId && rows && rows.length) {
+      await openConversation(rows[0].id).catch(() => {});
+    }
   } catch (error) {
     el("state").textContent = error.message === "unauthorized"
       ? "محتاج التوكن" : error.message;

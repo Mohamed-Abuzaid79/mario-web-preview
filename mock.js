@@ -126,8 +126,18 @@
       { id: 2, title: "Another sample conversation" },
     ] },
     messages: { messages: [
-      { role: "user", content: "This is a sample question." },
-      { role: "assistant", content: "This is a sample answer from the demo, not a real model." },
+      { role: "user", content: "كم عميل عندي في CRM الشهر ده؟" },
+      { role: "assistant", content: "في قاعدة البيانات 42 عميل نشط، منهم 7 اتضافوا الشهر ده. " +
+                                    "أكبر ثلاث قطاعات: أدوية 18، مكملات غذائية 13، أغذية 11." },
+      { role: "user", content: "وريني عروض الأسعار اللي بعتها لشركة النيل." },
+      { role: "assistant", content: "لقيت 3 ملفات: عرض سعر ماكينة تعبئة (12 مارس)، " +
+                                    "عرض قطع غيار (2 أبريل)، وعرض خط كامل (18 مايو). " +
+                                    "الأول والتالت اتبعتوا فعلاً، والتاني مسودة." },
+      { role: "user", content: "اعمللي ملخص للثلاثة في 3 سطور." },
+      { role: "assistant", content: "1) ماكينة تعبئة 128 ألف جنيه، تسليم 6 أسابيع. " +
+                                    "2) قطع غيار 14 ألف، متاحة فورًا. " +
+                                    "3) خط كامل 610 آلاف، دراسة جدوى مرفقة. " +
+                                    "الملاحظة المشتركة: العميل طالب ضمان سنتين في التلاتة." },
     ] },
     tempOpen: { status: "ok", minutes: 30, seconds_left: 1800, open_until: 0 },
     tempClose: { status: "ok", seconds_left: 0 },

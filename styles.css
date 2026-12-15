@@ -130,6 +130,27 @@ h3{font-size:13px;color:var(--text3);margin:12px 0 0}
 /* a rule like .crumb{display:flex} beats the hidden attribute; this keeps it honest */
 [hidden] { display: none !important; }
 
+/* conversation picker: a styled button with a menu, not a raw select */
+.picker { position: relative; }
+.picker-btn {
+  display: inline-flex; align-items: center; gap: 8px; min-width: 220px;
+  justify-content: space-between; background: var(--surface);
+  border: 1px solid rgba(255,255,255,.12); color: var(--text); border-radius: 10px;
+  padding: 8px 12px; font: inherit; font-size: 13px; cursor: pointer;
+}
+.picker-btn .caret { opacity: .6; font-size: 11px; }
+.menu {
+  position: absolute; z-index: 10; inset-inline-start: 0; top: calc(100% + 6px);
+  min-width: 240px; max-height: 300px; overflow: auto; padding: 6px;
+  background: #0d1424; border: 1px solid rgba(255,255,255,.12); border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.45); display: flex; flex-direction: column; gap: 2px;
+}
+.menu-row {
+  text-align: start; background: transparent; color: var(--text); border: 0;
+  border-radius: 8px; padding: 8px 10px; font: inherit; font-size: 13px; cursor: pointer;
+}
+.menu-row:hover { background: rgba(47,216,255,.12); }
+
 /* the preview ribbon */
 .demo-flag {
   background: #FFB84D; color: #0b1e33; font-weight: 700; font-size: 12px;

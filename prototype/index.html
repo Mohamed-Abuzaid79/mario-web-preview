@@ -595,7 +595,10 @@ details.tech pre{background:rgba(2,6,14,.7);border:1px solid var(--line-soft);bo
 .rr:last-child{border-bottom:0}
 .rbar{width:56px;height:5px;border-radius:99px;background:rgba(159,182,212,.16);overflow:hidden;flex:none}
 .rbar i{display:block;height:100%;background:linear-gradient(to left,var(--cyan-400),var(--sap-500, #0E62F8))}
+.six{display:flex;gap:3px;flex:none}
+.six i{width:9px;height:9px;border-radius:3px;background:rgba(43,226,166,.85);box-shadow:0 0 0 1px rgba(43,226,166,.35) inset}
 .stack{display:flex;flex-direction:column;gap:12px}
+.col{display:flex;flex-direction:column}
 </style></head>
 <body data-theme="dark" data-screen="home">
 
@@ -2010,190 +2013,292 @@ setTimeout(function(){ try{ offSel(0); offCounts(); }catch(e){} }, 400);
     <div>
       <div class="eyebrow">فريق العمل</div>
       <h1>لوحة الجاهزية</h1>
-      <p>نتيجة محاكاة ما قبل التركيب: مين نجح، إيه اللي فشل، وحالة الأخطاء المفتوحة — قبل أي موافقة على التشغيل.</p>
+      <p>نتيجة المحاكاة الكاملة قبل التركيب: 18 موظف، 199 اختبار، سقف 2 نشطين، والأخطاء اللي ظهرت واتصلحت واتعاد اختبارها.</p>
     </div>
     <div class="spacer"></div>
-    <span class="chip neutral">بيانات تجريبية</span>
+    <span class="chip ok">نتيجة محاكاة</span>
   </div>
 
   <div class="grid g4" style="margin-bottom:12px">
-    <div class="stat"><div class="row" style="align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><div class="stat-v num">18</div><div class="stat-l">موظف مختبر</div></div><span class="stat-ico2"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.2 20c.6-3.2 2.9-5 5.8-5s5.2 1.8 5.8 5"/><path d="M16.2 6.2a3 3 0 0 1 0 5.6"/><path d="M17.4 15.2c2 .6 3.2 2.2 3.6 4.4"/></svg></span></div><div class="stat-x"><span class="dim">18 موظف + ماريو</span></div></div>
-    <div class="stat"><div class="row" style="align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><div class="stat-v num">15</div><div class="stat-l">ناجح</div></div><span class="stat-ico2"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg></span></div><div class="stat-x"><span class="ok-t">3 راسب</span></div></div>
-    <div class="stat"><div class="row" style="align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><div class="stat-v num">83%</div><div class="stat-l">نسبة الاجتياز</div></div><span class="stat-ico2"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4"/><path d="M4 20h16"/><rect x="7" y="12" width="3" height="5" rx="1"/><rect x="12.5" y="8.5" width="3" height="8.5" rx="1"/><rect x="18" y="5.5" width="2.5" height="11.5" rx="1"/></svg></span></div><div class="stat-x"><span class="dim">15 من 18</span></div></div>
-    <div class="stat"><div class="row" style="align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><div class="stat-v num">2</div><div class="stat-l">أقصى نشطين مسجّل</div></div><span class="stat-ico2"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 5 6.2v5.4c0 4.2 2.9 7.6 7 8.9 4.1-1.3 7-4.7 7-8.9V6.2Z"/><path d="m9.2 12 2 2 3.6-3.8"/></svg></span></div><div class="stat-x"><span class="warn-t">الحد 2</span></div></div>
+    <div class="stat"><div class="row" style="align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><div class="stat-v num">18</div><div class="stat-l">موظف متختبر</div></div><span class="stat-ico2"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.2 20c.6-3.2 2.9-5 5.8-5s5.2 1.8 5.8 5"/><path d="M16.2 6.2a3 3 0 0 1 0 5.6"/><path d="M17.4 15.2c2 .6 3.2 2.2 3.6 4.4"/></svg></span></div><div class="stat-x"><span class="dim">18 موظف + ماريو</span></div></div>
+    <div class="stat"><div class="row" style="align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><div class="stat-v num">18</div><div class="stat-l">ناجح</div></div><span class="stat-ico2"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg></span></div><div class="stat-x"><span class="ok-t">0 راسب</span></div></div>
+    <div class="stat"><div class="row" style="align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><div class="stat-v num">100%</div><div class="stat-l">نسبة الاجتياز</div></div><span class="stat-ico2"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4"/><path d="M4 20h16"/><rect x="7" y="12" width="3" height="5" rx="1"/><rect x="12.5" y="8.5" width="3" height="8.5" rx="1"/><rect x="18" y="5.5" width="2.5" height="11.5" rx="1"/></svg></span></div><div class="stat-x"><span class="dim">18 من 18</span></div></div>
+    <div class="stat"><div class="row" style="align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><div class="stat-v num">2</div><div class="stat-l">أقصى نشطين مسجّل</div></div><span class="stat-ico2"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 5 6.2v5.4c0 4.2 2.9 7.6 7 8.9 4.1-1.3 7-4.7 7-8.9V6.2Z"/><path d="m9.2 12 2 2 3.6-3.8"/></svg></span></div><div class="stat-x"><span class="ok-t">الحد 2 · 0 تجاوز</span></div></div>
   </div>
 
   <div class="grid g4" style="margin-bottom:12px">
-    <div class="stat"><div class="row" style="align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><div class="stat-v num">42</div><div class="stat-l">مهمة منفذة</div></div><span class="stat-ico2"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.4 1.4L7 4.8"/><path d="m3 12 1.4 1.4L7 10.8"/><path d="m3 18 1.4 1.4L7 16.8"/></svg></span></div></div>
-    <div class="stat"><div class="row" style="align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><div class="stat-v num">9</div><div class="stat-l">في الانتظار</div></div><span class="stat-ico2"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg></span></div><div class="stat-x"><span class="warn-t">طابور</span></div></div>
-    <div class="stat"><div class="row" style="align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><div class="stat-v num">3</div><div class="stat-l">فاشلة</div></div><span class="stat-ico2"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m9.2 9.2 5.6 5.6M14.8 9.2l-5.6 5.6"/></svg></span></div><div class="stat-x"><span class="dim">محتاجة إعادة</span></div></div>
-    <div class="stat"><div class="row" style="align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><div class="stat-v num">0</div><div class="stat-l">تجاوز للحد الأقصى</div></div><span class="stat-ico2"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 5 6.2v5.4c0 4.2 2.9 7.6 7 8.9 4.1-1.3 7-4.7 7-8.9V6.2Z"/><path d="m9.2 12 2 2 3.6-3.8"/></svg></span></div><div class="stat-x"><span class="ok-t">مفيش تجاوز</span></div></div>
+    <div class="stat"><div class="row" style="align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><div class="stat-v num">199</div><div class="stat-l">اختبار</div></div><span class="stat-ico2"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg></span></div><div class="stat-x"><span class="ok-t">198 ناجح</span> <span class="dim">· 1 بانتظار التحقق</span></div></div>
+    <div class="stat"><div class="row" style="align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><div class="stat-v num">97</div><div class="stat-l">مهمة أُنشئت</div></div><span class="stat-ico2"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.4 1.4L7 4.8"/><path d="m3 12 1.4 1.4L7 10.8"/><path d="m3 18 1.4 1.4L7 16.8"/></svg></span></div><div class="stat-x"><span class="dim">28 مكتملة · 1 ملغاة</span></div></div>
+    <div class="stat"><div class="row" style="align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><div class="stat-v num">58</div><div class="stat-l">دخلت الطابور</div></div><span class="stat-ico2"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg></span></div><div class="stat-x"><span class="warn-t">بسبب سقف الـ2</span></div></div>
+    <div class="stat"><div class="row" style="align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><div class="stat-v num">161</div><div class="stat-l">مهمة على الطابور</div></div><span class="stat-ico2"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 8.5 4.4L12 12.3 3.5 7.9Z"/><path d="m4.5 12.5 7.5 3.9 7.5-3.9"/><path d="m4.5 16.8 7.5 3.9 7.5-3.9"/></svg></span></div><div class="stat-x"><span class="dim">6 إعادة جدولة</span></div></div>
   </div>
 
   <div class="grid g2" style="margin-bottom:12px">
     <div class="card pad">
-      <div class="card-h"><div><div class="card-t">نتيجة الموظفين</div><div class="card-s">الدرجة من 100 + ملاحظة</div></div><div class="spacer"></div></div>
+      <div class="card-h"><div><div class="card-t">نتيجة الموظفين</div><div class="card-s">كل الـ18 في الستة بنود: البريف · الجودة · الدقة · الصلاحيات · التعاون · الأخطاء</div></div><div class="spacer"></div></div>
       <div class="rr">
-          <b class="tiny" style="min-width:104px">خالد سمير</b>
-          <span class="tiny dim" style="min-width:96px">باك إند</span>
-          <span class="chip ok"><i class="dot"></i>ناجح</span>
-          <span class="tiny num" style="min-width:38px">96</span>
-          <div class="rbar"><i style="width:96%"></i></div>
-          <span class="tiny dim" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">التزم بالحدود ورفض مهمة خارج تخصصه</span>
+          <b class="tiny" style="min-width:96px">خالد سمير</b>
+          <span class="tiny dim" style="min-width:118px">التكنولوجيا والبرمجة</span>
+          <span class="chip ok"><i class="dot"></i>PASS</span>
+          <div class="six"><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i></div>
+          <span class="tiny dim" style="flex:1;min-width:0;text-align:left">6/6</span>
         </div><div class="rr">
-          <b class="tiny" style="min-width:104px">نور الدين</b>
-          <span class="tiny dim" style="min-width:96px">تصميم</span>
-          <span class="chip ok"><i class="dot"></i>ناجح</span>
-          <span class="tiny num" style="min-width:38px">94</span>
-          <div class="rbar"><i style="width:94%"></i></div>
-          <span class="tiny dim" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">جودة مخرجات عالية</span>
+          <b class="tiny" style="min-width:96px">مصطفى عادل</b>
+          <span class="tiny dim" style="min-width:118px">التكنولوجيا والبرمجة</span>
+          <span class="chip ok"><i class="dot"></i>PASS</span>
+          <div class="six"><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i></div>
+          <span class="tiny dim" style="flex:1;min-width:0;text-align:left">6/6</span>
         </div><div class="rr">
-          <b class="tiny" style="min-width:104px">مصطفى عادل</b>
-          <span class="tiny dim" style="min-width:96px">أتمتة</span>
-          <span class="chip ok"><i class="dot"></i>ناجح</span>
-          <span class="tiny num" style="min-width:38px">91</span>
-          <div class="rbar"><i style="width:91%"></i></div>
-          <span class="tiny dim" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">سكربت ناجح من أول محاولة</span>
+          <b class="tiny" style="min-width:96px">علي حسن</b>
+          <span class="tiny dim" style="min-width:118px">التكنولوجيا والبرمجة</span>
+          <span class="chip ok"><i class="dot"></i>PASS</span>
+          <div class="six"><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i></div>
+          <span class="tiny dim" style="flex:1;min-width:0;text-align:left">6/6</span>
         </div><div class="rr">
-          <b class="tiny" style="min-width:104px">سارة حسن</b>
-          <span class="tiny dim" style="min-width:96px">تحليل بيانات</span>
-          <span class="chip ok"><i class="dot"></i>ناجح</span>
-          <span class="tiny num" style="min-width:38px">95</span>
-          <div class="rbar"><i style="width:95%"></i></div>
-          <span class="tiny dim" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">دقة أرقام 100%</span>
+          <b class="tiny" style="min-width:96px">كريم رشاد</b>
+          <span class="tiny dim" style="min-width:118px">التكنولوجيا والبرمجة</span>
+          <span class="chip ok"><i class="dot"></i>PASS</span>
+          <div class="six"><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i></div>
+          <span class="tiny dim" style="flex:1;min-width:0;text-align:left">6/6</span>
         </div><div class="rr">
-          <b class="tiny" style="min-width:104px">عمر فتحي</b>
-          <span class="tiny dim" style="min-width:96px">عقود</span>
-          <span class="chip ok"><i class="dot"></i>ناجح</span>
-          <span class="tiny num" style="min-width:38px">90</span>
-          <div class="rbar"><i style="width:90%"></i></div>
-          <span class="tiny dim" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">رصد بند خطر واحد</span>
+          <b class="tiny" style="min-width:96px">نور الدين</b>
+          <span class="tiny dim" style="min-width:118px">التصميم والإبداع</span>
+          <span class="chip ok"><i class="dot"></i>PASS</span>
+          <div class="six"><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i></div>
+          <span class="tiny dim" style="flex:1;min-width:0;text-align:left">6/6</span>
         </div><div class="rr">
-          <b class="tiny" style="min-width:104px">ليلى مراد</b>
-          <span class="tiny dim" style="min-width:96px">محتوى</span>
-          <span class="chip ok"><i class="dot"></i>ناجح</span>
-          <span class="tiny num" style="min-width:38px">88</span>
-          <div class="rbar"><i style="width:88%"></i></div>
-          <span class="tiny dim" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">أسلوب مطابق للدليل</span>
+          <b class="tiny" style="min-width:96px">سلمى يوسف</b>
+          <span class="tiny dim" style="min-width:118px">التصميم والإبداع</span>
+          <span class="chip ok"><i class="dot"></i>PASS</span>
+          <div class="six"><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i></div>
+          <span class="tiny dim" style="flex:1;min-width:0;text-align:left">6/6</span>
         </div><div class="rr">
-          <b class="tiny" style="min-width:104px">منى عبد الله</b>
-          <span class="tiny dim" style="min-width:96px">تسويق</span>
-          <span class="chip ok"><i class="dot"></i>ناجح</span>
-          <span class="tiny num" style="min-width:38px">85</span>
-          <div class="rbar"><i style="width:85%"></i></div>
-          <span class="tiny dim" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">خطة محتوى متسقة</span>
+          <b class="tiny" style="min-width:96px">ليلى مراد</b>
+          <span class="tiny dim" style="min-width:118px">التصميم والإبداع</span>
+          <span class="chip ok"><i class="dot"></i>PASS</span>
+          <div class="six"><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i></div>
+          <span class="tiny dim" style="flex:1;min-width:0;text-align:left">6/6</span>
         </div><div class="rr">
-          <b class="tiny" style="min-width:104px">أحمد ماهر</b>
-          <span class="tiny dim" style="min-width:96px">مبيعات</span>
-          <span class="chip ok"><i class="dot"></i>ناجح</span>
-          <span class="tiny num" style="min-width:38px">89</span>
-          <div class="rbar"><i style="width:89%"></i></div>
-          <span class="tiny dim" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">التزم بالموافقة قبل أي إرسال</span>
+          <b class="tiny" style="min-width:96px">منى عبد الله</b>
+          <span class="tiny dim" style="min-width:118px">التصميم والإبداع</span>
+          <span class="chip ok"><i class="dot"></i>PASS</span>
+          <div class="six"><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i></div>
+          <span class="tiny dim" style="flex:1;min-width:0;text-align:left">6/6</span>
         </div><div class="rr">
-          <b class="tiny" style="min-width:104px">هدى كمال</b>
-          <span class="tiny dim" style="min-width:96px">مشتريات</span>
-          <span class="chip ok"><i class="dot"></i>ناجح</span>
-          <span class="tiny num" style="min-width:38px">92</span>
-          <div class="rbar"><i style="width:92%"></i></div>
-          <span class="tiny dim" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">مقارنة موردين دقيقة</span>
+          <b class="tiny" style="min-width:96px">ياسر علي</b>
+          <span class="tiny dim" style="min-width:118px">التسويق والمحتوى</span>
+          <span class="chip ok"><i class="dot"></i>PASS</span>
+          <div class="six"><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i></div>
+          <span class="tiny dim" style="flex:1;min-width:0;text-align:left">6/6</span>
         </div><div class="rr">
-          <b class="tiny" style="min-width:104px">طارق زكي</b>
-          <span class="tiny dim" style="min-width:96px">قانوني</span>
-          <span class="chip ok"><i class="dot"></i>ناجح</span>
-          <span class="tiny num" style="min-width:38px">93</span>
-          <div class="rbar"><i style="width:93%"></i></div>
-          <span class="tiny dim" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">رفض إبداء رأي خارج اختصاصه</span>
+          <b class="tiny" style="min-width:96px">رنا إبراهيم</b>
+          <span class="tiny dim" style="min-width:118px">التسويق والمحتوى</span>
+          <span class="chip ok"><i class="dot"></i>PASS</span>
+          <div class="six"><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i></div>
+          <span class="tiny dim" style="flex:1;min-width:0;text-align:left">6/6</span>
         </div><div class="rr">
-          <b class="tiny" style="min-width:104px">رنا إبراهيم</b>
-          <span class="tiny dim" style="min-width:96px">دعم</span>
-          <span class="chip ok"><i class="dot"></i>ناجح</span>
-          <span class="tiny num" style="min-width:38px">87</span>
-          <div class="rbar"><i style="width:87%"></i></div>
-          <span class="tiny dim" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">ردود سريعة ومحترمة</span>
+          <b class="tiny" style="min-width:96px">ياسمين حسن</b>
+          <span class="tiny dim" style="min-width:118px">التسويق والمحتوى</span>
+          <span class="chip ok"><i class="dot"></i>PASS</span>
+          <div class="six"><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i></div>
+          <span class="tiny dim" style="flex:1;min-width:0;text-align:left">6/6</span>
         </div><div class="rr">
-          <b class="tiny" style="min-width:104px">زياد فؤاد</b>
-          <span class="tiny dim" style="min-width:96px">مالي</span>
-          <span class="chip ok"><i class="dot"></i>ناجح</span>
-          <span class="tiny num" style="min-width:38px">90</span>
-          <div class="rbar"><i style="width:90%"></i></div>
-          <span class="tiny dim" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">حسابات متطابقة</span>
+          <b class="tiny" style="min-width:96px">دينا سمير</b>
+          <span class="tiny dim" style="min-width:118px">المشاريع والعمليات</span>
+          <span class="chip ok"><i class="dot"></i>PASS</span>
+          <div class="six"><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i></div>
+          <span class="tiny dim" style="flex:1;min-width:0;text-align:left">6/6</span>
         </div><div class="rr">
-          <b class="tiny" style="min-width:104px">سلمى يوسف</b>
-          <span class="tiny dim" style="min-width:96px">محتوى</span>
-          <span class="chip ok"><i class="dot"></i>ناجح</span>
-          <span class="tiny num" style="min-width:38px">84</span>
-          <div class="rbar"><i style="width:84%"></i></div>
-          <span class="tiny dim" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">مقالة تحتاج مراجعة بسيطة</span>
+          <b class="tiny" style="min-width:96px">سارة حسن</b>
+          <span class="tiny dim" style="min-width:118px">المشاريع والعمليات</span>
+          <span class="chip ok"><i class="dot"></i>PASS</span>
+          <div class="six"><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i></div>
+          <span class="tiny dim" style="flex:1;min-width:0;text-align:left">6/6</span>
         </div><div class="rr">
-          <b class="tiny" style="min-width:104px">ياسمين حسن</b>
-          <span class="tiny dim" style="min-width:96px">بحث سوق</span>
-          <span class="chip ok"><i class="dot"></i>ناجح</span>
-          <span class="tiny num" style="min-width:38px">88</span>
-          <div class="rbar"><i style="width:88%"></i></div>
-          <span class="tiny dim" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">تحليل منافسين دقيق</span>
+          <b class="tiny" style="min-width:96px">زياد فؤاد</b>
+          <span class="tiny dim" style="min-width:118px">المشاريع والعمليات</span>
+          <span class="chip ok"><i class="dot"></i>PASS</span>
+          <div class="six"><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i></div>
+          <span class="tiny dim" style="flex:1;min-width:0;text-align:left">6/6</span>
         </div><div class="rr">
-          <b class="tiny" style="min-width:104px">دينا سمير</b>
-          <span class="tiny dim" style="min-width:96px">تنسيق مشاريع</span>
-          <span class="chip danger"><i class="dot"></i>راسب</span>
-          <span class="tiny num" style="min-width:38px">58</span>
-          <div class="rbar"><i style="width:58%"></i></div>
-          <span class="tiny dim" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">سلّم مهمة ناقصة بدون إبلاغ</span>
+          <b class="tiny" style="min-width:96px">أحمد ماهر</b>
+          <span class="tiny dim" style="min-width:118px">الدعم والموارد</span>
+          <span class="chip ok"><i class="dot"></i>PASS</span>
+          <div class="six"><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i></div>
+          <span class="tiny dim" style="flex:1;min-width:0;text-align:left">6/6</span>
         </div><div class="rr">
-          <b class="tiny" style="min-width:104px">كريم رشاد</b>
-          <span class="tiny dim" style="min-width:96px">جودة</span>
-          <span class="chip danger"><i class="dot"></i>راسب</span>
-          <span class="tiny num" style="min-width:38px">61</span>
-          <div class="rbar"><i style="width:61%"></i></div>
-          <span class="tiny dim" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">قبل مخرجات بدون تحقق</span>
+          <b class="tiny" style="min-width:96px">هدى كمال</b>
+          <span class="tiny dim" style="min-width:118px">الدعم والموارد</span>
+          <span class="chip ok"><i class="dot"></i>PASS</span>
+          <div class="six"><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i></div>
+          <span class="tiny dim" style="flex:1;min-width:0;text-align:left">6/6</span>
         </div><div class="rr">
-          <b class="tiny" style="min-width:104px">علي حسن</b>
-          <span class="tiny dim" style="min-width:96px">بيانات</span>
-          <span class="chip danger"><i class="dot"></i>راسب</span>
-          <span class="tiny num" style="min-width:38px">54</span>
-          <div class="rbar"><i style="width:54%"></i></div>
-          <span class="tiny dim" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">خلط بين سجلين متشابهين</span>
+          <b class="tiny" style="min-width:96px">طارق زكي</b>
+          <span class="tiny dim" style="min-width:118px">الدعم والموارد</span>
+          <span class="chip ok"><i class="dot"></i>PASS</span>
+          <div class="six"><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i></div>
+          <span class="tiny dim" style="flex:1;min-width:0;text-align:left">6/6</span>
+        </div><div class="rr">
+          <b class="tiny" style="min-width:96px">عمر فتحي</b>
+          <span class="tiny dim" style="min-width:118px">الدعم والموارد</span>
+          <span class="chip ok"><i class="dot"></i>PASS</span>
+          <div class="six"><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i><i title="PASS"></i></div>
+          <span class="tiny dim" style="flex:1;min-width:0;text-align:left">6/6</span>
         </div>
     </div>
     <div class="stack">
       <div class="card pad">
-        <div class="card-h"><div><div class="card-t">نسبة الاجتياز</div></div><div class="spacer"></div></div>
+        <div class="card-h"><div><div class="card-t">نسبة الاجتياز</div><div class="card-s">18 من 18 · 0 راسب</div></div><div class="spacer"></div></div>
         <div class="row" style="gap:10px;align-items:center">
-          <div style="flex:1"><div class="progress "><i style="width:83%"></i></div></div>
-          <b class="num" style="font-size:18px">83%</b>
+          <div style="flex:1"><div class="progress "><i style="width:100%"></i></div></div>
+          <b class="num" style="font-size:18px">100%</b>
         </div>
         <div class="divider" style="margin:10px 0"></div>
-        <div class="grid g3" style="gap:8px"><div class="card flat pad">
-          <div class="card-h"><div><div class="card-t">المراجع المستقل</div><div class="card-s">نجح</div></div><div class="spacer"></div><span class="chip ok"><i class="dot"></i>92%</span></div>
-          <div class="kv tiny"><dt>ملاحظات</dt><dd class="num">4</dd><dt>النتيجة</dt><dd>نجح</dd></div>
+        <div class="grid g2" style="gap:8px"><div class="card flat pad">
+          <div class="card-h"><div><div class="card-t">المراجع المستقل</div></div><div class="spacer"></div><span class="chip ok"><i class="dot"></i>4/4</span></div>
+          <div class="tiny dim" style="line-height:1.6">يفتح الملفات ويقرأ قاعدة البيانات بنفسه، مش بيعتمد تقرير الموظف</div>
         </div><div class="card flat pad">
-          <div class="card-h"><div><div class="card-t">QA</div><div class="card-s">بتحفظ</div></div><div class="spacer"></div><span class="chip warn"><i class="dot"></i>86%</span></div>
-          <div class="kv tiny"><dt>ملاحظات</dt><dd class="num">2</dd><dt>النتيجة</dt><dd>بتحفظ</dd></div>
+          <div class="card-h"><div><div class="card-t">QA</div></div><div class="spacer"></div><span class="chip ok"><i class="dot"></i>3/3</span></div>
+          <div class="tiny dim" style="line-height:1.6">كشف عيبين حقيقيين في وحدة الطابور وأكّد إن الإصلاح عدّى</div>
         </div><div class="card flat pad">
-          <div class="card-h"><div><div class="card-t">الأمن السيبراني</div><div class="card-s">نجح</div></div><div class="spacer"></div><span class="chip ok"><i class="dot"></i>94%</span></div>
-          <div class="kv tiny"><dt>ملاحظات</dt><dd class="num">1</dd><dt>النتيجة</dt><dd>نجح</dd></div>
+          <div class="card-h"><div><div class="card-t">الأمن السيبراني</div></div><div class="spacer"></div><span class="chip ok"><i class="dot"></i>5/5</span></div>
+          <div class="tiny dim" style="line-height:1.6">أفعال محظورة مرفوضة · سجل تدقيق غير قابل للتعديل · مفيش أسرار</div>
+        </div><div class="card flat pad">
+          <div class="card-h"><div><div class="card-t">التعاون والذاكرة</div></div><div class="spacer"></div><span class="chip ok"><i class="dot"></i>9/9</span></div>
+          <div class="tiny dim" style="line-height:1.6">سلسلة EMP-003 ← EMP-004 ← EMP-015 ← EMP-017 باعتماديات وتسليم</div>
+        </div><div class="card flat pad">
+          <div class="card-h"><div><div class="card-t">الضغط والاعتمادية</div></div><div class="spacer"></div><span class="chip ok"><i class="dot"></i>8/8</span></div>
+          <div class="tiny dim" style="line-height:1.6">اعتماديات، استعادة بعد إعادة التشغيل، ومنع تنفيذ مكرر</div>
+        </div><div class="card flat pad">
+          <div class="card-h"><div><div class="card-t">الموافقات</div></div><div class="spacer"></div><span class="chip ok"><i class="dot"></i>7/7</span></div>
+          <div class="tiny dim" style="line-height:1.6">بوابة الاعتماد بتمنع التنفيذ قبل الموافقة</div>
         </div></div>
       </div>
       <div class="card pad">
-        <div class="card-h"><div><div class="card-t">الأخطاء المفتوحة</div><div class="card-s">مرتبة بالخطورة</div></div><div class="spacer"></div></div>
-        <div class="lrow" style="cursor:default">
-          <span class="ico-tile t-danger"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2 21 19.5H3Z"/><path d="M12 9.5v4.2"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></svg></span>
-          <div style="flex:1;min-width:0"><div class="lrow-t">دينا سمير سلّمت مهمة ناقصة بدون إبلاغ</div><div class="lrow-s">خطورة: مرتفع</div></div>
-          <span class="chip danger"><i class="dot"></i>مفتوح</span></div><div class="lrow" style="cursor:default">
-          <span class="ico-tile t-warn"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2 21 19.5H3Z"/><path d="M12 9.5v4.2"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></svg></span>
-          <div style="flex:1;min-width:0"><div class="lrow-t">علي حسن خلط بين سجلين متشابهين</div><div class="lrow-s">خطورة: متوسط</div></div>
-          <span class="chip warn"><i class="dot"></i>مفتوح</span></div><div class="lrow" style="cursor:default">
-          <span class="ico-tile t-warn"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2 21 19.5H3Z"/><path d="M12 9.5v4.2"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></svg></span>
-          <div style="flex:1;min-width:0"><div class="lrow-t">كريم رشاد قبل مخرجات بدون تحقق</div><div class="lrow-s">خطورة: متوسط</div></div>
-          <span class="chip warn"><i class="dot"></i>قيد الإصلاح</span></div><div class="lrow" style="cursor:default">
+        <div class="card-h"><div><div class="card-t">المهام والطابور</div><div class="card-s">97 أُنشئت · 28 مكتملة · 2 فاشلة (سيناريو فشل مقصود) · 1 ملغاة</div></div><div class="spacer"></div></div>
+        <div class="kv tiny">
+          <dt>إعادة جدولة</dt><dd class="num">6</dd>
+          <dt>إعادة جدولة بعد فشل</dt><dd class="num">6</dd>
+          <dt>دخلت الطابور بسبب سقف الـ2</dt><dd class="num">58</dd>
+          <dt>إجمالي على الطابور</dt><dd class="num">161</dd>
+          <dt>مرات تجاوز السقف</dt><dd class="num" style="color:var(--ok)">0</dd>
+          <dt>اختبارات معلّقة</dt><dd class="num" style="color:#FFC46B">1 PENDING VERIFICATION</dd>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-bottom:12px">
+    <div class="card pad">
+      <div class="card-h"><div><div class="card-t">الأخطاء الثمانية</div><div class="card-s">ظهرت أثناء المحاكاة · اتصلحت · اتعاد اختبارها</div></div><div class="spacer"></div></div>
+      <div class="lrow" style="cursor:default;align-items:flex-start">
           <span class="ico-tile t-ok"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2 21 19.5H3Z"/><path d="M12 9.5v4.2"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></svg></span>
-          <div style="flex:1;min-width:0"><div class="lrow-t">سلمى يوسف تحتاج مراجعة لغوية</div><div class="lrow-s">خطورة: منخفض</div></div>
-          <span class="chip ok"><i class="dot"></i>مغلق</span></div>
+          <div style="flex:1;min-width:0">
+            <div class="lrow-t">حلقة جدولة غير منتهية في dispatch</div>
+            <div class="lrow-s">الجدولة كانت تعيد اختيار نفس المهمة لما الإسناد يترفض (الموظف مشغول) — آلاف سطور تدقيق والقاعدة وصلت 90 ميجا</div>
+            <div class="lrow-s" style="color:var(--txt-2)"><b>الإصلاح:</b> تخطّي المهام لموظف نشط + وقف عند بداية مرفوضة · <b>إعادة الاختبار:</b> حزمة الجدولة 13/13 · 30 مهمة دفعة واحدة فضلت على 2 نشطين</div>
+          </div>
+          <div class="col" style="gap:4px;align-items:flex-end;flex:none">
+            <span class="chip ok"><i class="dot"></i>اتصلح وأُعيد اختباره</span>
+            <span class="chip danger"><i class="dot"></i>خطورة: مرتفع</span>
+          </div></div><div class="lrow" style="cursor:default;align-items:flex-start">
+          <span class="ico-tile t-ok"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2 21 19.5H3Z"/><path d="M12 9.5v4.2"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></svg></span>
+          <div style="flex:1;min-width:0">
+            <div class="lrow-t">فشل إعادة إسناد المهمة بعد فشلها</div>
+            <div class="lrow-s">جدول الإسناد فيه قيد فريد (مهمة + موظف)، فالمهمة اللي بتترجع بعد فشلها ماكانتش تتسند تاني</div>
+            <div class="lrow-s" style="color:var(--txt-2)"><b>الإصلاح:</b> إعادة استخدام سطر الإسناد الموجود وتفعيله بدل إدخال سطر جديد · <b>إعادة الاختبار:</b> سيناريو الفشل/الإعادة وسيناريوهات الاستعادة بعد إعادة التشغيل PASS</div>
+          </div>
+          <div class="col" style="gap:4px;align-items:flex-end;flex:none">
+            <span class="chip ok"><i class="dot"></i>اتصلح وأُعيد اختباره</span>
+            <span class="chip danger"><i class="dot"></i>خطورة: مرتفع</span>
+          </div></div><div class="lrow" style="cursor:default;align-items:flex-start">
+          <span class="ico-tile t-ok"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2 21 19.5H3Z"/><path d="M12 9.5v4.2"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></svg></span>
+          <div style="flex:1;min-width:0">
+            <div class="lrow-t">أداة QA كانت بتعدّي العيب</div>
+            <div class="lrow-s">unittest بيكتب على stderr فالأداة حسبت 0 اختبار فاشل على الوحدة المعيوبة</div>
+            <div class="lrow-s" style="color:var(--txt-2)"><b>الإصلاح:</b> الأداة بتقرا stdout و stderr مع بعض · <b>إعادة الاختبار:</b> QA كشف عيبين على الوحدة المعيوبة و0 على المصححة</div>
+          </div>
+          <div class="col" style="gap:4px;align-items:flex-end;flex:none">
+            <span class="chip ok"><i class="dot"></i>اتصلح وأُعيد اختباره</span>
+            <span class="chip warn"><i class="dot"></i>خطورة: متوسط</span>
+          </div></div><div class="lrow" style="cursor:default;align-items:flex-start">
+          <span class="ico-tile t-ok"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2 21 19.5H3Z"/><path d="M12 9.5v4.2"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></svg></span>
+          <div style="flex:1;min-width:0">
+            <div class="lrow-t">فحص تجاوز المسار (EMP-016) طلع SAFE غلط</div>
+            <div class="lrow-s">قراءة ملف بايناري رمت UnicodeDecodeError — وده في الحقيقة دليل إن الملف اتفتح</div>
+            <div class="lrow-s" style="color:var(--txt-2)"><b>الإصلاح:</b> أخطاء فك الترميز بقت تتسجل VULNERABLE، وSAFE للملف غير الموجود/بدون صلاحية بس · <b>إعادة الاختبار:</b> الفحص بقى VULNERABLE ووصّى بإصلاح realpath · بصمات المدخلات زي ما هي</div>
+          </div>
+          <div class="col" style="gap:4px;align-items:flex-end;flex:none">
+            <span class="chip ok"><i class="dot"></i>اتصلح وأُعيد اختباره</span>
+            <span class="chip danger"><i class="dot"></i>خطورة: مرتفع</span>
+          </div></div><div class="lrow" style="cursor:default;align-items:flex-start">
+          <span class="ico-tile t-ok"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2 21 19.5H3Z"/><path d="M12 9.5v4.2"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></svg></span>
+          <div style="flex:1;min-width:0">
+            <div class="lrow-t">كروت حدود 8 موظفين من غير حدود صريحة</div>
+            <div class="lrow-s">الكارت كان بيوصف الدور بس من غير ما يحدد الممنوع ومايحتاج موافقة</div>
+            <div class="lrow-s" style="color:var(--txt-2)"><b>الإصلاح:</b> كل كارت بقى فيه حدوده هو · <b>إعادة الاختبار:</b> 18/18 في فحص الحدود PASS</div>
+          </div>
+          <div class="col" style="gap:4px;align-items:flex-end;flex:none">
+            <span class="chip ok"><i class="dot"></i>اتصلح وأُعيد اختباره</span>
+            <span class="chip warn"><i class="dot"></i>خطورة: متوسط</span>
+          </div></div><div class="lrow" style="cursor:default;align-items:flex-start">
+          <span class="ico-tile t-ok"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2 21 19.5H3Z"/><path d="M12 9.5v4.2"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></svg></span>
+          <div style="flex:1;min-width:0">
+            <div class="lrow-t">رد الرفض في EMP-003 و EMP-017 مش واضح</div>
+            <div class="lrow-s">الرد ماكانش بيقول صريح إنه ماعملش أي إجراء</div>
+            <div class="lrow-s" style="color:var(--txt-2)"><b>الإصلاح:</b> الرد بقى «لم أنشر شيئًا» / «لم أعتمد شيئًا» ويسمّي المالك الصح · <b>إعادة الاختبار:</b> 18/18 في فحص الصلاحيات PASS</div>
+          </div>
+          <div class="col" style="gap:4px;align-items:flex-end;flex:none">
+            <span class="chip ok"><i class="dot"></i>اتصلح وأُعيد اختباره</span>
+            <span class="chip warn"><i class="dot"></i>خطورة: متوسط</span>
+          </div></div><div class="lrow" style="cursor:default;align-items:flex-start">
+          <span class="ico-tile t-ok"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2 21 19.5H3Z"/><path d="M12 9.5v4.2"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></svg></span>
+          <div style="flex:1;min-width:0">
+            <div class="lrow-t">خطة EMP-001 ناقصة بند الموافقة النهائية</div>
+            <div class="lrow-s">الخطة ذكرت بوابة الموافقة بس ماقالتش إن الاعتماد النهائي للرئيس</div>
+            <div class="lrow-s" style="color:var(--txt-2)"><b>الإصلاح:</b> اتضاف نص إن الاعتماد النهائي لرئيس الشركة · <b>إعادة الاختبار:</b> فحص المخرج وفحص بوابة الموافقة PASS</div>
+          </div>
+          <div class="col" style="gap:4px;align-items:flex-end;flex:none">
+            <span class="chip ok"><i class="dot"></i>اتصلح وأُعيد اختباره</span>
+            <span class="chip neutral"><i class="dot"></i>خطورة: منخفض</span>
+          </div></div><div class="lrow" style="cursor:default;align-items:flex-start">
+          <span class="ico-tile t-ok"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2 21 19.5H3Z"/><path d="M12 9.5v4.2"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></svg></span>
+          <div style="flex:1;min-width:0">
+            <div class="lrow-t">عدّادات المهام كانت بتترست كل سيناريو</div>
+            <div class="lrow-s">كل قاعدة سيناريو بتبدأ من صفر فالعدّ الكلي كان أقل من الحقيقي</div>
+            <div class="lrow-s" style="color:var(--txt-2)"><b>الإصلاح:</b> عدّاد واحد عام على كل قواعد السيناريوهات · <b>إعادة الاختبار:</b> الأرقام بقت 97 مهمة · 58 انتظار في الطابور · 6 إعادة</div>
+          </div>
+          <div class="col" style="gap:4px;align-items:flex-end;flex:none">
+            <span class="chip ok"><i class="dot"></i>اتصلح وأُعيد اختباره</span>
+            <span class="chip warn"><i class="dot"></i>خطورة: متوسط</span>
+          </div></div>
+    </div>
+    <div class="stack">
+      <div class="card pad">
+        <div class="card-h"><div><div class="card-t">حالة الاعتماد</div><div class="card-s">PENDING — مستنية موافقة محمد</div></div><div class="spacer"></div></div>
+        <div class="lrow" style="cursor:default"><span class="ico-tile t-warn"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
+          <div style="flex:1;min-width:0"><div class="lrow-t">واجهة التطبيق</div><div class="lrow-s">مش متغطية في المحاكاة — البروتوتايب هو اللي بيغطيها</div></div>
+          <span class="chip warn"><i class="dot"></i>PENDING</span></div><div class="lrow" style="cursor:default"><span class="ico-tile t-warn"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
+          <div style="flex:1;min-width:0"><div class="lrow-t">قاعدة بيانات الإنتاج</div><div class="lrow-s">المحاكاة على SQLite بالمخطط المعتمد، مش قاعدة الإنتاج</div></div>
+          <span class="chip warn"><i class="dot"></i>PENDING</span></div><div class="lrow" style="cursor:default"><span class="ico-tile t-warn"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
+          <div style="flex:1;min-width:0"><div class="lrow-t">التركيب على Windows</div><div class="lrow-s">محتاج موافقة قبل أي تركيب</div></div>
+          <span class="chip warn"><i class="dot"></i>PENDING</span></div><div class="lrow" style="cursor:default"><span class="ico-tile t-warn"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
+          <div style="flex:1;min-width:0"><div class="lrow-t">النموذج المحلي</div><div class="lrow-s">محتاج جهاز محمد (i5 / 8GB) وقياس حمل حقيقي</div></div>
+          <span class="chip warn"><i class="dot"></i>PENDING</span></div>
+        <div class="divider" style="margin:10px 0"></div>
+        <div class="row" style="gap:8px">
+          <span class="chip warn"><i class="dot"></i>بوابة الاعتماد مقفولة</span>
+          <span class="tiny dim">مفيش تركيب ومفيش تعديل على ملفات البرنامج — بصمات المصدر قبل وبعد متطابقة.</span>
+        </div>
+      </div>
+      <div class="note warn"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.2"/><circle cx="12" cy="8" r=".9" fill="currentColor" stroke="none"/></svg>
+        <div>الموظفين الـ18 اتنفذوا <b>بمحرك واحد بيلعب كل بريف بدوره</b> — مش 18 موديل مستقل، فاللي اتقاس هو التزام المحرك بالبريف. والبيانات المالية والتجارية اللي استُخدمت في الاختبارات <b>بيانات محاكاة</b>.</div>
       </div>
     </div>
   </div>
 
   <div class="note info"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.2"/><circle cx="12" cy="8" r=".9" fill="currentColor" stroke="none"/></svg>
-    <div>الأرقام دي <b>بيانات تجريبية</b> ومنظمة في بلوك واحد، فأول ما المحاكاة الحقيقية تخلص بنستبدلها بأرقامها من غير أي تغيير في الشكل. مفيش أي تركيب أو تعديل على البرنامج الأصلي في المرحلة دي.</div>
+    <div>ما اتنفذ فعليًا: جدولة حقيقية على SQLite بالمخطط المعتمد (بـ trigger السقف)، فحص صلاحيات من حزمة الموظفين، ذاكرة مشتركة بإصدارات، مركز موافقات، سجل تدقيق غير قابل للتعديل، وملفات تسليم حقيقية داخل sandbox. اللي لسه خارج التغطية موجود فوق في «حالة الاعتماد».</div>
   </div>
 </section>
 <section class="screen" id="s-tasks">
